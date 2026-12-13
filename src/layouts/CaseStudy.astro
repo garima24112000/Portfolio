@@ -8,7 +8,7 @@ import Metric from "../components/Metric.astro";
 import Nav from "../components/Nav.astro";
 import StatusBadge from "../components/StatusBadge.astro";
 import Tag from "../components/Tag.astro";
-import { caseStudies, caseStudyProjects } from "../data/case-studies";
+import { caseStudies, caseStudyNumber, caseStudyProjects } from "../data/case-studies";
 import { profile } from "../data/profile";
 import { isLive, type Project } from "../data/projects";
 import { withBase } from "../lib/url";
@@ -22,12 +22,17 @@ interface Props {
 const { project, headings } = Astro.props;
 const study = caseStudies[project.id];
 if (!study) throw new Error(`CaseStudy: add "${project.id}" to src/data/case-studies.ts`);
-const index = caseStudyProjects.indexOf(project);
-const next = caseStudyProjects[index + 1];
+const next = caseStudyProjects[caseStudyProjects.indexOf(project) + 1];
 const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Base title={`${project.name} case study | ${profile.name}`} description={project.hook}>
+<Base
+  title={`${project.name} — Case Study · ${profile.name}`}
+  description={project.hook}
+  type="article"
+  image={`/og/${project.id}.png`}
+  imageAlt={`${project.name}, an engineering case study by ${profile.name}. ${study.question}`}
+>
   <div class="fixed inset-x-0 top-0 z-60 h-0.5 origin-left scale-x-0 bg-lavender" data-progress aria-hidden="true"></div>
   <Nav home={false} />
   <main id="top" class="pt-18">
@@ -37,7 +42,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
         All projects
       </a>
       <p class="mt-8 font-mono text-label tracking-widest text-muted uppercase">
-        Engineering case study · <span class="text-lavender">{String(index + 1).padStart(2, "0")}</span>
+        Engineering case study · <span class="text-lavender">{caseStudyNumber(project)}</span>
       </p>
       <h1 class="mt-4 text-hero">{project.name}</h1>
       <p class="mt-6 max-w-2xl font-heading text-card text-balance text-ivory">{study.question}</p>

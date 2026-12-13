@@ -1,8 +1,6 @@
 /* Only scan src/ for class names, so legacy/ never affects the output. */
 @import "tailwindcss" source("../");
-@import "@fontsource-variable/space-grotesk";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
+@import "./fonts.css";
 
 /* Design tokens. Each one is a CSS variable and a Tailwind utility. Documented in CLAUDE.md. */
 @theme static {

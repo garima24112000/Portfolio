@@ -4,7 +4,6 @@
 - [ ] LedgerLine: verify the architecture and load-test facts taken from its repo (in `content-inventory.md`)
 - [ ] TravelObligator: real screenshot, to replace the illustration on its card
 - [ ] New resume: update `resumeUrl` and set `resumeIsCurrent: true` in `src/data/profile.ts`
-- [ ] Favicon: the site has none yet
 
 ## At launch
 
@@ -31,5 +30,6 @@ To roll back:
 
 After the new site has been live for a while:
 
+- [ ] Submit `https://garima24112000.github.io/Portfolio/sitemap-index.xml` in Google Search Console. Crawlers only read `robots.txt` at the root of the host, so they do not see ours under `/Portfolio`
 - [ ] Delete `legacy/` and the original `images/`
 - [ ] Update `README.txt`, which still says the site has no build step

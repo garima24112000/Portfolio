@@ -34,7 +34,7 @@ const note = noteValue ? metric(noteValue) : undefined;
           src={project.image.src}
           alt={project.image.alt}
           widths={[400, 640, 960, 1254]}
-          sizes="(width >= 75rem) 560px, (width >= 64rem) 50vw, 100vw"
+          sizes="(width >= 75rem) 560px, (width >= 64rem) 50vw, (width >= 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
           class="absolute inset-0 size-full object-cover"
         />
       ) : (

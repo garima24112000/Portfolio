@@ -28,7 +28,7 @@ export interface Profile {
   resumeUrl: string;
   /** False until Garima uploads the new resume and resumeUrl points to it. */
   resumeIsCurrent: boolean;
-  seo: { description: string; socialDescription: string };
+  seo: { jobTitle: string; description: string; socialDescription: string; knowsAbout: string[] };
 }
 
 export const profile: Profile = {
@@ -88,10 +88,21 @@ export const profile: Profile = {
   resumeUrl: "https://drive.google.com/file/d/1ZTghieYNwI33HZI2N71A6Na6RRbrrMy7",
   resumeIsCurrent: false,
   seo: {
+    jobTitle: "AI & Software Engineer",
     description:
       "AI and software engineer building RAG, agentic AI, and distributed backend systems, with ML and data experience. M.S. Data Science, Stony Brook University.",
     socialDescription:
       "Retrieval systems, agentic AI, distributed backends, machine learning, and data systems: the portfolio of Garima Prachi.",
+    knowsAbout: [
+      "AI Engineering",
+      "Software Engineering",
+      "Retrieval-Augmented Generation",
+      "Agentic AI",
+      "Distributed Systems",
+      "Machine Learning",
+      "Data Engineering",
+      "Data Analytics",
+    ],
   },
 };
 

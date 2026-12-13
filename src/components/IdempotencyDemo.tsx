@@ -156,15 +156,23 @@ export default function IdempotencyDemo() {
         {/* Every row keeps its space from the start, so the page does not move while requests arrive. */}
         <div className="rounded-lg border border-line bg-midnight p-4">
           <h4 className="font-mono text-label font-medium tracking-normal">Ledger</h4>
-          <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-1">
+          <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1">
             {rows.map((i) => (
               <li
                 key={i}
-                className={`rounded-sm border px-1.5 py-1 text-center font-mono text-label-sm whitespace-nowrap ${
+                className={`flex items-center justify-center gap-1.5 rounded-sm border px-1.5 py-1 font-mono text-label-sm whitespace-nowrap ${
                   i === 0 ? "border-line text-ivory" : "border-coral/40 text-coral"
                 } ${i < arrived ? "" : "invisible"}`}
               >
-                <span className="sr-only">Payment </span>#{i + 1} · {PRICE}
+                <span>
+                  <span className="sr-only">Payment </span>#{i + 1} · {PRICE}
+                </span>
+                {i > 0 && (
+                  <>
+                    <DuplicateIcon />
+                    <span className="sr-only">duplicate</span>
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -190,7 +198,7 @@ export default function IdempotencyDemo() {
       <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 @3xl:grid-cols-4">
         <Counter label="Requests sent">{arrived}</Counter>
         <Counter label="Payments created">{payments}</Counter>
-        <Counter label="Duplicates" tone={duplicates > 0 ? "text-coral" : "text-mint"}>
+        <Counter label="Duplicates" icon={duplicates > 0 && <DuplicateIcon />} tone={duplicates > 0 ? "text-coral" : "text-mint"}>
           {duplicates}
         </Counter>
         <Counter label="Customer charged">
@@ -216,10 +224,41 @@ function Box({ title, note }: { title: string; note: string }) {
   );
 }
 
-function Counter({ label, tone = "text-ivory", children }: { label: string; tone?: string; children: ReactNode }) {
+/** Two overlapping sheets, so duplicates do not depend on color alone. From Lucide. */
+function DuplicateIcon() {
+  return (
+    <svg
+      className="shrink-0 text-coral"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  );
+}
+
+interface CounterProps {
+  label: string;
+  icon?: ReactNode;
+  tone?: string;
+  children: ReactNode;
+}
+
+function Counter({ label, icon, tone = "text-ivory", children }: CounterProps) {
   return (
     <div className="flex flex-col-reverse justify-end">
-      <dt className="mt-2 font-mono text-label text-muted">{label}</dt>
+      <dt className="mt-2 flex items-center gap-1.5 font-mono text-label text-muted">
+        {label}
+        {icon}
+      </dt>
       <dd className={`font-heading text-card font-semibold tracking-[-0.02em] tabular-nums @5xl:text-metric ${tone}`}>
         {children}
       </dd>

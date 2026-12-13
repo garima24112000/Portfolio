@@ -6,7 +6,8 @@ The base is `index.html` on `main` at commit `58b412f`, copied as it appears. It
 
 - Name: Garima Prachi
 - Monogram: GP
-- Page title: Garima Prachi | AI Engineer & Software Engineer
+- Page title (redesign): Garima Prachi — AI & Software Engineer
+- Job title in structured data (redesign): AI & Software Engineer
 - Hero line 1: AI Engineering • Software Engineering • Machine Learning • Data Systems
 - Hero line 2: Building AI applications, retrieval and agentic systems, and the reliable backends and data pipelines behind them.
 - Meta description: AI and software engineer building RAG, agentic AI, and distributed backend systems, with ML and data experience. M.S. Data Science, Stony Brook University.
@@ -16,7 +17,7 @@ The base is `index.html` on `main` at commit `58b412f`, copied as it appears. It
 - Structured data "knowsAbout": AI Engineering, Software Engineering, Retrieval-Augmented Generation, Agentic AI, Distributed Systems, Machine Learning, Data Engineering, Data Analytics
 - Meta keywords: Garima Prachi, AI Engineer, Software Engineer, Applied AI Engineer, Generative AI Engineer, Agentic AI, RAG Engineer, LLM Engineer, AI Platform Engineer, Backend Engineer, Machine Learning Engineer, Data Engineer, Data Analyst, Data Scientist
 - Canonical URL: https://garima24112000.github.io/Portfolio/
-- Social share image: `images/pic06.png` (alt: "Portrait of Garima Prachi")
+- Social share images (redesign): made at build time from `src/pages/og/`
 - Navigation: About, Experience, Projects, Skills, Writing, Resume, Contact
 - Footer: © 2026 Garima Prachi
 

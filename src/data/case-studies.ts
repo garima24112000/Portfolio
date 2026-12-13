@@ -1,5 +1,5 @@
 import { combine, pick, projectMetrics } from "./metrics";
-import { projects } from "./projects";
+import { projects, type Project } from "./projects";
 import type { Metric } from "./types";
 
 export interface DiagramNode {
@@ -147,3 +147,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
 /** Projects with a case study, in order. Their position gives the number in the page label. */
 export const caseStudyProjects = projects.filter((project) => project.caseStudy);
+
+/** Such as "01". */
+export const caseStudyNumber = (project: Project) =>
+  String(caseStudyProjects.indexOf(project) + 1).padStart(2, "0");

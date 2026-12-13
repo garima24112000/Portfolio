@@ -30,6 +30,8 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
 - `src/pages/`, `src/layouts/`, `src/components/`, `src/styles/`: the site
 - `src/dev/`: the style guide, served by `npm run dev` only
 - `src/lib/url.ts`: `withBase()`
+- `src/lib/og.ts`, `src/pages/og/`: share images (1200x630 PNG), drawn at build time with satori and sharp. Every case study gets one automatically
+- `public/`: favicon, app icons, web manifest, `robots.txt`
 - `.github/workflows/deploy.yml`: deploys on push to `main`. Read "At launch" in `TODO.md` first.
 - `legacy/`: the old HTML5 UP site, not part of the build. Its image paths point to `images/`, so it does not display fully from there.
 - `images/`: original images, kept until after launch
@@ -73,7 +75,7 @@ Midnight text on a lavender button is 8.74 (7.25 on hover). Recalculate if a col
 
 ### Typography
 
-Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
+Fonts are self-hosted with `@fontsource-variable`, Latin subset only, declared in `src/styles/fonts.css`. `Base` preloads Space Grotesk and Inter. Never request Google Fonts. The static `@fontsource` packages are only for the share images.
 
 | Utility | Font | Size | Use |
 |---|---|---|---|
@@ -108,6 +110,7 @@ Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
 
 In `src/components/`. Use Astro, and React only when interactivity needs it.
 
+- `Base` (layout): `title`, `description`, and optional `socialDescription`, `type`, `image`, `imageAlt`, `jsonLd`, `noindex`. It adds the canonical URL and the Open Graph and Twitter tags. Site-wide defaults are in `seo` in `profile.ts`.
 - `Section`: `id`, `number`, `label`, `heading`, optional `subheading` and `centered`.
 - `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` goes before the text, `iconEnd` after it. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
 - `Tag`: mono chip, not interactive.
@@ -126,6 +129,6 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `SocialLinks`: the four social icons, all solid, each sized to look equally large. Used in `Hero` and the mobile menu.
 - `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, `mail` from Heroicons, everything else (`menu`, `close`, `arrow-up-right`, and so on) from Lucide. Decorative, so label the parent.
 - `CaseStudy` (layout): the page at `/projects/<id>/`. To add one, set `caseStudy` in `projects.ts`, add an entry in `case-studies.ts`, and add the MDX file. The text may only state facts from `src/data`; facts from a README go into `architecture` or `caseStudyFacts` in `projects.ts` first, with their `source`. Order in `projects.ts` gives the number and the next link. `ArchitectureDiagram` draws the SVG and its text version, and `Decision` is one decision block.
-- `IdempotencyDemo`: React island, used in `TryIt` on the homepage and in the LedgerLine case study. Illustrative only: no network, no randomness. It uses container queries because the two places have different widths.
+- `IdempotencyDemo`: React island, used in `TryIt` on the homepage and in the LedgerLine case study. Illustrative only: no network, no randomness. Duplicates have an icon and text as well as coral. It uses container queries because the two places have different widths.
 - `Nav`: fixed, 72px high. Pass `home={false}` on other pages. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`. Below 768px the links, the Résumé button, and `SocialLinks` are in a full-screen menu that locks the page and returns focus to the menu button on close.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.
