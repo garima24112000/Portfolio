@@ -163,6 +163,7 @@ Subtext: Deployed in a restricted release, with a final itinerary-quality phase 
 ### TravelObligator — Explainable Travel Decision Engine
 
 - Card title: TravelObligator - Explainable Travel Decision Engine
+- Hook (redesign, drafted from the text below): LLM travel suggestions need checking, so this planner schedules them only after real data providers confirm each place.
 - Status: Live · invite-only beta
 - Card badges: Ongoing Project | Personal | Travel AI
 - Card stack line: LangGraph · FastAPI · PostgreSQL · Redis · Next.js
@@ -197,6 +198,7 @@ Subtext: Applied AI, agentic systems, retrieval infrastructure, distributed back
 ### Ops Copilot — Autonomous Incident Triage Agent
 
 - Card title: Ops Copilot - Autonomous Incident Triage Agent
+- Hook (redesign, drafted from the text below): Service alerts need investigating, so this agent finds runbooks and past incidents, proposes remediation, and needs human approval to act.
 - Status: Completed
 - Card badges: Personal | Agentic AI + Ops
 - Card stack line: LangGraph · MCP · Elasticsearch · OpenTelemetry
@@ -218,6 +220,7 @@ Instrumented LLM and tool execution with **OpenTelemetry and Elastic APM**, adde
 ### LedgerLine — Distributed Payment & Ledger Platform
 
 - Card title: LedgerLine - Distributed Payment & Ledger Platform
+- Hook (redesign, drafted from the text below): Duplicate requests must not create duplicate payments, so this gateway combines idempotency with a PostgreSQL-backed double-entry ledger.
 - Status: Deployed & verified, then torn down
 - Card badges: Personal | Distributed Systems
 - Card stack line: Java · Spring Boot · PostgreSQL · Kafka · AWS EKS
@@ -239,6 +242,7 @@ A duplicate-request test of 600 keys with 10 concurrent requests each produced *
 ### Aalekh - Agentic AI Decision System
 
 - Card title: Aalekh - Agentic AI Decision System
+- Hook (redesign, drafted from the text below): Static LLM responses can't be explored, so this system turns user constraints into solution maps you can expand and fork.
 - Status: Hackathon prototype
 - Card badges: Hackathon | Agentic AI
 - Card stack line: LangGraph · Claude · FastAPI · Next.js · Redis
@@ -267,6 +271,7 @@ Developed a **FastAPI + Next.js/CopilotKit application** supporting interactive 
 ### Diagnostic Copilot — Rare Disease Decision Support
 
 - Card title: Diagnostic Copilot - Rare Disease Decision Support
+- Hook (redesign, drafted from the text below): Patient narratives are unstructured, so this prototype extracts structured phenotypes and ranks evidence-backed rare-disease hypotheses for clinical decision support.
 - Status: Hackathon prototype
 - Highlighted metric: Top-5 correct on 11 of 15 clinical test cases (73.3%).
 - Card badges: Hackathon | Healthcare AI
@@ -297,6 +302,7 @@ Developed a **Chainlit clinical dashboard** presenting phenotype matches, rankin
 ### Scaling Retrieval Systems
 
 - Card title: Scaling Retrieval Systems
+- Hook (redesign, drafted from the text below): Retrieval backends behave differently at scale, so this backend-agnostic framework benchmarks FAISS, Chroma, and Spark at up to 50K chunks.
 - Status: Completed
 - Card badges: Academic | Retrieval Systems
 - Card stack line: FAISS · Chroma · Spark · Benchmarking
@@ -326,6 +332,7 @@ Created a **configuration-driven benchmarking harness** to measure p50 and p95 l
 ### Netflix Recommender System
 
 - Card title: Netflix Recommender System
+- Hook (redesign, drafted from the text below): More than 100 million ratings need scalable recommenders, so this system compares ALS, FunkSVD, and NeuMF on accuracy and scalability.
 - Status: Completed
 - Card badges: Academic | Recommender Systems
 - Card stack line: PySpark · PyTorch · ALS · NeuMF · HPC
@@ -359,6 +366,7 @@ Subtext: Explore additional projects
 ### Spartans — AI Dungeon Master
 
 - Card title: Spartans - AI Dungeon Master
+- Hook (redesign, drafted from the text below): D&D narratives need to follow the rules, so this app grounds them in official rules, premade campaigns, and player actions.
 - Status: Completed
 - Card badges: Academic | RAG + GenAI
 - Card stack line: (none on card)
@@ -387,6 +395,7 @@ Integrated a **FastAPI backend** with a **Next.js and Supabase application** sup
 ### Income Prediction Using Machine Learning
 
 - Card title: Income Prediction using Machine Learning
+- Hook (redesign, drafted from the text below): Census records had missing values and imbalanced classes, so this pipeline cleans, balances, and compares six income-prediction models.
 - Status: Completed
 - Card badges: Academic | Predictive ML
 - Card stack line: (none on card)
@@ -406,6 +415,7 @@ Evaluated models using accuracy, precision, recall, specificity, F1-score, confu
 ### Decoding CO₂ - Global Emissions Analysis
 
 - Card title: Decoding CO₂ - Global Emissions Analysis
+- Hook (redesign, drafted from the text below): How emissions and demographics relate to GDP changes over time, so this analysis uses regression, clustering, and ARIMAX.
 - Status: Completed
 - Card badges: Academic | Data Analytics
 - Card stack line: (none on card)
@@ -427,6 +437,7 @@ The country-level regression explained **69.2%** of log-GDP variation, while the
 ### Image Captioning Bot
 
 - Card title: Image Captioning Bot
+- Hook (redesign, drafted from the text below): Images don't describe themselves, so this bot generates natural-language captions with a ResNet50 encoder and an LSTM decoder.
 - Status: Completed
 - Card badges: Personal | Vision + NLP
 - Card stack line: (none on card)

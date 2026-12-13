@@ -6,6 +6,7 @@ Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work 
 
 - Never invent or round metrics or claims; all content comes from `src/data`; never read from or publish `notes/`.
 - `content-inventory.md` is the source for `src/data`. When content changes, update both.
+- Project hooks: 20 words at most, problem then what was built, using only facts from that project's entry.
 - Leave `verified: false` on a metric until Garima confirms the number.
 - Projects with `image: null` get a clean placeholder. Do not bring back images marked "Dropped" in `content-inventory.md`.
 - `profile.resumeIsCurrent` is `false` until Garima uploads a new resume. The "Résumé" buttons may link to the old one until then, but it must be updated before launch.
@@ -72,7 +73,7 @@ Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
 
 | Utility | Font | Size | Use |
 |---|---|---|---|
-| `text-hero` | Space Grotesk | clamp(2.75rem, 6vw, 5rem) | Hero |
+| `text-hero` | Space Grotesk | clamp(2.75rem, 6vw, 4rem) | Hero. The 4rem maximum keeps each H1 sentence on one line from 1280px |
 | `text-section` | Space Grotesk | clamp(2rem, 4vw, 3rem) | Section h2 |
 | `text-card` | Space Grotesk | 1.375rem | Card h3, long metric values |
 | `text-metric` | Space Grotesk | clamp(2rem, 4vw, 2.5rem) | Metric values |
@@ -80,7 +81,7 @@ Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
 | `text-label` | JetBrains Mono | 13px | Section labels and numbers, dates, metric labels, status |
 | `text-label-sm` | JetBrains Mono | 12px | Tags |
 
-- h1 to h3 get Space Grotesk, weight 600, and -0.02em tracking automatically.
+- h1 to h4 get Space Grotesk, weight 600, and -0.02em tracking automatically.
 - Use sentence case. Uppercase with letter-spacing is allowed only for mono labels, never for paragraphs or headings.
 - Keep natural casing where capitals would change a name or unit: tags (pgvector), metric labels (nDCG, p95), and statuses.
 
@@ -107,8 +108,9 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `Tag`: mono chip, not interactive.
 - `StatusBadge`: `tone` `live` (mint dot, optional `pulse`) or `past` (neutral dot, for finished work).
 - `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds a "Source: …" line.
-- `Card`: lifts 4px with a lavender 40% border on hover, 200ms ease.
+- `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`. Filter chips come from `projectFilters` and match the `tags` field.
+- `Card`: `flush` removes the padding for edge-to-edge images. It lifts 4px with a lavender 40% border on hover, 200ms ease.
 - `ImagePlaceholder`: for `image: null`. It is decorative, so show the project name next to it.
-- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `arrow-up-right`, `arrow-down-right`) from Lucide. Decorative, so label the parent.
+- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `chevron-down`, `arrow-up-right`, `arrow-down-right`) from Lucide. Decorative, so label the parent.
 - `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.

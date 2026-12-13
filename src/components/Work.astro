@@ -1,0 +1,89 @@
+---
+import { projectFilters, projects, workSection } from "../data/projects";
+import Button from "./Button.astro";
+import FlagshipCard from "./FlagshipCard.astro";
+import ProjectCard from "./ProjectCard.astro";
+import Section from "./Section.astro";
+import Tag from "./Tag.astro";
+
+const flagship = projects.filter((project) => project.tier === "flagship");
+const featured = projects.filter((project) => project.tier === "featured");
+const archive = projects.filter((project) => project.tier === "archive");
+const typeLabels = { personal: "Personal", hackathon: "Hackathon", academic: "Academic" };
+const chipClass =
+  "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border border-ivory/30 px-4 font-mono text-label hover:border-lavender hover:text-lavender aria-pressed:border-lavender aria-pressed:bg-lavender aria-pressed:text-midnight motion-safe:transition-colors motion-safe:duration-200";
+---
+
+<Section id="work" number="01" {...workSection}>
+  {flagship.map((project) => <FlagshipCard project={project} metricValues={["0", "6,000+"]} noteValue="183" />)}
+
+  <div data-project-filter>
+    {/* Shown by the script, so nothing dead appears without JavaScript. */}
+    <div class="mt-16 flex flex-wrap gap-2" role="group" aria-label="Filter featured projects" data-chips hidden>
+      <button type="button" class={chipClass} aria-pressed="true" data-tag="">All</button>
+      {
+        projectFilters.map(({ label, tag }) => (
+          <button type="button" class={chipClass} aria-pressed="false" data-tag={tag}>
+            {label}
+          </button>
+        ))
+      }
+    </div>
+    <p role="status" class="sr-only mt-8 text-muted" data-filter-status></p>
+    {/* Cards in a row match heights, except while a "My contributions" list is open. */}
+    <ul class="mt-8 grid gap-6 has-[details[open]]:items-start md:grid-cols-2 md:gap-8" data-grid>
+      {
+        featured.map((project) => (
+          <li data-tags={JSON.stringify(project.tags)}>
+            <ProjectCard project={project} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <h3 class="mt-24 text-card">More projects</h3>
+  <ul class="mt-6 border-t border-line">
+    {
+      archive.map((project) => (
+        <li class="grid gap-4 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center lg:gap-8">
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h4 class="text-lg leading-7">{project.name}</h4>
+              <p class="font-mono text-label-sm text-muted">{typeLabels[project.type]}</p>
+            </div>
+            <p class="mt-2 text-base text-muted">{project.hook}</p>
+          </div>
+          <ul class="flex flex-wrap gap-2" aria-label="Built with">
+            {project.cardTags.slice(0, 3).map((tag) => <li class="flex"><Tag>{tag}</Tag></li>)}
+          </ul>
+          <div>
+            <Button href={project.github} variant="ghost" external ariaLabel={`GitHub: ${project.name}`}>
+              GitHub
+            </Button>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-project-filter]")!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-tag]")];
+  const cards = [...root.querySelectorAll<HTMLElement>("[data-tags]")];
+  const status = root.querySelector<HTMLElement>("[data-filter-status]")!;
+
+  function filter(chip: HTMLButtonElement) {
+    const tag = chip.dataset.tag!;
+    for (const other of chips) other.setAttribute("aria-pressed", String(other === chip));
+    for (const card of cards) card.hidden = tag !== "" && !JSON.parse(card.dataset.tags!).includes(tag);
+    const shown = cards.filter((card) => !card.hidden).length;
+    // Screen readers hear the count. The empty message is visible to everyone.
+    status.textContent = shown ? `${shown} ${shown === 1 ? "project" : "projects"} shown` : "Nothing here — try All";
+    status.classList.toggle("sr-only", shown > 0);
+  }
+
+  for (const chip of chips) chip.addEventListener("click", () => filter(chip));
+  root.querySelector<HTMLElement>("[data-chips]")!.hidden = false;
+</script>

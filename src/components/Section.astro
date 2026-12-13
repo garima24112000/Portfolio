@@ -16,8 +16,9 @@ const { id, number, label, heading, subheading } = Astro.props;
 <section id={id} class="section-spacing" aria-labelledby={`${id}-heading`}>
   <div class="container-page">
     <header class="mb-12 max-w-3xl md:mb-16">
-      <p class="mb-4 flex gap-4 font-mono text-label tracking-widest uppercase">
+      <p class="mb-4 font-mono text-label tracking-widest uppercase">
         <span class="text-lavender">{number}</span>
+        <span class="mx-1 text-muted" aria-hidden="true">/</span>
         <span class="text-muted">{label}</span>
       </p>
       <h2 id={`${id}-heading`} class="text-section">{heading}</h2>

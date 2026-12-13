@@ -16,10 +16,10 @@ function pick(owner: string, metrics: Metric[] | undefined, values: string[]): M
   });
 }
 
-/** The first metric gives the value. The label may only state facts from the metrics listed. */
-function combine(metrics: Metric[], label: string): Metric {
+/** The value comes from the first metric unless given. Value and label may only state facts from the metrics listed. */
+function combine(metrics: Metric[], label: string, value = metrics[0].value): Metric {
   return {
-    value: metrics[0].value,
+    value,
     label,
     source: metrics[0].source,
     verified: metrics.every((metric) => metric.verified),
@@ -30,6 +30,14 @@ const project = (id: string) => projects.find((item) => item.id === id)?.metrics
 const company = (name: string) => experience.find((item) => item.company === name)?.metrics;
 
 export const impact: ImpactItem[] = [
+  {
+    metric: combine(
+      pick("LedgerLine", project("ledgerline"), ["600 payments and 0 duplicates"]),
+      "duplicate payments · 600 keys × 10 concurrent requests each",
+      "0",
+    ),
+    sourceName: "LedgerLine",
+  },
   {
     metric: combine(
       pick("ASA", company("Auxiliary Services Association (ASA)"), ["95%", "2,000+"]),

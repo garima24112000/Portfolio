@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import { isLive, type Project } from "../data/projects";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import ImagePlaceholder from "./ImagePlaceholder.astro";
+import Metric from "./Metric.astro";
+import StatusBadge from "./StatusBadge.astro";
+import Tag from "./Tag.astro";
+
+interface Props {
+  project: Project;
+  /** Values of the metrics to feature, in order. */
+  metricValues: string[];
+  /** Value of one more metric, shown as small text. */
+  noteValue?: string;
+}
+
+const { project, metricValues, noteValue } = Astro.props;
+const metric = (value: string) => {
+  const match = project.metrics.find((item) => item.value === value);
+  if (!match) throw new Error(`FlagshipCard: ${project.name} has no metric "${value}"`);
+  return match;
+};
+const metrics = metricValues.map(metric);
+const note = noteValue ? metric(noteValue) : undefined;
+---
+
+<Card as="article" flush class="grid lg:grid-cols-2">
+  <div class="relative aspect-video overflow-hidden rounded-t-card lg:aspect-auto lg:rounded-t-none lg:rounded-l-card">
+    {
+      project.image ? (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          widths={[400, 640, 960, 1254]}
+          sizes="(width >= 75rem) 560px, (width >= 64rem) 50vw, 100vw"
+          class="absolute inset-0 size-full object-cover"
+        />
+      ) : (
+        <ImagePlaceholder name={project.name} flush class="size-full" />
+      )
+    }
+  </div>
+  <div class="p-6 md:p-10">
+    <StatusBadge label={project.status} tone={isLive(project) ? "live" : "past"} pulse={isLive(project)} />
+    <p class="mt-6 font-mono text-label text-muted">{project.category}</p>
+    <h3 class="mt-2 text-section">{project.name}</h3>
+    <p class="mt-4 text-muted">{project.hook}</p>
+    <ul class="mt-8 grid gap-6 min-[360px]:grid-cols-2">
+      {
+        metrics.map((item, i) => (
+          <li>
+            <Metric metric={item} />
+            {note && i === metrics.length - 1 && (
+              <p class="mt-2 font-mono text-label-sm text-muted">
+                + {note.value} {note.label}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="mt-8 flex flex-wrap gap-2" aria-label="Built with">
+      {project.cardTags.slice(0, 6).map((tag) => <li class="flex"><Tag>{tag}</Tag></li>)}
+    </ul>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      {
+        project.liveUrl && (
+          <>
+            <Button href={project.liveUrl} external ariaLabel={`Open app: ${project.name}, invite-only`}>
+              Open app
+            </Button>
+            <span class="font-mono text-label-sm text-muted">invite-only</span>
+          </>
+        )
+      }
+      <Button href={project.github} variant="ghost" external ariaLabel={`GitHub: ${project.name}`}>GitHub</Button>
+      {
+        project.caseStudy && (
+          <Button href={project.caseStudy} variant="ghost" ariaLabel={`Case study: ${project.name}`}>
+            Case study
+          </Button>
+        )
+      }
+    </div>
+  </div>
+</Card>

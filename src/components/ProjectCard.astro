@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import { isLive, type Project } from "../data/projects";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import Icon from "./Icon.astro";
+import ImagePlaceholder from "./ImagePlaceholder.astro";
+import Metric from "./Metric.astro";
+import StatusBadge from "./StatusBadge.astro";
+import Tag from "./Tag.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const metric = project.metrics.find((item) => item.highlight);
+---
+
+<Card as="article" flush class="flex h-full flex-col">
+  <div class="aspect-video overflow-hidden rounded-t-card border-b border-line">
+    {
+      project.image ? (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={768}
+          height={432}
+          widths={[400, 560, 768]}
+          sizes="(width >= 75rem) 544px, (width >= 48rem) 50vw, 100vw"
+          fit="cover"
+          position="top"
+          loading="lazy"
+          class="size-full object-cover object-top"
+        />
+      ) : (
+        <ImagePlaceholder name={project.name} flush class="size-full" />
+      )
+    }
+  </div>
+  <div class="flex grow flex-col p-6 md:p-8">
+    <p class="font-mono text-label text-muted">{project.category}</p>
+    <h3 class="mt-2 text-card">{project.name}</h3>
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <StatusBadge label={project.status} tone={isLive(project) ? "live" : "past"} pulse={isLive(project)} />
+      {project.team && <Tag>Team project</Tag>}
+    </div>
+    <p class="mt-4 text-base text-muted">{project.hook}</p>
+    {metric && <div class="mt-6"><Metric metric={metric} /></div>}
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Built with">
+      {project.cardTags.map((tag) => <li class="flex"><Tag>{tag}</Tag></li>)}
+    </ul>
+    {
+      project.team && project.myContributions.length > 0 && (
+        <details class="group mt-6 border-t border-line pt-2">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-base font-medium hover:text-lavender [&::-webkit-details-marker]:hidden">
+            <span>
+              My contributions<span class="sr-only"> to {project.name}</span>
+            </span>
+            <Icon name="chevron-down" class="group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
+          </summary>
+          <ul class="mt-2 list-disc space-y-2 pl-6 text-base text-muted">
+            {project.myContributions.map((item) => <li>{item}</li>)}
+          </ul>
+        </details>
+      )
+    }
+    <div class="mt-auto flex flex-wrap gap-4 pt-6">
+      <Button href={project.github} variant="ghost" external ariaLabel={`GitHub: ${project.name}`}>GitHub</Button>
+      {
+        project.caseStudy && (
+          <Button href={project.caseStudy} variant="ghost" ariaLabel={`Case study: ${project.name}`}>
+            Case study
+          </Button>
+        )
+      }
+    </div>
+  </div>
+</Card>

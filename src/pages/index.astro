@@ -3,11 +3,11 @@ import Hero from "../components/Hero.astro";
 import ImpactStrip from "../components/ImpactStrip.astro";
 import Nav from "../components/Nav.astro";
 import Section from "../components/Section.astro";
+import Work from "../components/Work.astro";
 import Base from "../layouts/Base.astro";
 
 // Empty for now, so the nav has somewhere to go.
 const placeholders = [
-  { id: "work", number: "01", label: "Selected work", heading: "Work" },
   { id: "experience", number: "02", label: "Experience", heading: "Experience" },
   { id: "about", number: "03", label: "About", heading: "About" },
   { id: "writing", number: "04", label: "Writing", heading: "Writing" },
@@ -20,6 +20,7 @@ const placeholders = [
   <main>
     <Hero />
     <ImpactStrip />
+    <Work />
     {
       placeholders.map((section) => (
         <Section {...section}>
