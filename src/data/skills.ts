@@ -278,6 +278,8 @@ export interface Capability {
   description: string;
   /** Names of the skill groups merged into this card. */
   groups: string[];
+  /** Replaces the ranked employers in "Proven in". Each must be in the groups' `usedIn`. */
+  provenInEmployers?: string[];
 }
 
 export const capabilitiesSection = {
@@ -310,5 +312,6 @@ export const capabilities: Capability[] = [
     icon: "chart-line",
     description: "Pipelines, modeling, experimentation, and dashboards from raw data to decisions.",
     groups: ["Machine Learning Engineering", "Data Engineering & Analytics"],
+    provenInEmployers: ["Stony Brook CUBIT Lab", "Auxiliary Services Association"],
   },
 ];

@@ -39,9 +39,9 @@ const findPlace = (name: string) => {
 
 /**
  * Two projects, then two employers. Places listed by both merged groups come first, then the order in
- * `usedIn`. Archive projects only fill gaps.
+ * `usedIn`. Archive projects only fill gaps. `employers` replaces the ranked employers.
  */
-function provenIn(names: string[]) {
+function provenIn(names: string[], employers?: string[]) {
   const counts = new Map<Place, number>();
   for (const place of names.map(findPlace)) counts.set(place, (counts.get(place) ?? 0) + 1);
   // Sorting is stable, so ties keep the `usedIn` order.
@@ -49,7 +49,12 @@ function provenIn(names: string[]) {
     .sort(([a, aCount], [b, bCount]) => Number(a.archived) - Number(b.archived) || bCount - aCount)
     .map(([place]) => place);
   const pick = (kind: Place["kind"]) => ranked.filter((place) => place.kind === kind).slice(0, 2);
-  return [...pick("project"), ...pick("employer")];
+  const chosen = employers?.map((name) => {
+    const place = ranked.find((item) => item.kind === "employer" && item.name === name);
+    if (!place) throw new Error(`Capabilities: "${name}" is not an employer in usedIn`);
+    return place;
+  });
+  return [...pick("project"), ...(chosen ?? pick("employer"))];
 }
 
 const cards = capabilities.map((capability) => {
@@ -61,7 +66,7 @@ const cards = capabilities.map((capability) => {
   return {
     ...capability,
     tools: [...new Set(groups.flatMap((group) => group.items))],
-    provenIn: provenIn(groups.flatMap((group) => group.usedIn)),
+    provenIn: provenIn(groups.flatMap((group) => group.usedIn), capability.provenInEmployers),
   };
 });
 ---
