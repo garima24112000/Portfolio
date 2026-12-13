@@ -1,0 +1,139 @@
+---
+import type { MarkdownHeading } from "astro";
+import { Image } from "astro:assets";
+import Button from "../components/Button.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import Metric from "../components/Metric.astro";
+import Nav from "../components/Nav.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import Tag from "../components/Tag.astro";
+import { caseStudies, caseStudyProjects } from "../data/case-studies";
+import { profile } from "../data/profile";
+import { isLive, type Project } from "../data/projects";
+import { withBase } from "../lib/url";
+import Base from "./Base.astro";
+
+interface Props {
+  project: Project;
+  headings: MarkdownHeading[];
+}
+
+const { project, headings } = Astro.props;
+const study = caseStudies[project.id];
+if (!study) throw new Error(`CaseStudy: add "${project.id}" to src/data/case-studies.ts`);
+const index = caseStudyProjects.indexOf(project);
+const next = caseStudyProjects[index + 1];
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+<Base title={`${project.name} case study | ${profile.name}`} description={project.hook}>
+  <div class="fixed inset-x-0 top-0 z-60 h-0.5 origin-left scale-x-0 bg-lavender" data-progress aria-hidden="true"></div>
+  <Nav home={false} />
+  <main id="top" class="pt-18">
+    <header class="container-page pt-8 pb-12 md:pt-12 md:pb-16">
+      <a href={withBase("/#work")} class="inline-flex min-h-11 items-center gap-2 text-base text-muted hover:text-lavender">
+        <Icon name="arrow-left" size={16} />
+        All projects
+      </a>
+      <p class="mt-8 font-mono text-label tracking-widest text-muted uppercase">
+        Engineering case study · <span class="text-lavender">{String(index + 1).padStart(2, "0")}</span>
+      </p>
+      <h1 class="mt-4 text-hero">{project.name}</h1>
+      <p class="mt-6 max-w-2xl font-heading text-card text-balance text-ivory">{study.question}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <StatusBadge label={project.status} tone={isLive(project) ? "live" : "past"} />
+        <Button href={project.github} variant="ghost" icon="github" external>GitHub</Button>
+      </div>
+    </header>
+
+    <section aria-label="Results" class="border-y border-line py-12 md:py-10">
+      <div class="container-page">
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
+          {study.results.map((metric) => <li><Metric metric={metric} /></li>)}
+        </ul>
+        <p class="mt-8 text-base text-muted">{study.resultsNote}</p>
+      </div>
+    </section>
+
+    <div class="container-page grid gap-12 py-16 min-[75rem]:grid-cols-[minmax(0,1fr)_12.5rem] md:py-24">
+      <article class="min-w-0" data-article>
+        <div class="case-prose"><slot /></div>
+
+        {
+          project.grafanaScreenshot && (
+            <figure class="mt-16">
+              <Image
+                src={project.grafanaScreenshot.src}
+                alt={project.grafanaScreenshot.alt}
+                widths={[400, 800, 1200]}
+                sizes="(width >= 75rem) 872px, 100vw"
+                class="w-full rounded-card border border-line"
+              />
+            </figure>
+          )
+        }
+
+        <footer class="mt-16 border-t border-line pt-8">
+          <h2 class="text-card">Tech stack</h2>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {project.stack.map((item) => <li class="flex"><Tag>{item}</Tag></li>)}
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <Button href={project.github} variant="ghost" icon="github" external>View on GitHub</Button>
+            {next && <Button href={next.caseStudy} iconEnd="arrow-right">Next case study</Button>}
+          </div>
+        </footer>
+      </article>
+
+      <nav aria-labelledby="toc-label" class="hidden min-[75rem]:block" data-toc>
+        <div class="sticky top-28">
+          <p id="toc-label" class="font-mono text-label tracking-widest text-muted uppercase">On this page</p>
+          <ul class="mt-4 border-l border-line">
+            {
+              sections.map(({ slug, text }) => (
+                <li>
+                  <a
+                    href={`#${slug}`}
+                    class="-ml-px flex min-h-11 items-center border-l border-transparent py-1 pl-4 text-base leading-6 text-muted hover:text-ivory aria-[current]:border-lavender aria-[current]:text-lavender"
+                  >
+                    {text}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-progress]")!;
+  const article = document.querySelector<HTMLElement>("[data-article]")!;
+  const items = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a")].map((link) => ({
+    link,
+    heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))!,
+  }));
+
+  function update() {
+    // Full when the end of the article is on screen.
+    const end = article.getBoundingClientRect().bottom + scrollY - innerHeight;
+    bar.style.scale = `${end > 0 ? Math.min(scrollY / end, 1) : 1} 1`;
+
+    // The last heading above a line 40% down the screen.
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atEnd
+      ? items.at(-1)
+      : items.findLast(({ heading }) => heading.getBoundingClientRect().top < innerHeight * 0.4);
+    for (const item of items) {
+      if (item === current) item.link.setAttribute("aria-current", "location");
+      else item.link.removeAttribute("aria-current");
+    }
+  }
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+</script>

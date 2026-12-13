@@ -15,3 +15,9 @@ export interface Picture {
   src: ImageMetadata;
   alt: string;
 }
+
+/** A statement that did not come from content-inventory.md. `source` says where it came from. */
+export interface SourcedFact {
+  text: string;
+  source: string;
+}

@@ -3,6 +3,15 @@ import { profile } from "../data/profile";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 import SocialLinks from "./SocialLinks.astro";
+import { withBase } from "../lib/url";
+
+interface Props {
+  /** False on other pages, where links go to the sections of the homepage. */
+  home?: boolean;
+}
+
+const { home = true } = Astro.props;
+const start = home ? "" : withBase("/");
 
 const links = [
   { id: "work", label: "Work" },
@@ -21,16 +30,16 @@ const linkClass =
 >
   <div class="container-page flex h-18 items-center gap-2 md:gap-8">
     <a
-      href="#top"
+      href={home ? "#top" : start}
       class="inline-flex min-h-11 min-w-11 items-center font-heading text-card font-semibold tracking-[-0.02em]"
-      aria-label="gp. Back to top"
+      aria-label={home ? "gp. Back to top" : "gp. Homepage"}
     >
       gp<span class="text-lavender">.</span>
     </a>
 
     <nav aria-label="Main" class="ml-auto hidden md:block">
       <ul class="flex gap-6 lg:gap-8">
-        {links.map(({ id, label }) => <li><a href={`#${id}`} class={`${linkClass} min-h-11 justify-center text-base text-muted`} data-nav-link>{label}</a></li>)}
+        {links.map(({ id, label }) => <li><a href={`${start}#${id}`} class={`${linkClass} min-h-11 justify-center text-base text-muted`} data-nav-link>{label}</a></li>)}
       </ul>
     </nav>
 
@@ -62,7 +71,7 @@ const linkClass =
           {
             links.map(({ id, label }) => (
               <li>
-                <a href={`#${id}`} class={`${linkClass} min-h-14 w-full font-heading text-menu font-semibold tracking-[-0.02em]`} data-nav-link>
+                <a href={`${start}#${id}`} class={`${linkClass} min-h-14 w-full font-heading text-menu font-semibold tracking-[-0.02em]`} data-nav-link>
                   {label}
                 </a>
               </li>
@@ -131,16 +140,15 @@ const linkClass =
     },
     { rootMargin: "-40% 0px -59% 0px" },
   );
-  for (const id of ids) {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  }
+  // Empty on pages other than the homepage.
+  const sections = ids.map((id) => document.getElementById(id)).filter((section) => section !== null);
+  for (const section of sections) observer.observe(section);
 
   addEventListener(
     "scroll",
     () => {
       updateBackground();
-      highlight();
+      if (sections.length) highlight();
     },
     { passive: true },
   );

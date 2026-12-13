@@ -1,0 +1,22 @@
+---
+import { caseStudyProjects } from "../data/case-studies";
+import { tryItSection } from "../data/try-it";
+import Button from "./Button.astro";
+import IdempotencyDemo from "./IdempotencyDemo";
+import Section from "./Section.astro";
+
+const ledgerline = caseStudyProjects.find((project) => project.id === "ledgerline");
+---
+
+<Section id="try-it" number="02" {...tryItSection}>
+  <IdempotencyDemo client:visible />
+  {
+    ledgerline && (
+      <div class="mt-8">
+        <Button href={ledgerline.caseStudy} variant="ghost" iconEnd="arrow-right">
+          Read the {ledgerline.name} case study
+        </Button>
+      </div>
+    )
+  }
+</Section>

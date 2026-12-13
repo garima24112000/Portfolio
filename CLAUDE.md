@@ -24,8 +24,9 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
 
 ## Structure
 
-- `src/data/`: typed content (`profile`, `experience`, `projects`, `skills`, `writing`, `impact`, shared `types`). `impact` picks existing metrics for the homepage strip and fails the build if one is missing
+- `src/data/`: typed content (`profile`, `experience`, `projects`, `skills`, `writing`, `impact`, `case-studies`, `try-it`, shared `types` and `metrics` helpers). `impact` picks existing metrics for the homepage strip and fails the build if one is missing
 - `src/assets/`: images that Astro optimizes, imported by the data files
+- `src/content/case-studies/`: one MDX file per case study, named after the project id
 - `src/pages/`, `src/layouts/`, `src/components/`, `src/styles/`: the site
 - `src/dev/`: the style guide, served by `npm run dev` only
 - `src/lib/url.ts`: `withBase()`
@@ -52,6 +53,7 @@ Tokens are defined in `src/styles/global.css` (`@theme`), each as a CSS variable
 | `line` | white at 8% | Card and tag borders |
 | `lavender` | #B5A4FA | Primary accent: links, buttons, focus rings, highlights |
 | `mint` | #6DE2C2 | ONLY metrics, results (including the last pipeline stage), and live/active states |
+| `coral` | #E08E84 | ONLY duplicates in `IdempotencyDemo` |
 | `white` | #FFFFFF | ONLY the background of company logo tiles |
 
 WCAG contrast (AA needs 4.5:1 for normal text):
@@ -62,6 +64,7 @@ WCAG contrast (AA needs 4.5:1 for normal text):
 | muted | 6.83 | 6.42 |
 | lavender | 8.74 | 7.73 |
 | mint | 12.04 | 10.65 |
+| coral | 7.58 | 6.7 |
 
 Midnight text on a lavender button is 8.74 (7.25 on hover). Recalculate if a color changes.
 
@@ -122,5 +125,7 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `ImagePlaceholder`: fallback for a flagship project with `image: null`. It is decorative, so show the project name next to it.
 - `SocialLinks`: the four social icons, all solid, each sized to look equally large. Used in `Hero` and the mobile menu.
 - `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, `mail` from Heroicons, everything else (`menu`, `close`, `arrow-up-right`, and so on) from Lucide. Decorative, so label the parent.
-- `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`. Below 768px the links, the Résumé button, and `SocialLinks` are in a full-screen menu that locks the page and returns focus to the menu button on close.
+- `CaseStudy` (layout): the page at `/projects/<id>/`. To add one, set `caseStudy` in `projects.ts`, add an entry in `case-studies.ts`, and add the MDX file. The text may only state facts from `src/data`; facts from a README go into `architecture` in `projects.ts` first, with their `source`. Order in `projects.ts` gives the number and the next link. `ArchitectureDiagram` draws the SVG and its text version, and `Decision` is one decision block.
+- `IdempotencyDemo`: React island, used in `TryIt` on the homepage and in the LedgerLine case study. Illustrative only: no network, no randomness. It uses container queries because the two places have different widths.
+- `Nav`: fixed, 72px high. Pass `home={false}` on other pages. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`. Below 768px the links, the Résumé button, and `SocialLinks` are in a full-screen menu that locks the page and returns focus to the menu button on close.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.

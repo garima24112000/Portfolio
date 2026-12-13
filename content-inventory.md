@@ -259,6 +259,21 @@ A duplicate-request test of 600 keys with 10 concurrent requests each produced *
 
 [View on GitHub](https://github.com/garima24112000/ledgerline)
 
+#### LedgerLine case study (redesign)
+
+- Question: What happens when the same payment request arrives ten times at once?
+- Text: `src/content/case-studies/ledgerline.mdx`, using only the facts above and below.
+- Architecture facts, from the ledgerline README. Garima to verify:
+  - A merchant backend sends each payment request with an Idempotency-Key header.
+  - gateway-api is the payments API. It handles idempotency, the double-entry ledger, reconciliation, and the outbox relay.
+  - gateway-api uses Redis for rate limits.
+  - mock-bank is a fake card processor. gateway-api calls it to authorize and capture payments.
+  - The ledger and the outbox are in the same PostgreSQL database, so a ledger entry and its event commit in one transaction.
+  - The outbox relay publishes payment events to Kafka.
+  - webhook-dispatcher reads the events from Kafka and delivers HMAC-signed webhooks.
+  - Failed deliveries go through retry topics, then to a dead-letter topic that can be replayed.
+  - demo-merchant receives the webhooks and verifies their signatures.
+
 ### Aalekh - Agentic AI Decision System
 
 - Card title: Aalekh - Agentic AI Decision System

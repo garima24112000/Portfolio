@@ -15,6 +15,7 @@
   --color-line: rgb(255 255 255 / 0.08);
   --color-lavender: #b5a4fa;
   --color-mint: #6de2c2;
+  --color-coral: #e08e84; /* Duplicates in IdempotencyDemo only. */
   --color-white: #ffffff; /* Company logo tiles only. */
 
   --font-sans: "Inter Variable", system-ui, sans-serif;
@@ -100,6 +101,87 @@
   @media (prefers-reduced-motion: no-preference) {
     animation: var(--animate-fade-up);
     animation-delay: calc(var(--step, 0) * 80ms);
+  }
+}
+
+/* A request travelling between the two boxes in IdempotencyDemo: down when stacked, right when side by side. */
+@utility demo-dot {
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: demo-down linear;
+
+  @container (width >= 28rem) {
+    top: 50%;
+    left: 0;
+    animation-name: demo-right;
+  }
+}
+
+@keyframes demo-down {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes demo-right {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+/* Text of a case study. Only styles what Markdown creates, not the components inside it. */
+@utility case-prose {
+  & > h2 {
+    font-size: var(--text-section);
+    line-height: var(--text-section--line-height);
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  & > * + h2 {
+    margin-top: 5rem;
+  }
+
+  & > p,
+  & > ul {
+    max-width: 42rem;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  & > p + p,
+  & > ul + p {
+    margin-top: 1.5rem;
+  }
+
+  & > p + figure {
+    margin-top: 2rem;
+  }
+
+  & > ul {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+
+  & > ul > li + li {
+    margin-top: 0.75rem;
+  }
+
+  & > * strong {
+    color: var(--color-ivory);
+    font-weight: 600;
   }
 }
 

@@ -1,0 +1,91 @@
+---
+// Draws a case study's architecture as SVG, in the same style as PipelineDiagram. The text version comes from
+// the project's `architecture` facts, so both must describe the same system.
+import { caseStudies, type DiagramNode } from "../data/case-studies";
+import { projects } from "../data/projects";
+import Disclosure from "./Disclosure.astro";
+
+interface Props {
+  /** Project id. */
+  project: string;
+}
+
+const { project: id } = Astro.props;
+const project = projects.find((item) => item.id === id);
+const diagram = caseStudies[id]?.diagram;
+if (!project?.architecture || !diagram) throw new Error(`ArchitectureDiagram: no architecture for "${id}"`);
+
+const layouts = [
+  { ...diagram.narrow, name: "narrow", noteSize: 10.5, class: "mx-auto max-w-md @min-[46rem]:hidden" },
+  { ...diagram.wide, name: "wide", noteSize: 11, class: "hidden @min-[46rem]:block" },
+];
+const titleY = (node: DiagramNode) => (node.parts ? node.y + 21 : node.y + node.h / 2 + (node.note ? -3 : 4));
+---
+
+<figure class="@container overflow-hidden rounded-card border border-line bg-surface">
+  <div class="p-2 md:p-4">
+    {
+      layouts.map((layout) => (
+        <svg
+          viewBox={`0 0 ${layout.width} ${layout.height}`}
+          class:list={["w-full font-mono", layout.class]}
+          role="img"
+          aria-label={`${project.name} architecture diagram. The text version below describes it.`}
+        >
+          <defs>
+            <pattern id={`${id}-grid-${layout.name}`} width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" class="stroke-line" />
+            </pattern>
+            <marker id={`${id}-arrow-${layout.name}`} viewBox="0 0 5 7" refX="5" refY="3.5" markerWidth="5" markerHeight="7" orient="auto">
+              <path d="m.5.5 4 3-4 3" fill="none" class="stroke-lavender" />
+            </marker>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#${id}-grid-${layout.name})`} />
+          {layout.arrows.map(([x1, y1, x2, y2]) => (
+            <line {...{ x1, y1, x2, y2 }} class="stroke-lavender/70" marker-end={`url(#${id}-arrow-${layout.name})`} />
+          ))}
+          {layout.nodes.map((node) => (
+            <g text-anchor="middle">
+              <rect
+                x={node.x}
+                y={node.y}
+                width={node.w}
+                height={node.h}
+                rx="8"
+                class:list={["fill-midnight", node.result ? "stroke-mint/40" : "stroke-line"]}
+              />
+              <text
+                x={node.x + node.w / 2}
+                y={titleY(node)}
+                font-size="12"
+                class={node.result ? "fill-mint" : "fill-ivory"}
+              >
+                {node.title}
+              </text>
+              {node.note && (
+                <text x={node.x + node.w / 2} y={titleY(node) + 16} font-size={layout.noteSize} class="fill-muted">
+                  {node.note}
+                </text>
+              )}
+              {node.parts?.map((part) => (
+                <>
+                  <rect x={part.x} y={part.y} width={part.w} height={part.h} rx="6" class="fill-surface stroke-line" />
+                  <text x={part.x + part.w / 2} y={part.y + part.h / 2 + 4} font-size="11" class="fill-ivory">
+                    {part.title}
+                  </text>
+                </>
+              ))}
+            </g>
+          ))}
+        </svg>
+      ))
+    }
+  </div>
+  <figcaption class="px-6 pb-4">
+    <Disclosure label="Text version" context="of the architecture diagram">
+      <ol class="list-decimal space-y-2 pb-2 pl-6 text-base text-muted">
+        {project.architecture.map((fact) => <li>{fact.text}</li>)}
+      </ol>
+    </Disclosure>
+  </figcaption>
+</figure>

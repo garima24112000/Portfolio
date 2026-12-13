@@ -45,7 +45,7 @@ const metric = project.metrics.find((item) => item.highlight);
       <Button href={project.github} variant="ghost" external ariaLabel={`GitHub: ${project.name}`}>GitHub</Button>
       {
         project.caseStudy && (
-          <Button href={project.caseStudy} variant="ghost" ariaLabel={`Case study: ${project.name}`}>
+          <Button href={project.caseStudy} variant="ghost" iconEnd="arrow-right" ariaLabel={`Case study: ${project.name}`}>
             Case study
           </Button>
         )

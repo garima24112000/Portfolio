@@ -1,0 +1,55 @@
+---
+---
+
+import ArchitectureDiagram from "../../components/ArchitectureDiagram.astro";
+import Decision from "../../components/Decision.astro";
+import IdempotencyDemo from "../../components/IdempotencyDemo";
+
+{/* State only facts from src/data. README facts must be in `architecture` in projects.ts first. */}
+
+## The problem
+
+The same payment request can reach a server more than once, even at the same moment. If each copy creates a payment, the customer is charged again and the ledger records money that should not have moved. I built LedgerLine around financial correctness, concurrency safety, and reliable event delivery to prevent that.
+
+## Architecture
+
+LedgerLine is four Java 21 and Spring Boot services. The gateway writes the ledger and the outbox to PostgreSQL, Kafka carries the payment events, and a dispatcher turns them into signed webhooks.
+
+<ArchitectureDiagram project="ledgerline" />
+
+## Key engineering decisions
+
+<div class="grid gap-6 md:grid-cols-2">
+  <Decision title="Idempotent payments">
+    Payments are idempotent: repeating a request with the same key does not create another payment. I tested this with 600 keys and 10 concurrent requests for each. The result was 600 payments and 0 duplicates.
+  </Decision>
+  <Decision title="A ledger the database protects">
+    The double-entry ledger lives in PostgreSQL, and the database itself enforces the balance invariants. Journal entries are append-only, so a refund is a reversing entry, not an edit. Payments in an uncertain state go through reconciliation.
+  </Decision>
+  <Decision title="Transactional outbox">
+    A ledger update and its payment event commit atomically, so one cannot be saved without the other. The outbox holds the event until it is published to Kafka.
+  </Decision>
+  <Decision title="Signed webhooks that can fail safely">
+    Webhooks are HMAC-signed. Failed deliveries go to retry topics, and the ones that still fail can be recovered from a dead-letter topic. Merchants are isolated from each other.
+  </Decision>
+</div>
+
+## Try it
+
+<IdempotencyDemo client:visible />
+
+## Testing and results
+
+- **Integration tests** run on JUnit and Testcontainers.
+- **Load tests** run on k6, and each one ends with a ledger audit.
+- **The duplicate-request test** sent 600 keys with 10 concurrent requests each. It produced 600 payments and 0 duplicates.
+
+Local load testing sustained 231 req/s at 176 ms p99 with 0% errors before reaching a shared-ledger-row contention boundary.
+
+I diagnosed the bottleneck through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry. The ledger remained balanced, with global net = 0.
+
+## Deployment
+
+I deployed LedgerLine to AWS EKS and RDS with Terraform and Helm, from GitHub Actions with OIDC-based AWS authentication.
+
+The deployment was verified, then torn down with a scripted teardown. It is not running today.

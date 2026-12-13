@@ -4,7 +4,7 @@ import dungeonMaster from "../assets/projects/DMRAG.png";
 import imageCaptioning from "../assets/projects/icb.png";
 import incomePrediction from "../assets/projects/mlpredict.png";
 import travelobligator from "../assets/projects/travelobligator.png";
-import type { Metric, Picture } from "./types";
+import type { Metric, Picture, SourcedFact } from "./types";
 
 export const projectTags = [
   "Agentic AI",
@@ -58,8 +58,12 @@ export interface Project {
   github: string;
   liveUrl: string | null;
   liveLabel?: string;
-  /** Cards show a "Case study" link only when this is set. */
+  /** Path of the case study, "/projects/<id>/". Also needs an entry in case-studies.ts and an MDX file. */
   caseStudy?: string;
+  /** How the system fits together, in order. Shown as the text version of the architecture diagram. */
+  architecture?: SourcedFact[];
+  /** Shown in the case study when set. */
+  grafanaScreenshot?: Picture;
 }
 
 export const workSection = {
@@ -329,6 +333,45 @@ export const projects: Project[] = [
     image: null,
     github: "https://github.com/garima24112000/ledgerline",
     liveUrl: null,
+    caseStudy: "/projects/ledgerline/",
+    architecture: [
+      {
+        text: "A merchant backend sends each payment request with an Idempotency-Key header.",
+        source: "ledgerline README",
+      },
+      {
+        text: "gateway-api is the payments API. It handles idempotency, the double-entry ledger, reconciliation, and the outbox relay.",
+        source: "ledgerline README",
+      },
+      {
+        text: "gateway-api uses Redis for rate limits.",
+        source: "ledgerline README",
+      },
+      {
+        text: "mock-bank is a fake card processor. gateway-api calls it to authorize and capture payments.",
+        source: "ledgerline README",
+      },
+      {
+        text: "The ledger and the outbox are in the same PostgreSQL database, so a ledger entry and its event commit in one transaction.",
+        source: "ledgerline README",
+      },
+      {
+        text: "The outbox relay publishes payment events to Kafka.",
+        source: "ledgerline README",
+      },
+      {
+        text: "webhook-dispatcher reads the events from Kafka and delivers HMAC-signed webhooks.",
+        source: "ledgerline README",
+      },
+      {
+        text: "Failed deliveries go through retry topics, then to a dead-letter topic that can be replayed.",
+        source: "ledgerline README",
+      },
+      {
+        text: "demo-merchant receives the webhooks and verifies their signatures.",
+        source: "ledgerline README",
+      },
+    ],
   },
   {
     id: "diagnostic-copilot",
