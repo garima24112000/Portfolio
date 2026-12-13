@@ -17,9 +17,9 @@ if (!project.pipeline) throw new Error(`ProjectCard: ${project.name} has no pipe
 const metric = project.metrics.find((item) => item.highlight);
 ---
 
-<Card as="article" id={`project-${project.id}`} flush>
+<Card as="article" id={`project-${project.id}`} flush class="flex h-full flex-col">
   <PipelineDiagram name={project.name} stages={project.pipeline} class="rounded-t-card border-b border-line" />
-  <div class="p-6 md:p-8">
+  <div class="flex grow flex-col p-6 md:p-8">
     <p class="font-mono text-label text-muted">{project.category}</p>
     <h3 class="mt-2 text-card">{project.name}</h3>
     {/* Room for two lines on tablets, where long statuses wrap, so hooks line up across a row. */}
@@ -41,7 +41,7 @@ const metric = project.metrics.find((item) => item.highlight);
         </Disclosure>
       )
     }
-    <div class="mt-6 flex flex-wrap gap-4">
+    <div class="mt-auto flex flex-wrap gap-4 pt-6">
       <Button href={project.github} variant="ghost" external ariaLabel={`GitHub: ${project.name}`}>GitHub</Button>
       {
         project.caseStudy && (
