@@ -8,7 +8,7 @@ Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work 
 - `content-inventory.md` is the source for `src/data`. When content changes, update both.
 - Leave `verified: false` on a metric until Garima confirms the number.
 - Projects with `image: null` get a clean placeholder. Do not bring back images marked "Dropped" in `content-inventory.md`.
-- Do not show the resume link as current while `profile.resumeIsCurrent` is `false`.
+- `profile.resumeIsCurrent` is `false` until Garima uploads a new resume. The "Résumé" buttons may link to the old one until then, but it must be updated before launch.
 
 ## Stack
 
@@ -23,9 +23,10 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
 
 ## Structure
 
-- `src/data/`: typed content (`profile`, `experience`, `projects`, `skills`, `writing`, shared `types`)
+- `src/data/`: typed content (`profile`, `experience`, `projects`, `skills`, `writing`, `impact`, shared `types`). `impact` picks existing metrics for the homepage strip and fails the build if one is missing
 - `src/assets/`: images that Astro optimizes, imported by the data files
 - `src/pages/`, `src/layouts/`, `src/components/`, `src/styles/`: the site
+- `src/dev/`: the style guide, served by `npm run dev` only
 - `src/lib/url.ts`: `withBase()`
 - `.github/workflows/deploy.yml`: deploys on push to `main`. Read "At launch" in `TODO.md` first.
 - `legacy/`: the old HTML5 UP site, not part of the build. Its image paths point to `images/`, so it does not display fully from there.
@@ -37,7 +38,7 @@ The site lives under `/Portfolio`. Wrap every internal link and `public/` path i
 
 ## Design system
 
-Tokens are defined in `src/styles/global.css` (`@theme`), each as a CSS variable and a Tailwind utility. Tailwind's default colors are removed, so only the colors below work. See every component at `/styleguide/` in `npm run dev`. That page is `noindex` and left out of the sitemap.
+Tokens are defined in `src/styles/global.css` (`@theme`), each as a CSS variable and a Tailwind utility. Tailwind's default colors are removed, so only the colors below work. See every component at `/styleguide/` in `npm run dev`. `astro.config.ts` adds that route in dev only, so builds never contain it.
 
 ### Colors
 
@@ -63,7 +64,7 @@ WCAG contrast (AA needs 4.5:1 for normal text):
 Midnight text on a lavender button is 8.74 (7.25 on hover). Recalculate if a color changes.
 
 - One gradient only: `hero-gradient` (radial, lavender at 6%), behind the hero and nowhere else.
-- No glassmorphism, no glows, no other gradients.
+- No glassmorphism, no glows, no other gradients. One exception: the nav has a light backdrop blur after scrolling.
 
 ### Typography
 
@@ -94,6 +95,7 @@ Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
 
 - Every interactive element shows the global lavender `:focus-visible` ring. Never remove an outline.
 - Put all motion behind `motion-safe:`, or `prefers-reduced-motion` in CSS.
+- Hero entrance: the `entrance` utility fades up 12px, staggered 80ms by `--step`. Use it in the hero only.
 - Tap targets are at least 44px (`min-h-11 min-w-11`).
 
 ### Components
@@ -101,10 +103,12 @@ Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
 In `src/components/`. Use Astro, and React only when interactivity needs it.
 
 - `Section`: `id`, `number`, `label`, `heading`, optional `subheading`.
-- `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
+- `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` goes before the text, `iconEnd` after it. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
 - `Tag`: mono chip, not interactive.
 - `StatusBadge`: `tone` `live` (mint dot, optional `pulse`) or `past` (neutral dot, for finished work).
-- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production.
+- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds a "Source: …" line.
 - `Card`: lifts 4px with a lavender 40% border on hover, 200ms ease.
 - `ImagePlaceholder`: for `image: null`. It is decorative, so show the project name next to it.
-- `Icon`: `github`, `linkedin`, `medium`, `mail`, `arrow-up-right`, `arrow-down-right`. Decorative, so label the parent.
+- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `arrow-up-right`, `arrow-down-right`) from Lucide. Decorative, so label the parent.
+- `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`.
+- `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.

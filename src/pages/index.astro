@@ -1,29 +1,31 @@
 ---
-// Placeholder: proves the data files load. Replaced by the real homepage later.
+import Hero from "../components/Hero.astro";
+import ImpactStrip from "../components/ImpactStrip.astro";
+import Nav from "../components/Nav.astro";
+import Section from "../components/Section.astro";
 import Base from "../layouts/Base.astro";
-import { experience } from "../data/experience";
-import { profile } from "../data/profile";
-import { projects } from "../data/projects";
-import { skillGroups } from "../data/skills";
-import { writing } from "../data/writing";
-import { withBase } from "../lib/url";
 
-const counts = [
-  ["Education entries (profile.ts)", profile.education.length],
-  ["Experience entries (experience.ts)", experience.length],
-  ["Projects (projects.ts)", projects.length],
-  ["Skill groups (skills.ts)", skillGroups.length],
-  ["Articles (writing.ts)", writing.length],
-] as const;
+// Empty for now, so the nav has somewhere to go.
+const placeholders = [
+  { id: "work", number: "01", label: "Selected work", heading: "Work" },
+  { id: "experience", number: "02", label: "Experience", heading: "Experience" },
+  { id: "about", number: "03", label: "About", heading: "About" },
+  { id: "writing", number: "04", label: "Writing", heading: "Writing" },
+  { id: "contact", number: "05", label: "Contact", heading: "Contact" },
+];
 ---
 
 <Base>
-  <main class="container-page py-12">
-    <h1 class="text-hero">
-      <a href={withBase("/")}>{profile.name}</a>
-    </h1>
-    <ul class="mt-6 space-y-1">
-      {counts.map(([label, count]) => <li>{label}: {count}</li>)}
-    </ul>
+  <Nav />
+  <main>
+    <Hero />
+    <ImpactStrip />
+    {
+      placeholders.map((section) => (
+        <Section {...section}>
+          <div class="h-[40vh]" />
+        </Section>
+      ))
+    }
   </main>
 </Base>

@@ -1,0 +1,136 @@
+---
+import { profile } from "../data/profile";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+const links = [
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "writing", label: "Writing" },
+  { id: "contact", label: "Contact" },
+];
+const linkClass =
+  "inline-flex min-h-11 min-w-11 items-center text-base text-muted hover:text-ivory aria-[current]:text-lavender motion-safe:transition-colors motion-safe:duration-200";
+---
+
+<header
+  data-nav
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent data-[solid]:border-line data-[solid]:bg-midnight/85 data-[solid]:backdrop-blur-sm motion-safe:transition-colors motion-safe:duration-200"
+>
+  <div class="container-page flex h-18 items-center gap-2 md:gap-8">
+    <a
+      href="#top"
+      class="inline-flex min-h-11 min-w-11 items-center font-heading text-card font-semibold tracking-[-0.02em]"
+      aria-label="gp. Back to top"
+    >
+      gp<span class="text-lavender">.</span>
+    </a>
+
+    <nav aria-label="Main" class="ml-auto hidden md:block">
+      <ul class="flex gap-6 lg:gap-8">
+        {links.map(({ id, label }) => <li><a href={`#${id}`} class={`${linkClass} justify-center`} data-nav-link>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <Button href={profile.resumeUrl} variant="ghost" external class="ml-auto md:ml-0">Résumé</Button>
+
+    <button
+      type="button"
+      class="-mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-pill md:hidden"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-button
+    >
+      <Icon name="menu" size={24} class="in-aria-expanded:hidden" />
+      <Icon name="close" size={24} class="hidden in-aria-expanded:block" />
+    </button>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Main" class="border-t border-line bg-midnight md:hidden" data-menu hidden>
+    <ul class="container-page py-4">
+      {
+        links.map(({ id, label }) => (
+          <li>
+            <a href={`#${id}`} class={`${linkClass} w-full`} data-nav-link>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-nav]")!;
+  const button = nav.querySelector<HTMLButtonElement>("[data-menu-button]")!;
+  const menu = nav.querySelector<HTMLElement>("[data-menu]")!;
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")];
+  const ids = [...new Set(links.map((link) => link.hash.slice(1)))];
+  const isOpen = () => !menu.hidden;
+
+  // Solid background after 80px, or while the menu is open.
+  const updateBackground = () => nav.toggleAttribute("data-solid", scrollY > 80 || isOpen());
+
+  function setMenu(open: boolean, returnFocus = false) {
+    menu.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    updateBackground();
+    if (open) menu.querySelector("a")?.focus();
+    else if (returnFocus) button.focus();
+  }
+
+  button.addEventListener("click", () => setMenu(!isOpen()));
+  menu.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) setMenu(false, true);
+  });
+  // Close when focus or a click moves outside the nav.
+  nav.addEventListener("focusout", (event) => {
+    if (isOpen() && event.relatedTarget && !nav.contains(event.relatedTarget as Node)) setMenu(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !nav.contains(event.target as Node)) setMenu(false);
+  });
+  matchMedia("(width >= 48rem)").addEventListener("change", () => setMenu(false));
+
+  // Highlight the section crossing a line 40% down the screen.
+  const visible = new Set<string>();
+  function highlight() {
+    // A short last section may never reach the line, so the end of the page counts as that section.
+    const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? ids.at(-1) : ids.findLast((id) => visible.has(id));
+    for (const link of links) {
+      if (link.hash === `#${current}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target.id);
+        else visible.delete(entry.target.id);
+      }
+      highlight();
+    },
+    { rootMargin: "-40% 0px -59% 0px" },
+  );
+  for (const id of ids) {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  }
+
+  addEventListener(
+    "scroll",
+    () => {
+      updateBackground();
+      highlight();
+    },
+    { passive: true },
+  );
+  updateBackground();
+</script>

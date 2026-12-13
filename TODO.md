@@ -1,6 +1,9 @@
 # TODO
 
 - [ ] LedgerLine: real screenshot of the 231 req/s run (Garima will provide)
+- [ ] Impact strip: LedgerLine metric, waiting for wording that matches the data
+- [ ] New resume: update `resumeUrl` and set `resumeIsCurrent: true` in `src/data/profile.ts`
+- [ ] Favicon: the site has none yet
 
 ## At launch
 

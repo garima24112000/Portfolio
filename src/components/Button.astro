@@ -10,6 +10,8 @@ interface Props {
   external?: boolean;
   /** Shown before the text. */
   icon?: IconName;
+  /** Shown after the text. */
+  iconEnd?: IconName;
   /** Required for icon-only buttons. Otherwise it must contain the visible text. */
   ariaLabel?: string;
   type?: "button" | "submit";
@@ -21,6 +23,7 @@ const {
   variant = "primary",
   external = false,
   icon,
+  iconEnd,
   ariaLabel,
   type = "button",
   class: className,
@@ -48,6 +51,7 @@ const attributes = href
 <Element class:list={classes} aria-label={label} {...attributes}>
   {icon && <Icon name={icon} />}
   <slot />
+  {iconEnd && <Icon name={iconEnd} size={16} />}
   {external && !iconOnly && <Icon name="arrow-up-right" size={16} />}
   {external && !label && <span class="sr-only">(opens in a new tab)</span>}
 </Element>

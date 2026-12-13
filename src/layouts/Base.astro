@@ -5,14 +5,11 @@ import { profile } from "../data/profile";
 interface Props {
   title?: string;
   description?: string;
-  /** Ask search engines not to list the page. Also exclude it from the sitemap in astro.config.ts. */
-  noindex?: boolean;
 }
 
 const {
   title = `${profile.name} | ${profile.headline}`,
   description = profile.seo.description,
-  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -25,7 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e1017" />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="canonical" href={canonical} />
   </head>
   <body>
     <slot />

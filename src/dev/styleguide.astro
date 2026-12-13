@@ -1,4 +1,5 @@
 ---
+// Dev only. astro.config.ts adds this route for `npm run dev`, so it never reaches a build.
 import Button from "../components/Button.astro";
 import Card from "../components/Card.astro";
 import Icon, { type IconName } from "../components/Icon.astro";
@@ -21,7 +22,16 @@ const colors = [
   { name: "mint", hex: "#6DE2C2", use: "Metrics, results, live states only", swatch: "bg-mint" },
 ];
 
-const icons: IconName[] = ["github", "linkedin", "medium", "mail", "arrow-up-right", "arrow-down-right"];
+const icons: IconName[] = [
+  "github",
+  "linkedin",
+  "medium",
+  "mail",
+  "menu",
+  "close",
+  "arrow-up-right",
+  "arrow-down-right",
+];
 
 const project = (id: string) => {
   const match = projects.find((p) => p.id === id);
@@ -45,7 +55,7 @@ const metrics = [
 ];
 ---
 
-<Base title={`Style guide | ${profile.name}`} noindex>
+<Base title={`Style guide | ${profile.name}`}>
   <main>
     <header class="hero-gradient py-24 md:py-36">
       <div class="container-page">
@@ -122,6 +132,7 @@ const metrics = [
       <div class="flex flex-wrap gap-4">
         <Button href="#buttons">Primary link</Button>
         <Button href={profile.contact.github} external>Primary external</Button>
+        <Button href="#buttons" iconEnd="arrow-down-right">Primary with end icon</Button>
         <Button>Primary button</Button>
       </div>
       <div class="mt-6 flex flex-wrap gap-4">
@@ -160,7 +171,7 @@ const metrics = [
 
     <Section id="metrics" number="06" label="Metrics" heading="Metrics">
       <div class="grid gap-8 md:grid-cols-3">
-        {metrics.map((metric) => <Metric metric={metric} />)}
+        {metrics.map((metric, i) => <Metric metric={metric} sourceName={i === 0 ? "Ops Copilot" : undefined} />)}
       </div>
       {
         import.meta.env.DEV && (

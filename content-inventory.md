@@ -20,6 +20,15 @@ The base is `index.html` on `main` at commit `58b412f`, copied as it appears. It
 - Navigation: About, Experience, Projects, Skills, Writing, Resume, Contact
 - Footer: © 2026 Garima Prachi
 
+## Hero (redesign)
+
+Supplied by Garima on 2026-12-13 for the new homepage.
+
+- Badge, shown while `openToWork` is true: Open to full-time AI & software engineering roles
+- Greeting: Hey, I'm Garima Prachi.
+- Heading: Beyond the prototype. / Engineering AI that works.
+- Intro: AI and software engineer. I build agentic and retrieval systems, and the evaluation, backends, and data pipelines that make them reliable.
+
 ## About
 
 Strength badges:

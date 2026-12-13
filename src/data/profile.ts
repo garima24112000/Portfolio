@@ -17,6 +17,9 @@ export interface Profile {
   focusAreas: string[];
   tagline: string;
   strengths: string[];
+  /** Shows the "open to work" badge in the hero. */
+  openToWork: boolean;
+  hero: { openToWorkLabel: string; greeting: string; heading: [string, string]; intro: string };
   /** One string per paragraph. */
   about: string[];
   portrait: Picture;
@@ -42,6 +45,14 @@ export const profile: Profile = {
     "Machine Learning",
     "SQL & Data Systems",
   ],
+  openToWork: true,
+  hero: {
+    openToWorkLabel: "Open to full-time AI & software engineering roles",
+    greeting: "Hey, I'm Garima Prachi.",
+    heading: ["Beyond the prototype.", "Engineering AI that works."],
+    intro:
+      "AI and software engineer. I build agentic and retrieval systems, and the evaluation, backends, and data pipelines that make them reliable.",
+  },
   about: [
     "I am Garima Prachi, an AI and software engineer with an M.S. in Data Science from Stony Brook University (GPA: 3.70/4.0) and a B.Tech. in Computer Science and Systems Engineering. I build AI-powered applications and intelligent systems, along with the backend and data infrastructure they depend on.",
     "My professional work spans retrieval evaluation at Spotline, agentic document automation at Grant Thornton, payment backends at Razorpay, and analytics and research data quality at Stony Brook. My own projects cover incident-triage agents, grounded AI planning, machine learning, and a double-entry payment ledger deployed on AWS. I care about reliability, correctness, evaluation, and scalability: measuring retrieval instead of assuming it works, keeping LLM output behind deterministic checks, testing failure paths, and judging the work by whether it solves the real problem.",
