@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import { profile } from "../data/profile";
+import { writing, writingSection } from "../data/writing";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+<Section id="writing" number="05" {...writingSection}>
+  <ul class="grid gap-6 md:grid-cols-3 lg:gap-8">
+    {
+      writing.map((article) => (
+        <li>
+          <Card as="a" href={article.url} target="_blank" rel="noopener" flush class="group flex h-full flex-col">
+            <div class="aspect-video overflow-hidden rounded-t-card border-b border-line">
+              {/* The title below names the link, so the cover is decorative here. */}
+              <Image
+                src={article.image.src}
+                alt=""
+                width={768}
+                height={432}
+                widths={[400, 560, 768]}
+                sizes="(width >= 75rem) 352px, (width >= 48rem) 33vw, 100vw"
+                fit="cover"
+                position="top"
+                loading="lazy"
+                class="size-full object-cover object-top"
+              />
+            </div>
+            <div class="flex grow flex-col p-6">
+              <p class="font-mono text-label text-muted">
+                <time datetime={article.date}>{formatDate(article.date)}</time>
+              </p>
+              <h3 class="mt-4 mb-6 text-card">{article.title}</h3>
+              <p class="mt-auto flex items-center gap-2 text-base font-medium text-lavender group-hover:underline group-hover:underline-offset-4">
+                Read on Medium
+                <Icon name="arrow-up-right" size={16} />
+                <span class="sr-only">(opens in a new tab)</span>
+              </p>
+            </div>
+          </Card>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-12">
+    <Button href={profile.contact.medium} variant="ghost" external>More on Medium</Button>
+  </div>
+</Section>

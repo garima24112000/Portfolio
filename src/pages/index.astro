@@ -1,19 +1,15 @@
 ---
 import About from "../components/About.astro";
 import Capabilities from "../components/Capabilities.astro";
+import Contact from "../components/Contact.astro";
 import Experience from "../components/Experience.astro";
+import Footer from "../components/Footer.astro";
 import Hero from "../components/Hero.astro";
 import ImpactStrip from "../components/ImpactStrip.astro";
 import Nav from "../components/Nav.astro";
-import Section from "../components/Section.astro";
 import Work from "../components/Work.astro";
+import Writing from "../components/Writing.astro";
 import Base from "../layouts/Base.astro";
-
-// Empty for now, so the nav has somewhere to go.
-const placeholders = [
-  { id: "writing", number: "05", label: "Writing", heading: "Writing" },
-  { id: "contact", number: "06", label: "Contact", heading: "Contact" },
-];
 ---
 
 <Base>
@@ -25,12 +21,8 @@ const placeholders = [
     <Experience />
     <Capabilities />
     <About />
-    {
-      placeholders.map((section) => (
-        <Section {...section}>
-          <div class="h-[40vh]" />
-        </Section>
-      ))
-    }
+    <Writing />
+    <Contact />
   </main>
+  <Footer />
 </Base>

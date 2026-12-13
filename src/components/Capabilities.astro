@@ -1,6 +1,6 @@
 ---
 import { experience } from "../data/experience";
-import { projects, type ProjectTier } from "../data/projects";
+import { projects } from "../data/projects";
 import { capabilities, capabilitiesSection, skillGroups } from "../data/skills";
 import Card from "./Card.astro";
 import Disclosure from "./Disclosure.astro";
@@ -8,16 +8,27 @@ import Icon from "./Icon.astro";
 import Section from "./Section.astro";
 import Tag from "./Tag.astro";
 
-const tierOrder: Record<ProjectTier, number> = { flagship: 0, featured: 1, archive: 3 };
-// Every place a skill can be proven, in display order: flagship, featured, companies, archive.
-const places = [
+interface Place {
+  name: string;
+  href: string;
+  kind: "project" | "employer";
+  archived: boolean;
+}
+
+const places: Place[] = [
   ...projects.map((project) => ({
     name: project.name,
     href: `#project-${project.id}`,
-    order: tierOrder[project.tier],
+    kind: "project" as const,
+    archived: project.tier === "archive",
   })),
-  ...experience.map((entry) => ({ name: entry.shortName, href: `#role-${entry.id}`, order: 2 })),
-].sort((a, b) => a.order - b.order);
+  ...experience.map((entry) => ({
+    name: entry.shortName,
+    href: `#role-${entry.id}`,
+    kind: "employer" as const,
+    archived: false,
+  })),
+];
 
 /** Finds the place for a `usedIn` name. Also matches shortened names, such as "Income Prediction". */
 const findPlace = (name: string) => {
@@ -26,17 +37,31 @@ const findPlace = (name: string) => {
   return match;
 };
 
+/**
+ * Two projects, then two employers. Places listed by both merged groups come first, then the order in
+ * `usedIn`. Archive projects only fill gaps.
+ */
+function provenIn(names: string[]) {
+  const counts = new Map<Place, number>();
+  for (const place of names.map(findPlace)) counts.set(place, (counts.get(place) ?? 0) + 1);
+  // Sorting is stable, so ties keep the `usedIn` order.
+  const ranked = [...counts]
+    .sort(([a, aCount], [b, bCount]) => Number(a.archived) - Number(b.archived) || bCount - aCount)
+    .map(([place]) => place);
+  const pick = (kind: Place["kind"]) => ranked.filter((place) => place.kind === kind).slice(0, 2);
+  return [...pick("project"), ...pick("employer")];
+}
+
 const cards = capabilities.map((capability) => {
   const groups = capability.groups.map((name) => {
     const group = skillGroups.find((item) => item.name === name);
     if (!group) throw new Error(`Capabilities: no skill group "${name}"`);
     return group;
   });
-  const used = new Set(groups.flatMap((group) => group.usedIn).map(findPlace));
   return {
     ...capability,
     tools: [...new Set(groups.flatMap((group) => group.items))],
-    provenIn: places.filter((place) => used.has(place)).slice(0, 4),
+    provenIn: provenIn(groups.flatMap((group) => group.usedIn)),
   };
 });
 ---

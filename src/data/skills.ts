@@ -283,7 +283,7 @@ export interface Capability {
 export const capabilitiesSection = {
   label: "Capabilities",
   heading: "What I can build.",
-  subheading: "Every skill here is backed by shipped work.",
+  subheading: "Every skill here is backed by real work.",
 };
 
 export const capabilities: Capability[] = [

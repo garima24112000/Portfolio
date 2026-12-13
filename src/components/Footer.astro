@@ -1,0 +1,17 @@
+---
+import { footer } from "../data/profile";
+import Icon from "./Icon.astro";
+---
+
+<footer class="border-t border-line">
+  <div
+    class="container-page flex flex-col items-center gap-2 py-8 text-center text-base md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6"
+  >
+    <p class="md:justify-self-start">{footer.copyright}</p>
+    <p class="font-mono text-label text-muted">{footer.credit}</p>
+    <a href="#top" class="inline-flex min-h-11 items-center gap-2 hover:text-lavender md:justify-self-end">
+      Back to top
+      <Icon name="arrow-up" size={16} />
+    </a>
+  </div>
+</footer>

@@ -98,9 +98,8 @@ export const profile: Profile = {
 export const aboutSection = {
   label: "About",
   heading: "The person behind the systems.",
-  /** Condensed from `profile.about`. */
   intro:
-    "I'm an AI and software engineer with an M.S. in Data Science from Stony Brook University and a B.Tech. in Computer Science and Systems Engineering. My professional work spans retrieval evaluation, agentic document automation, payment backends, and analytics and research data quality, and my own projects include incident-triage agents and a double-entry payment ledger. I care about reliability, correctness, evaluation, and scalability.",
+    "I'm an AI and software engineer with an M.S. in Data Science from Stony Brook University. I've worked on retrieval evaluation at Spotline, agentic document automation at Grant Thornton, payment backends at Razorpay, and research data quality at Stony Brook. Whatever I build, I want to know it's reliable, correct, and measured, not just that it runs.",
   principles: [
     "Measure retrieval instead of assuming it works.",
     "Keep LLM output behind deterministic checks.",
@@ -116,3 +115,17 @@ export const aboutSection = {
   ],
   recognition: "Spot Award · Razorpay",
 } as const;
+
+export const contactSection = {
+  label: "Contact",
+  heading: "Let's build something that works.",
+  /** Shown while `openToWork` is true. */
+  openLine:
+    "I'm looking for full-time AI and software engineering roles. If you're hiring or want to talk shop, my inbox is open.",
+  closedLine: "Want to talk shop? My inbox is open.",
+};
+
+export const footer = {
+  copyright: "© 2026 Garima Prachi",
+  credit: "Designed & built by me with Astro.",
+};

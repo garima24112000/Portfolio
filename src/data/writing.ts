@@ -11,6 +11,12 @@ export interface Article {
   image: Picture;
 }
 
+export const writingSection = {
+  label: "Writing",
+  heading: "Things I've learned, written down.",
+};
+
+/** Newest first. */
 export const writing: Article[] = [
   {
     title: "The Invisible Parts of AI Projects That Took Me the Longest to Understand",

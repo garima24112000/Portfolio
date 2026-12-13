@@ -51,7 +51,7 @@ Beyond code and data, I am a curious and creative person who enjoys exploring di
 ### About section (redesign)
 
 - Heading: The person behind the systems.
-- Intro, condensed from the text above: I'm an AI and software engineer with an M.S. in Data Science from Stony Brook University and a B.Tech. in Computer Science and Systems Engineering. My professional work spans retrieval evaluation, agentic document automation, payment backends, and analytics and research data quality, and my own projects include incident-triage agents and a double-entry payment ledger. I care about reliability, correctness, evaluation, and scalability.
+- Intro: I'm an AI and software engineer with an M.S. in Data Science from Stony Brook University. I've worked on retrieval evaluation at Spotline, agentic document automation at Grant Thornton, payment backends at Razorpay, and research data quality at Stony Brook. Whatever I build, I want to know it's reliable, correct, and measured, not just that it runs.
 - How I work: Measure retrieval instead of assuming it works. / Keep LLM output behind deterministic checks. / Test the failure paths, not just the happy path. / Judge the work by whether it solves the real problem.
 - Off the clock: Dancing is my therapy / Indian mythology and literature / Traveling / Thought-provoking movies and series / Games that challenge how I think
 - Recognition: Spot Award · Razorpay
@@ -654,7 +654,7 @@ Listed skills are backed by my professional work or projects, and each group nam
 
 ### Capabilities section (redesign)
 
-- Heading: What I can build. Subheading: Every skill here is backed by shipped work.
+- Heading: What I can build. Subheading: Every skill here is backed by real work.
 - Intelligent Systems (AI Engineering & Generative AI, Retrieval & RAG): Agents, RAG, tool calling, and LLM evaluation, grounded and measured.
 - Backend Engineering (Software & Backend Engineering, Databases, Search & Messaging): APIs, microservices, concurrency, and event-driven systems built for correctness.
 - Infrastructure & Reliability (Cloud, DevOps & Observability, Testing & Quality): Cloud deployment, CI/CD, observability, and tests that cover the failure paths.
@@ -680,7 +680,20 @@ Listed skills are backed by my professional work or projects, and each group nam
 
 Note: titles and dates (UTC) come from the Medium RSS feed. The live page uses shorter titles and no dates.
 
+### Writing section (redesign)
+
+- Heading: Things I've learned, written down.
+
 ## Contact
+
+### Contact section and footer (redesign)
+
+- Heading: Let's build something that works.
+- While `openToWork` is true: I'm looking for full-time AI and software engineering roles. If you're hiring or want to talk shop, my inbox is open.
+- Otherwise: Want to talk shop? My inbox is open.
+- Footer: © 2026 Garima Prachi / Designed & built by me with Astro.
+
+### Contact details
 
 Section heading: Contact Information
 
