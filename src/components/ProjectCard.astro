@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { isLive, type Project } from "../data/projects";
 import Button from "./Button.astro";
 import Card from "./Card.astro";
-import Icon from "./Icon.astro";
+import Disclosure from "./Disclosure.astro";
 import ImagePlaceholder from "./ImagePlaceholder.astro";
 import Metric from "./Metric.astro";
 import StatusBadge from "./StatusBadge.astro";
@@ -52,17 +52,11 @@ const metric = project.metrics.find((item) => item.highlight);
     </ul>
     {
       project.team && project.myContributions.length > 0 && (
-        <details class="group mt-6 border-t border-line pt-2">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-base font-medium hover:text-lavender [&::-webkit-details-marker]:hidden">
-            <span>
-              My contributions<span class="sr-only"> to {project.name}</span>
-            </span>
-            <Icon name="chevron-down" class="group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" />
-          </summary>
-          <ul class="mt-2 list-disc space-y-2 pl-6 text-base text-muted">
+        <Disclosure label="My contributions" context={`to ${project.name}`} class="mt-6">
+          <ul class="list-disc space-y-2 pl-6 text-base text-muted">
             {project.myContributions.map((item) => <li>{item}</li>)}
           </ul>
-        </details>
+        </Disclosure>
       )
     }
     <div class="mt-auto flex flex-wrap gap-4 pt-6">

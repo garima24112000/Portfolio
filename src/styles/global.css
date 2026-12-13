@@ -15,6 +15,7 @@
   --color-line: rgb(255 255 255 / 0.08);
   --color-lavender: #b5a4fa;
   --color-mint: #6de2c2;
+  --color-white: #ffffff; /* Company logo tiles only. */
 
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-heading: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;

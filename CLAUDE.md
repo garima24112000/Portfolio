@@ -6,7 +6,7 @@ Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work 
 
 - Never invent or round metrics or claims; all content comes from `src/data`; never read from or publish `notes/`.
 - `content-inventory.md` is the source for `src/data`. When content changes, update both.
-- Project hooks: 20 words at most, problem then what was built, using only facts from that project's entry.
+- Project hooks and experience impact lines are worded by Garima. Do not rewrite them.
 - Leave `verified: false` on a metric until Garima confirms the number.
 - Projects with `image: null` get a clean placeholder. Do not bring back images marked "Dropped" in `content-inventory.md`.
 - `profile.resumeIsCurrent` is `false` until Garima uploads a new resume. The "Résumé" buttons may link to the old one until then, but it must be updated before launch.
@@ -52,6 +52,7 @@ Tokens are defined in `src/styles/global.css` (`@theme`), each as a CSS variable
 | `line` | white at 8% | Card and tag borders |
 | `lavender` | #B5A4FA | Primary accent: links, buttons, focus rings, highlights |
 | `mint` | #6DE2C2 | ONLY metrics, results, and live/active states |
+| `white` | #FFFFFF | ONLY the background of company logo tiles |
 
 WCAG contrast (AA needs 4.5:1 for normal text):
 
@@ -108,9 +109,11 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `Tag`: mono chip, not interactive.
 - `StatusBadge`: `tone` `live` (mint dot, optional `pulse`) or `past` (neutral dot, for finished work).
 - `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds a "Source: …" line.
-- `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`. Filter chips come from `projectFilters` and match the `tags` field.
+- `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`.
+- `Experience`: the timeline. Mint dot for current roles, gray for past. Numbers in `impact` turn mint automatically. Logos are symbol-only crops in 48px white tiles.
+- `Disclosure`: styled native `<details>`, closed by default. `context` completes the label for screen readers.
 - `Card`: `flush` removes the padding for edge-to-edge images. It lifts 4px with a lavender 40% border on hover, 200ms ease.
 - `ImagePlaceholder`: for `image: null`. It is decorative, so show the project name next to it.
-- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `chevron-down`, `arrow-up-right`, `arrow-down-right`) from Lucide. Decorative, so label the parent.
+- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `chevron-down`, `graduation-cap`, `arrow-up-right`, `arrow-down-right`) from Lucide. Decorative, so label the parent.
 - `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.

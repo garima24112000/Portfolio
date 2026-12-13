@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  /** Completes the label for screen readers, such as "to Aalekh". */
+  context?: string;
+  class?: string;
+}
+
+const { label, context, class: className } = Astro.props;
+---
+
+<details class:list={["group border-t border-line pt-2", className]}>
+  <summary
+    class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-base font-medium hover:text-lavender [&::-webkit-details-marker]:hidden"
+  >
+    <span>{label}{context && <span class="sr-only"> {context}</span>}</span>
+    <Icon
+      name="chevron-down"
+      class="group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
+    />
+  </summary>
+  <div class="pt-2">
+    <slot />
+  </div>
+</details>

@@ -15,14 +15,6 @@ export const projectTags = [
   "Data & Analytics",
 ] as const;
 export type ProjectTag = (typeof projectTags)[number];
-/** Filter chips above the featured grid. Each one matches a single tag. */
-export const projectFilters: { label: string; tag: ProjectTag }[] = [
-  { label: "Agents", tag: "Agentic AI" },
-  { label: "Retrieval", tag: "Retrieval & RAG" },
-  { label: "Backend", tag: "Backend & Distributed Systems" },
-  { label: "ML", tag: "Machine Learning" },
-];
-
 export type ProjectTier = "flagship" | "featured" | "archive";
 export type ProjectStatus =
   | "Live · invite-only beta"
@@ -47,7 +39,7 @@ export interface Project {
   team: boolean;
   /** Event or course the project was made for. */
   context?: string;
-  /** Problem, then what was built. 20 words at most, using only facts from this entry. */
+  /** One sentence for cards. Wording supplied by Garima. */
   hook: string;
   /** Up to 5 short tags for cards. `stack` has the full list. */
   cardTags: string[];
@@ -97,7 +89,7 @@ export const projects: Project[] = [
     status: "Live · invite-only beta",
     type: "personal",
     team: false,
-    hook: "LLM travel suggestions need checking, so this planner schedules them only after real data providers confirm each place.",
+    hook: "An AI travel planner where LLMs suggest, real data providers confirm, and deterministic code decides what's feasible.",
     cardTags: ["LangGraph", "FastAPI", "PostgreSQL", "Redis", "Next.js"],
     description: [
       "Not a public launch: a final itinerary-quality acceptance phase is still open. LLMs propose and reason, real data providers establish the facts, and deterministic code decides what is feasible.",
@@ -201,7 +193,7 @@ export const projects: Project[] = [
     status: "Completed",
     type: "personal",
     team: false,
-    hook: "Service alerts need investigating, so this agent finds runbooks and past incidents, proposes remediation, and needs human approval to act.",
+    hook: "An incident-triage agent that pulls runbooks, past incidents, and live telemetry, then waits for human approval before acting.",
     cardTags: ["LangGraph", "MCP", "Elasticsearch", "OpenTelemetry"],
     description: [
       "Built an autonomous IT incident-triage agent that investigates service alerts by retrieving relevant runbooks, finding similar past incidents, querying live telemetry, proposing remediation, and recording postmortems while requiring human approval before side-effecting actions.",
@@ -264,7 +256,7 @@ export const projects: Project[] = [
     status: "Deployed & verified, then torn down",
     type: "personal",
     team: false,
-    hook: "Duplicate requests must not create duplicate payments, so this gateway combines idempotency with a PostgreSQL-backed double-entry ledger.",
+    hook: "A payment gateway built for financial correctness: idempotent payments, a double-entry ledger, and a transactional outbox to Kafka.",
     cardTags: ["Java", "Spring Boot", "PostgreSQL", "Kafka", "AWS EKS"],
     description: [
       "Built a production-style payment gateway of four Java 21 and Spring Boot services, focused on financial correctness, concurrency safety, and reliable event delivery. Implemented a PostgreSQL-backed double-entry ledger with database-enforced balance invariants, append-only journal entries, idempotent payments, refunds through reversing entries, and reconciliation for uncertain payment states.",
@@ -337,7 +329,7 @@ export const projects: Project[] = [
     type: "hackathon",
     team: true,
     context: "Harvard HackRare 2026",
-    hook: "Patient narratives are unstructured, so this prototype extracts structured phenotypes and ranks evidence-backed rare-disease hypotheses for clinical decision support.",
+    hook: "Turns unstructured patient narratives into structured phenotypes and ranked, evidence-backed rare-disease hypotheses.",
     cardTags: ["LLM Extraction", "HPO Matching", "MongoDB", "Redis"],
     description: [
       "Built an AI-assisted clinical decision-support prototype that transforms unstructured patient narratives into structured phenotypes and evidence-backed rare-disease hypotheses.",
@@ -353,8 +345,8 @@ export const projects: Project[] = [
     ],
     metrics: [
       {
-        value: "73.3%",
-        label: "Top-5 correct on 11 of 15 clinical test cases",
+        value: "11 / 15",
+        label: "top-5 correct diagnoses on clinical test cases (73.3%)",
         source:
           "content-inventory.md, Projects, Diagnostic Copilot: evaluation on 15 clinical test cases",
         verified: false,
@@ -397,7 +389,7 @@ export const projects: Project[] = [
     type: "hackathon",
     team: true,
     context: "AI Tinkerers Hackathon",
-    hook: "Static LLM responses can't be explored, so this system turns user constraints into solution maps you can expand and fork.",
+    hook: "Instead of one static LLM answer, an agentic system that maps your constraints into decisions you can expand, rewind, and fork.",
     cardTags: ["LangGraph", "Claude", "FastAPI", "Next.js", "Redis"],
     description: [
       "Built an agentic AI decision-mapping system that interrogates user constraints and transforms them into stateful, explorable solution maps instead of static LLM responses.",
@@ -440,7 +432,7 @@ export const projects: Project[] = [
     type: "academic",
     team: true,
     context: "AMS 560, Big Data Systems",
-    hook: "Retrieval backends behave differently at scale, so this backend-agnostic framework benchmarks FAISS, Chroma, and Spark at up to 50K chunks.",
+    hook: "FAISS, Chroma, and Spark retrieval benchmarked side by side (single-node, sharded, and distributed) from 10K to 50K chunks.",
     cardTags: ["FAISS", "Chroma", "Spark", "Benchmarking"],
     description: [
       "Built a backend-agnostic retrieval and RAG benchmarking framework comparing FAISS, Chroma, and Spark across 10K, 30K, and 50K embedded chunks from single-domain and multi-domain datasets on CPU-constrained Google Colab hardware.",
@@ -460,7 +452,6 @@ export const projects: Project[] = [
         label: "embedded chunks benchmarked",
         source: "content-inventory.md, Projects, Scaling Retrieval Systems: benchmark scale",
         verified: false,
-        highlight: true,
       },
     ],
     stack: [
@@ -489,7 +480,7 @@ export const projects: Project[] = [
     type: "academic",
     team: true,
     context: "AMS 598",
-    hook: "More than 100 million ratings need scalable recommenders, so this system compares ALS, FunkSVD, and NeuMF on accuracy and scalability.",
+    hook: "Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF on an HPC cluster.",
     cardTags: ["PySpark", "PyTorch", "ALS", "NeuMF", "HPC"],
     description: [
       "Built an end-to-end recommendation system on the Netflix Prize dataset containing more than 100 million ratings, comparing distributed collaborative filtering, matrix factorization, and deep-learning approaches across accuracy and scalability.",
@@ -558,7 +549,7 @@ export const projects: Project[] = [
     status: "Completed",
     type: "academic",
     team: true,
-    hook: "D&D narratives need to follow the rules, so this app grounds them in official rules, premade campaigns, and player actions.",
+    hook: "An AI Dungeon Master that grounds its storytelling in official D&D rules and campaigns with hybrid BM25 + FAISS retrieval.",
     cardTags: ["PyTorch", "FAISS", "FastAPI"],
     description: [
       "Built a full-stack AI Dungeon Master that generates context-aware Dungeons & Dragons narratives grounded in official rules, premade campaigns, gameplay transcripts, player actions, and the evolving state of each campaign.",
@@ -614,7 +605,7 @@ export const projects: Project[] = [
     status: "Completed",
     type: "academic",
     team: false,
-    hook: "Census records had missing values and imbalanced classes, so this pipeline cleans, balances, and compares six income-prediction models.",
+    hook: "Six models, from logistic regression to XGBoost, compared on predicting income from 48,842 census records.",
     cardTags: ["scikit-learn", "XGBoost", "PyTorch"],
     description: [
       "Built an end-to-end supervised learning pipeline to predict whether an individual earns more than $50K annually using 48,842 records from the 1994 U.S. Census Adult dataset.",
@@ -674,7 +665,7 @@ export const projects: Project[] = [
     type: "academic",
     team: true,
     context: "AMS 597, Statistical Computing",
-    hook: "How emissions and demographics relate to GDP changes over time, so this analysis uses regression, clustering, and ARIMAX.",
+    hook: "How CO₂, energy, and population relate to GDP since 1982, using regression, clustering, and ARIMAX forecasting.",
     cardTags: ["R", "PCA", "ARIMAX"],
     description: [
       "Analyzed a country-level panel of global CO₂, economic, energy, and population data from 1982 onward to study how environmental and demographic factors relate to GDP and how those relationships changed over time.",
@@ -735,7 +726,7 @@ export const projects: Project[] = [
     status: "Completed",
     type: "personal",
     team: false,
-    hook: "Images don't describe themselves, so this bot generates natural-language captions with a ResNet50 encoder and an LSTM decoder.",
+    hook: "Generates natural-language captions for images with a ResNet50 encoder and an LSTM decoder, plus spoken output.",
     cardTags: ["TensorFlow", "ResNet50", "LSTM"],
     description: [
       "A multimodal computer vision and NLP system that converts input images into natural-language descriptions. The model was developed and tested using images and reference captions from the Flickr8k dataset.",

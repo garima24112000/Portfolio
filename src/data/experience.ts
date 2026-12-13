@@ -1,7 +1,7 @@
-import asa from "../assets/logos/ASA.png";
-import grantThornton from "../assets/logos/GT.png";
-import razorpay from "../assets/logos/Razorpay.png";
-import sbMedicine from "../assets/logos/sb-medicine.jpg";
+import asa from "../assets/logos/asa.png";
+import grantThornton from "../assets/logos/grant-thornton.png";
+import razorpay from "../assets/logos/razorpay.png";
+import sbMedicine from "../assets/logos/stony-brook-medicine.png";
 import spotline from "../assets/logos/spotline.png";
 import type { Metric, Picture } from "./types";
 
@@ -22,14 +22,20 @@ export interface Experience {
   supervisor?: string;
   /** More than one when titles overlapped at the same company. */
   roles: Role[];
+  /** One line for the timeline. Wording supplied by Garima. */
+  impact: string;
   summary: string;
   bullets: string[];
   metrics: Metric[];
   toolsLabel: "Tools" | "Tools in use" | "Focus areas";
   tools: string[];
+  /** The symbol only, cropped from the full logo in images/. */
   logo: Picture;
 }
 
+export const experienceSection = { label: "Journey", heading: "Where I've made an impact." };
+
+/** Newest first. */
 export const experience: Experience[] = [
   {
     company: "Spotline, Inc.",
@@ -44,6 +50,7 @@ export const experience: Experience[] = [
         end: "Present",
       },
     ],
+    impact: "Built the evaluation harness for a retrieval-strategy study for Guidewire: 729 documents, 6,863 chunks, 329 labeled queries.",
     summary:
       "Building the evaluation infrastructure for an applied AI study that will identify which retrieval strategy best answers everyday IT and HR questions from an enterprise knowledge base, comparing methods on retrieval quality, answer accuracy, latency, and cost.",
     bullets: [
@@ -84,6 +91,7 @@ export const experience: Experience[] = [
     location: "Remote, USA",
     supervisor: "Professor Christine DeLorenzo",
     roles: [{ title: "Volunteer Research Assistant", start: "October 2026", end: "Present" }],
+    impact: "Building automated quality-control workflows for an NIMH-funded study of sleep and activity.",
     summary:
       "Supporting a study of sleep and activity patterns funded by the National Institute of Mental Health, turning high-resolution, longitudinal actigraphy data into validated, research-ready datasets for analysis of participants’ circadian rhythms.",
     bullets: [
@@ -114,6 +122,7 @@ export const experience: Experience[] = [
       { title: "Data Analyst", start: "November 2025", end: "May 2026" },
       { title: "Lead Sales Representative", start: "February 2025", end: "May 2026" },
     ],
+    impact: "Cut manual reporting effort by 95% across 2,000+ SKUs with SQL and Excel VBA automation.",
     summary:
       "Turned campus-store sales and finance data into forecasts, dashboards, and automated reporting for purchasing and inventory planning.",
     bullets: [
@@ -163,6 +172,7 @@ export const experience: Experience[] = [
     company: "Grant Thornton Bharat LLP",
     location: "Noida, India",
     roles: [{ title: "AI Engineer Intern", start: "June 2025", end: "August 2025" }],
+    impact: "Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI system.",
     summary:
       "Built a Generative AI proof of concept for a maritime client to automate laytime and demurrage/despatch calculations from contractual documents and vessel-event records.",
     bullets: [
@@ -214,6 +224,7 @@ export const experience: Experience[] = [
     company: "Razorpay Software Pvt. Ltd.",
     location: "Bengaluru, India",
     roles: [{ title: "Software Development Intern", start: "May 2022", end: "July 2023" }],
+    impact: "Resolved 50+ production issues and took plugin test coverage from 0% to 80%. Received a Spot Award.",
     summary:
       "Contributed to backend systems and payment checkout plugins supporting merchant transaction workflows across Razorpay’s ecosystem.",
     bullets: [
