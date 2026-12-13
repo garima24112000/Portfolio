@@ -1,0 +1,55 @@
+---
+import { aboutSection, profile } from "../data/profile";
+import Card from "./Card.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+
+const { label, heading, intro, principles, interests, recognition } = aboutSection;
+// Education is listed newest first. The path reads oldest first.
+const path = profile.education.map((item) => item.school).reverse();
+---
+
+<Section id="about" number="04" label={label} heading={heading}>
+  <div class="grid gap-16 lg:grid-cols-[3fr_2fr]">
+    <div>
+      <p class="max-w-2xl text-pretty">{intro}</p>
+      <h3 class="mt-12 text-card">How I work</h3>
+      <ol class="mt-6 border-t border-line">
+        {
+          principles.map((principle, i) => (
+            <li class="flex items-baseline gap-6 border-b border-line py-4">
+              <span class="font-mono text-label text-lavender" aria-hidden="true">{i + 1}</span>
+              <span>{principle}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div>
+      <Card>
+        <h3 class="text-card">Off the clock</h3>
+        <ul class="mt-6 space-y-4">
+          {
+            interests.map((interest) => (
+              <li class="flex items-start gap-4 text-base">
+                <Icon name={interest.icon} class="mt-0.5 text-lavender" />
+                {interest.label}
+              </li>
+            ))
+          }
+        </ul>
+      </Card>
+      <dl class="mt-8 space-y-4 font-mono text-label">
+        <div>
+          <dt class="text-muted">Path</dt>
+          <dd>{path.join(" → ")}</dd>
+        </div>
+        <div>
+          <dt class="text-muted">Recognition</dt>
+          <dd>{recognition}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</Section>

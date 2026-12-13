@@ -389,7 +389,7 @@ export const projects: Project[] = [
     type: "hackathon",
     team: true,
     context: "AI Tinkerers Hackathon",
-    hook: "Instead of one static LLM answer, an agentic system that maps your constraints into decisions you can expand, rewind, and fork.",
+    hook: "Instead of one static LLM answer, an agentic system that turns your constraints into solution maps you can expand, rewind, and fork.",
     cardTags: ["LangGraph", "Claude", "FastAPI", "Next.js", "Redis"],
     description: [
       "Built an agentic AI decision-mapping system that interrogates user constraints and transforms them into stateful, explorable solution maps instead of static LLM responses.",
@@ -480,7 +480,7 @@ export const projects: Project[] = [
     type: "academic",
     team: true,
     context: "AMS 598",
-    hook: "Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF on an HPC cluster.",
+    hook: "Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.",
     cardTags: ["PySpark", "PyTorch", "ALS", "NeuMF", "HPC"],
     description: [
       "Built an end-to-end recommendation system on the Netflix Prize dataset containing more than 100 million ratings, comparing distributed collaborative filtering, matrix factorization, and deep-learning approaches across accuracy and scalability.",

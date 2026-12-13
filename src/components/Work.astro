@@ -30,7 +30,7 @@ const typeLabels = { personal: "Personal", hackathon: "Hackathon", academic: "Ac
   <ul class="mt-6 border-t border-line">
     {
       archive.map((project) => (
-        <li class="grid gap-4 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center lg:gap-8">
+        <li id={`project-${project.id}`} class="grid gap-4 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center lg:gap-8">
           <div>
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <h4 class="text-lg leading-7">{project.name}</h4>

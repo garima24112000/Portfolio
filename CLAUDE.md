@@ -111,9 +111,11 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds a "Source: …" line.
 - `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`.
 - `Experience`: the timeline. Mint dot for current roles, gray for past. Numbers in `impact` turn mint automatically. Logos are symbol-only crops in 48px white tiles.
+- `Capabilities`: four cards that merge the groups in `skills.ts`. "Proven in" is built from `usedIn` (flagship, featured, companies, then archive; 4 at most) and links to `#project-<id>` and `#role-<id>`. Never show `limitedUse` or `beingEvaluatedAtSpotline`.
+- `About`: content from `aboutSection` in `profile.ts`.
 - `Disclosure`: styled native `<details>`, closed by default. `context` completes the label for screen readers.
 - `Card`: `flush` removes the padding for edge-to-edge images. It lifts 4px with a lavender 40% border on hover, 200ms ease.
 - `ImagePlaceholder`: for `image: null`. It is decorative, so show the project name next to it.
-- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `chevron-down`, `graduation-cap`, `arrow-up-right`, `arrow-down-right`) from Lucide. Decorative, so label the parent.
+- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `arrow-up-right`, and so on) from Lucide. Decorative, so label the parent.
 - `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.

@@ -48,6 +48,14 @@ My professional work spans **retrieval evaluation** at Spotline, **agentic docum
 
 Beyond code and data, I am a curious and creative person who enjoys exploring different ways of thinking. **Dancing is my therapy**, and reading **Indian mythology and literature** keeps me connected to stories, culture, and imagination. I also enjoy traveling, discovering new perspectives, watching thought-provoking movies and series, and playing games that challenge how I think. These interests keep me observant, open-minded, and enthusiastic - qualities I bring to both collaboration and problem-solving.
 
+### About section (redesign)
+
+- Heading: The person behind the systems.
+- Intro, condensed from the text above: I'm an AI and software engineer with an M.S. in Data Science from Stony Brook University and a B.Tech. in Computer Science and Systems Engineering. My professional work spans retrieval evaluation, agentic document automation, payment backends, and analytics and research data quality, and my own projects include incident-triage agents and a double-entry payment ledger. I care about reliability, correctness, evaluation, and scalability.
+- How I work: Measure retrieval instead of assuming it works. / Keep LLM output behind deterministic checks. / Test the failure paths, not just the happy path. / Judge the work by whether it solves the real problem.
+- Off the clock: Dancing is my therapy / Indian mythology and literature / Traveling / Thought-provoking movies and series / Games that challenge how I think
+- Recognition: Spot Award · Razorpay
+
 ## Education
 
 | Degree | Field | School | Dates | Location | GPA |
@@ -84,7 +92,7 @@ Image: `images/sb-medicine.jpg` (alt: "Stony Brook Medicine")
 
 ### Stony Brook University School of Medicine
 
-Impact line (redesign): Building automated quality-control workflows for an NIMH-funded study of sleep and activity.
+Impact line (redesign): Helping build automated quality-control workflows for an NIMH-funded study of sleep and activity.
 
 **CUBIT Lab**  
 Volunteer Research Assistant | October 2026 - Present  
@@ -126,7 +134,7 @@ Image: `images/GT.png` (alt: "Grant Thornton Bharat")
 
 ### Grant Thornton Bharat LLP
 
-Impact line (redesign): Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI system.
+Impact line (redesign): Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI proof of concept.
 
 AI Engineer Intern | June 2025 - August 2025  
 Noida, India
@@ -252,7 +260,7 @@ A duplicate-request test of 600 keys with 10 concurrent requests each produced *
 ### Aalekh - Agentic AI Decision System
 
 - Card title: Aalekh - Agentic AI Decision System
-- Hook (redesign): Instead of one static LLM answer, an agentic system that maps your constraints into decisions you can expand, rewind, and fork.
+- Hook (redesign): Instead of one static LLM answer, an agentic system that turns your constraints into solution maps you can expand, rewind, and fork.
 - Status: Hackathon prototype
 - Card badges: Hackathon | Agentic AI
 - Card stack line: LangGraph · Claude · FastAPI · Next.js · Redis
@@ -342,7 +350,7 @@ Created a **configuration-driven benchmarking harness** to measure p50 and p95 l
 ### Netflix Recommender System
 
 - Card title: Netflix Recommender System
-- Hook (redesign): Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF on an HPC cluster.
+- Hook (redesign): Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.
 - Status: Completed
 - Card badges: Academic | Recommender Systems
 - Card stack line: PySpark · PyTorch · ALS · NeuMF · HPC
@@ -643,6 +651,15 @@ Listed skills are backed by my professional work or projects, and each group nam
 - Streamlit
 
 **Used in:** Auxiliary Services Association, Stony Brook CUBIT Lab, Spotline, Grant Thornton, Netflix Recommender System, Decoding CO₂
+
+### Capabilities section (redesign)
+
+- Heading: What I can build. Subheading: Every skill here is backed by shipped work.
+- Intelligent Systems (AI Engineering & Generative AI, Retrieval & RAG): Agents, RAG, tool calling, and LLM evaluation, grounded and measured.
+- Backend Engineering (Software & Backend Engineering, Databases, Search & Messaging): APIs, microservices, concurrency, and event-driven systems built for correctness.
+- Infrastructure & Reliability (Cloud, DevOps & Observability, Testing & Quality): Cloud deployment, CI/CD, observability, and tests that cover the failure paths.
+- Data & ML Systems (Machine Learning Engineering, Data Engineering & Analytics): Pipelines, modeling, experimentation, and dashboards from raw data to decisions.
+- "Limited use" and "Being evaluated at Spotline" items stay off the site.
 
 ### Where specific skills were used
 

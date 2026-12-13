@@ -1,0 +1,78 @@
+---
+import { experience } from "../data/experience";
+import { projects, type ProjectTier } from "../data/projects";
+import { capabilities, capabilitiesSection, skillGroups } from "../data/skills";
+import Card from "./Card.astro";
+import Disclosure from "./Disclosure.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import Tag from "./Tag.astro";
+
+const tierOrder: Record<ProjectTier, number> = { flagship: 0, featured: 1, archive: 3 };
+// Every place a skill can be proven, in display order: flagship, featured, companies, archive.
+const places = [
+  ...projects.map((project) => ({
+    name: project.name,
+    href: `#project-${project.id}`,
+    order: tierOrder[project.tier],
+  })),
+  ...experience.map((entry) => ({ name: entry.shortName, href: `#role-${entry.id}`, order: 2 })),
+].sort((a, b) => a.order - b.order);
+
+/** Finds the place for a `usedIn` name. Also matches shortened names, such as "Income Prediction". */
+const findPlace = (name: string) => {
+  const match = places.find((place) => place.name === name) ?? places.find((place) => place.name.startsWith(name));
+  if (!match) throw new Error(`Capabilities: nothing on the page matches "${name}"`);
+  return match;
+};
+
+const cards = capabilities.map((capability) => {
+  const groups = capability.groups.map((name) => {
+    const group = skillGroups.find((item) => item.name === name);
+    if (!group) throw new Error(`Capabilities: no skill group "${name}"`);
+    return group;
+  });
+  const used = new Set(groups.flatMap((group) => group.usedIn).map(findPlace));
+  return {
+    ...capability,
+    tools: [...new Set(groups.flatMap((group) => group.items))],
+    provenIn: places.filter((place) => used.has(place)).slice(0, 4),
+  };
+});
+---
+
+<Section id="capabilities" number="03" {...capabilitiesSection}>
+  <ul class="grid gap-6 has-[details[open]]:items-start md:grid-cols-2 md:gap-8">
+    {
+      cards.map((card) => (
+        <li>
+          <Card class="flex h-full flex-col">
+            <Icon name={card.icon} size={28} class="text-lavender" />
+            <h3 class="mt-6 text-card">{card.title}</h3>
+            <p class="mt-2 text-base text-muted">{card.description}</p>
+            <div class="mt-4 mb-4 flex flex-wrap items-center gap-x-4">
+              <p class="font-mono text-label text-muted">Proven in:</p>
+              <ul class="contents">
+                {card.provenIn.map((place) => (
+                  <li>
+                    <a
+                      href={place.href}
+                      class="inline-flex min-h-11 min-w-11 items-center text-base text-lavender underline decoration-lavender/40 underline-offset-4 hover:decoration-lavender"
+                    >
+                      {place.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Disclosure label="Tools" context={`for ${card.title}`} class="mt-auto">
+              <ul class="flex flex-wrap gap-2">
+                {card.tools.map((tool) => <li class="flex"><Tag>{tool}</Tag></li>)}
+              </ul>
+            </Disclosure>
+          </Card>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

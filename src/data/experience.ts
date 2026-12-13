@@ -12,6 +12,9 @@ export interface Role {
 }
 
 export interface Experience {
+  id: string;
+  /** The name used in `usedIn` in skills.ts. */
+  shortName: string;
   company: string;
   /** Lab, department, or parent organization. */
   unit?: string;
@@ -38,6 +41,8 @@ export const experienceSection = { label: "Journey", heading: "Where I've made a
 /** Newest first. */
 export const experience: Experience[] = [
   {
+    id: "spotline",
+    shortName: "Spotline",
     company: "Spotline, Inc.",
     location: "Remote",
     employmentType: "Full-time internship",
@@ -86,12 +91,14 @@ export const experience: Experience[] = [
     logo: { src: spotline, alt: "Spotline, Inc." },
   },
   {
+    id: "cubit-lab",
+    shortName: "Stony Brook CUBIT Lab",
     company: "Stony Brook University School of Medicine",
     unit: "CUBIT Lab",
     location: "Remote, USA",
     supervisor: "Professor Christine DeLorenzo",
     roles: [{ title: "Volunteer Research Assistant", start: "October 2026", end: "Present" }],
-    impact: "Building automated quality-control workflows for an NIMH-funded study of sleep and activity.",
+    impact: "Helping build automated quality-control workflows for an NIMH-funded study of sleep and activity.",
     summary:
       "Supporting a study of sleep and activity patterns funded by the National Institute of Mental Health, turning high-resolution, longitudinal actigraphy data into validated, research-ready datasets for analysis of participants’ circadian rhythms.",
     bullets: [
@@ -115,6 +122,8 @@ export const experience: Experience[] = [
     logo: { src: sbMedicine, alt: "Stony Brook Medicine" },
   },
   {
+    id: "asa",
+    shortName: "Auxiliary Services Association",
     company: "Auxiliary Services Association (ASA)",
     unit: "Stony Brook University",
     location: "Stony Brook, NY",
@@ -169,10 +178,12 @@ export const experience: Experience[] = [
     logo: { src: asa, alt: "Auxiliary Services Association at Stony Brook University" },
   },
   {
+    id: "grant-thornton",
+    shortName: "Grant Thornton",
     company: "Grant Thornton Bharat LLP",
     location: "Noida, India",
     roles: [{ title: "AI Engineer Intern", start: "June 2025", end: "August 2025" }],
-    impact: "Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI system.",
+    impact: "Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI proof of concept.",
     summary:
       "Built a Generative AI proof of concept for a maritime client to automate laytime and demurrage/despatch calculations from contractual documents and vessel-event records.",
     bullets: [
@@ -221,6 +232,8 @@ export const experience: Experience[] = [
     logo: { src: grantThornton, alt: "Grant Thornton Bharat" },
   },
   {
+    id: "razorpay",
+    shortName: "Razorpay",
     company: "Razorpay Software Pvt. Ltd.",
     location: "Bengaluru, India",
     roles: [{ title: "Software Development Intern", start: "May 2022", end: "July 2023" }],

@@ -17,7 +17,7 @@ const { project } = Astro.props;
 const metric = project.metrics.find((item) => item.highlight);
 ---
 
-<Card as="article" flush class="flex h-full flex-col">
+<Card as="article" id={`project-${project.id}`} flush class="flex h-full flex-col">
   <div class="aspect-video overflow-hidden rounded-t-card border-b border-line">
     {
       project.image ? (

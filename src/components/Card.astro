@@ -3,15 +3,18 @@ interface Props {
   as?: "div" | "article" | "li";
   /** No padding, for cards with an edge-to-edge image. */
   flush?: boolean;
+  /** Anchor for links from elsewhere on the page. */
+  id?: string;
   class?: string;
 }
 
-const { as: Element = "div", flush = false, class: className } = Astro.props;
+const { as: Element = "div", flush = false, id, class: className } = Astro.props;
 ---
 
 <Element
+  id={id}
   class:list={[
-    "rounded-card border border-line bg-surface hover:border-lavender/40",
+    "scroll-mt-6 rounded-card border border-line bg-surface hover:border-lavender/40",
     !flush && "p-6 md:p-8",
     "motion-safe:transition-[translate,border-color] motion-safe:duration-200 motion-safe:ease-standard motion-safe:hover:-translate-y-1",
     className,

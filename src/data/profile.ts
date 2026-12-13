@@ -94,3 +94,25 @@ export const profile: Profile = {
       "Retrieval systems, agentic AI, distributed backends, machine learning, and data systems: the portfolio of Garima Prachi.",
   },
 };
+
+export const aboutSection = {
+  label: "About",
+  heading: "The person behind the systems.",
+  /** Condensed from `profile.about`. */
+  intro:
+    "I'm an AI and software engineer with an M.S. in Data Science from Stony Brook University and a B.Tech. in Computer Science and Systems Engineering. My professional work spans retrieval evaluation, agentic document automation, payment backends, and analytics and research data quality, and my own projects include incident-triage agents and a double-entry payment ledger. I care about reliability, correctness, evaluation, and scalability.",
+  principles: [
+    "Measure retrieval instead of assuming it works.",
+    "Keep LLM output behind deterministic checks.",
+    "Test the failure paths, not just the happy path.",
+    "Judge the work by whether it solves the real problem.",
+  ],
+  interests: [
+    { icon: "music", label: "Dancing is my therapy" },
+    { icon: "book-open", label: "Indian mythology and literature" },
+    { icon: "plane", label: "Traveling" },
+    { icon: "clapperboard", label: "Thought-provoking movies and series" },
+    { icon: "gamepad-2", label: "Games that challenge how I think" },
+  ],
+  recognition: "Spot Award · Razorpay",
+} as const;

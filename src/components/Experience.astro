@@ -35,7 +35,7 @@ const rail = "absolute left-[11.5px] w-px bg-ivory/20";
           entry.supervisor && `Research Supervisor: ${entry.supervisor}`,
         ].filter(Boolean);
         return (
-          <li class="relative pb-16 pl-10 md:pb-20 md:pl-16">
+          <li id={`role-${entry.id}`} class="relative scroll-mt-6 pb-16 pl-10 md:pb-20 md:pl-16">
             <span class:list={[rail, "bottom-0", i === 0 ? "top-2" : "top-0"]} aria-hidden="true" />
             {/* The midnight layer hides the line behind the translucent gray dot. */}
             <span class="absolute top-1 left-1.5 size-3 rounded-pill bg-midnight ring-4 ring-midnight" aria-hidden="true">

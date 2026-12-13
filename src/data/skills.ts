@@ -1,8 +1,9 @@
 export interface SkillGroup {
   name: string;
   items: string[];
+  /** Kept for reference. Never shown on the site. */
   limitedUse: string[];
-  /** Retrieval methods being evaluated at Spotline. */
+  /** Retrieval methods being evaluated at Spotline. Never shown on the site. */
   beingEvaluatedAtSpotline?: string[];
   usedIn: string[];
 }
@@ -268,5 +269,46 @@ export const skillEvidence: { skill: string; usedIn: string }[] = [
     skill: "pgvector",
     usedIn:
       "Spotline/Guidewire Retrieval Strategy Evaluation (RSE) project. Used PostgreSQL with pgvector for vector embedding storage, semantic similarity search, hybrid retrieval, and benchmarking retrieval accuracy, latency, and cost across multiple RAG strategies.",
+  },
+];
+
+export interface Capability {
+  title: string;
+  icon: "bot" | "server" | "shield-check" | "chart-line";
+  description: string;
+  /** Names of the skill groups merged into this card. */
+  groups: string[];
+}
+
+export const capabilitiesSection = {
+  label: "Capabilities",
+  heading: "What I can build.",
+  subheading: "Every skill here is backed by shipped work.",
+};
+
+export const capabilities: Capability[] = [
+  {
+    title: "Intelligent Systems",
+    icon: "bot",
+    description: "Agents, RAG, tool calling, and LLM evaluation, grounded and measured.",
+    groups: ["AI Engineering & Generative AI", "Retrieval & RAG"],
+  },
+  {
+    title: "Backend Engineering",
+    icon: "server",
+    description: "APIs, microservices, concurrency, and event-driven systems built for correctness.",
+    groups: ["Software & Backend Engineering", "Databases, Search & Messaging"],
+  },
+  {
+    title: "Infrastructure & Reliability",
+    icon: "shield-check",
+    description: "Cloud deployment, CI/CD, observability, and tests that cover the failure paths.",
+    groups: ["Cloud, DevOps & Observability", "Testing & Quality"],
+  },
+  {
+    title: "Data & ML Systems",
+    icon: "chart-line",
+    description: "Pipelines, modeling, experimentation, and dashboards from raw data to decisions.",
+    groups: ["Machine Learning Engineering", "Data Engineering & Analytics"],
   },
 ];
