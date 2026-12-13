@@ -15,8 +15,8 @@ const typeLabels = { personal: "Personal", hackathon: "Hackathon", academic: "Ac
 <Section id="work" number="01" {...workSection}>
   {flagship.map((project) => <FlagshipCard project={project} metricValues={["0", "6,000+"]} noteValue="183" />)}
 
-  {/* Cards in a row match heights, except while a "My contributions" list is open. */}
-  <ul class="mt-8 grid gap-6 has-[details[open]]:items-start md:grid-cols-2 md:gap-8">
+  {/* Each card keeps its own height, so opening "My contributions" changes no other card. */}
+  <ul class="mt-8 grid items-start gap-6 md:grid-cols-2 md:gap-8">
     {
       featured.map((project) => (
         <li>

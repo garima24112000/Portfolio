@@ -43,6 +43,8 @@ export interface Project {
   hook: string;
   /** Up to 5 short tags for cards. `stack` has the full list. */
   cardTags: string[];
+  /** 3 to 6 short stages for the card diagram. Required for featured projects. Only stages stated in this file. */
+  pipeline?: string[];
   /** One string per paragraph. */
   description: string[];
   sections?: ProjectSection[];
@@ -195,6 +197,7 @@ export const projects: Project[] = [
     team: false,
     hook: "An incident-triage agent that pulls runbooks, past incidents, and live telemetry, then waits for human approval before acting.",
     cardTags: ["LangGraph", "MCP", "Elasticsearch", "OpenTelemetry"],
+    pipeline: ["Triage", "Grounding", "Diagnosis", "Approval", "Action", "Recording"],
     description: [
       "Built an autonomous IT incident-triage agent that investigates service alerts by retrieving relevant runbooks, finding similar past incidents, querying live telemetry, proposing remediation, and recording postmortems while requiring human approval before side-effecting actions.",
       "Orchestrated a six-stage LangGraph workflow across triage, grounding, diagnosis, approval, action, and recording, backed by a standalone FastMCP server exposing five operational tools. Developed a rate-limit-aware multi-provider LLM router across Gemini, Groq, and local Ollama with disk caching, automatic failover, and record/replay support for zero-live-call CI.",
@@ -258,6 +261,14 @@ export const projects: Project[] = [
     team: false,
     hook: "A payment gateway built for financial correctness: idempotent payments, a double-entry ledger, and a transactional outbox to Kafka.",
     cardTags: ["Java", "Spring Boot", "PostgreSQL", "Kafka", "AWS EKS"],
+    pipeline: [
+      "Request",
+      "Idempotency key",
+      "Double-entry ledger",
+      "Transactional outbox",
+      "Kafka",
+      "Signed webhooks",
+    ],
     description: [
       "Built a production-style payment gateway of four Java 21 and Spring Boot services, focused on financial correctness, concurrency safety, and reliable event delivery. Implemented a PostgreSQL-backed double-entry ledger with database-enforced balance invariants, append-only journal entries, idempotent payments, refunds through reversing entries, and reconciliation for uncertain payment states.",
       "Designed an event-driven architecture using a transactional outbox and Kafka so ledger updates and payment events commit atomically. Added HMAC-signed webhooks with retry topics, dead-letter recovery, merchant isolation, and Redis token-bucket rate limiting shared across service replicas.",
@@ -331,6 +342,13 @@ export const projects: Project[] = [
     context: "Harvard HackRare 2026",
     hook: "Turns unstructured patient narratives into structured phenotypes and ranked, evidence-backed rare-disease hypotheses.",
     cardTags: ["LLM Extraction", "HPO Matching", "MongoDB", "Redis"],
+    pipeline: [
+      "Patient narrative",
+      "Phenotype extraction",
+      "HPO matching",
+      "Context reranking",
+      "Ranked hypotheses",
+    ],
     description: [
       "Built an AI-assisted clinical decision-support prototype that transforms unstructured patient narratives into structured phenotypes and evidence-backed rare-disease hypotheses.",
       "Combined LLM-based phenotype, negation, and onset extraction with information-content-weighted HPO similarity across 12,900+ disease profiles, followed by context-aware reranking using age, sex, family history, and clinical evidence.",
@@ -391,6 +409,7 @@ export const projects: Project[] = [
     context: "AI Tinkerers Hackathon",
     hook: "Instead of one static LLM answer, an agentic system that turns your constraints into solution maps you can expand, rewind, and fork.",
     cardTags: ["LangGraph", "Claude", "FastAPI", "Next.js", "Redis"],
+    pipeline: ["Constraint interrogation", "Map generation", "Node expansion", "Fork regeneration"],
     description: [
       "Built an agentic AI decision-mapping system that interrogates user constraints and transforms them into stateful, explorable solution maps instead of static LLM responses.",
       "Orchestrated specialized LangGraph nodes for constraint interrogation, map generation, node expansion, and fork regeneration using Claude structured outputs, Pydantic-validated state, retries, fallbacks, and Redis-backed sessions and snapshots.",
@@ -434,6 +453,7 @@ export const projects: Project[] = [
     context: "AMS 560, Big Data Systems",
     hook: "FAISS, Chroma, and Spark retrieval benchmarked side by side (single-node, sharded, and distributed) from 10K to 50K chunks.",
     cardTags: ["FAISS", "Chroma", "Spark", "Benchmarking"],
+    pipeline: ["Embed", "Index", "Search (FAISS / Chroma / Spark)", "Global Top-K merge", "Benchmark"],
     description: [
       "Built a backend-agnostic retrieval and RAG benchmarking framework comparing FAISS, Chroma, and Spark across 10K, 30K, and 50K embedded chunks from single-domain and multi-domain datasets on CPU-constrained Google Colab hardware.",
       "Implemented an end-to-end pipeline covering text preprocessing, dense embedding generation, vector indexing, metadata-aware search, single-node and sharded FAISS retrieval, Chroma retrieval, and Spark-based distributed search with global Top-K merging.",
@@ -482,6 +502,7 @@ export const projects: Project[] = [
     context: "AMS 598",
     hook: "Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.",
     cardTags: ["PySpark", "PyTorch", "ALS", "NeuMF", "HPC"],
+    pipeline: ["100M+ ratings", "PySpark preprocessing", "ALS / FunkSVD / NeuMF", "Evaluation"],
     description: [
       "Built an end-to-end recommendation system on the Netflix Prize dataset containing more than 100 million ratings, comparing distributed collaborative filtering, matrix factorization, and deep-learning approaches across accuracy and scalability.",
       "Implemented Spark MLlib ALS with data partitioning, memory tuning, and cold-start handling, and developed a biased FunkSVD pipeline from scratch using SGD, user and item biases, latent factors, early stopping, and Numba JIT acceleration.",

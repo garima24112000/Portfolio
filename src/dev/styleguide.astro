@@ -4,6 +4,8 @@ import Button from "../components/Button.astro";
 import Card from "../components/Card.astro";
 import Icon, { type IconName } from "../components/Icon.astro";
 import ImagePlaceholder from "../components/ImagePlaceholder.astro";
+import PipelineDiagram from "../components/PipelineDiagram.astro";
+import SocialLinks from "../components/SocialLinks.astro";
 import Metric from "../components/Metric.astro";
 import Section from "../components/Section.astro";
 import StatusBadge from "../components/StatusBadge.astro";
@@ -153,12 +155,7 @@ const metrics = [
         <Button variant="ghost" href={profile.contact.github} icon="github" external>Ghost external</Button>
         <Button variant="ghost">Ghost button</Button>
       </div>
-      <div class="mt-6 flex flex-wrap gap-4">
-        <Button variant="ghost" href={profile.contact.github} icon="github" ariaLabel="GitHub" external />
-        <Button variant="ghost" href={profile.contact.linkedin} icon="linkedin" ariaLabel="LinkedIn" external />
-        <Button variant="ghost" href={profile.contact.medium} icon="medium" ariaLabel="Medium" external />
-        <Button variant="ghost" href={`mailto:${profile.contact.email}`} icon="mail" ariaLabel="Email" />
-      </div>
+      <div class="mt-6"><SocialLinks /></div>
       <ul class="mt-12 flex flex-wrap gap-8">
         {
           icons.map((name) => (
@@ -218,6 +215,22 @@ const metrics = [
               <p class="mt-4 text-base text-muted">{p.name}</p>
             </li>
           ))
+        }
+      </ul>
+    </Section>
+
+    <Section id="pipelines" number="09" label="Pipelines" heading="Pipeline diagrams">
+      <ul class="grid gap-6 md:grid-cols-2">
+        {
+          projects.map(
+            (p) =>
+              p.pipeline && (
+                <li>
+                  <PipelineDiagram name={p.name} stages={p.pipeline} class="rounded-card border border-line" />
+                  <p class="mt-4 text-base text-muted">{p.name}</p>
+                </li>
+              ),
+          )
         }
       </ul>
     </Section>

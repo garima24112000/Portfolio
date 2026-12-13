@@ -217,6 +217,7 @@ Subtext: Applied AI, agentic systems, retrieval infrastructure, distributed back
 
 - Card title: Ops Copilot - Autonomous Incident Triage Agent
 - Hook (redesign): An incident-triage agent that pulls runbooks, past incidents, and live telemetry, then waits for human approval before acting.
+- Pipeline (redesign): Triage → Grounding → Diagnosis → Approval → Action → Recording
 - Status: Completed
 - Card badges: Personal | Agentic AI + Ops
 - Card stack line: LangGraph · MCP · Elasticsearch · OpenTelemetry
@@ -239,6 +240,7 @@ Instrumented LLM and tool execution with **OpenTelemetry and Elastic APM**, adde
 
 - Card title: LedgerLine - Distributed Payment & Ledger Platform
 - Hook (redesign): A payment gateway built for financial correctness: idempotent payments, a double-entry ledger, and a transactional outbox to Kafka.
+- Pipeline (redesign): Request → Idempotency key → Double-entry ledger → Transactional outbox → Kafka → Signed webhooks
 - Status: Deployed & verified, then torn down
 - Card badges: Personal | Distributed Systems
 - Card stack line: Java · Spring Boot · PostgreSQL · Kafka · AWS EKS
@@ -261,6 +263,7 @@ A duplicate-request test of 600 keys with 10 concurrent requests each produced *
 
 - Card title: Aalekh - Agentic AI Decision System
 - Hook (redesign): Instead of one static LLM answer, an agentic system that turns your constraints into solution maps you can expand, rewind, and fork.
+- Pipeline (redesign): Constraint interrogation → Map generation → Node expansion → Fork regeneration
 - Status: Hackathon prototype
 - Card badges: Hackathon | Agentic AI
 - Card stack line: LangGraph · Claude · FastAPI · Next.js · Redis
@@ -290,6 +293,7 @@ Developed a **FastAPI + Next.js/CopilotKit application** supporting interactive 
 
 - Card title: Diagnostic Copilot - Rare Disease Decision Support
 - Hook (redesign): Turns unstructured patient narratives into structured phenotypes and ranked, evidence-backed rare-disease hypotheses.
+- Pipeline (redesign): Patient narrative → Phenotype extraction → HPO matching → Context reranking → Ranked hypotheses
 - Status: Hackathon prototype
 - Highlighted metric: 11 / 15 top-5 correct diagnoses on clinical test cases (73.3%)
 - Card badges: Hackathon | Healthcare AI
@@ -321,6 +325,7 @@ Developed a **Chainlit clinical dashboard** presenting phenotype matches, rankin
 
 - Card title: Scaling Retrieval Systems
 - Hook (redesign): FAISS, Chroma, and Spark retrieval benchmarked side by side (single-node, sharded, and distributed) from 10K to 50K chunks.
+- Pipeline (redesign): Embed → Index → Search (FAISS / Chroma / Spark) → Global Top-K merge → Benchmark
 - Status: Completed
 - Card badges: Academic | Retrieval Systems
 - Card stack line: FAISS · Chroma · Spark · Benchmarking
@@ -351,6 +356,7 @@ Created a **configuration-driven benchmarking harness** to measure p50 and p95 l
 
 - Card title: Netflix Recommender System
 - Hook (redesign): Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.
+- Pipeline (redesign): 100M+ ratings → PySpark preprocessing → ALS / FunkSVD / NeuMF → Evaluation
 - Status: Completed
 - Card badges: Academic | Recommender Systems
 - Card stack line: PySpark · PyTorch · ALS · NeuMF · HPC

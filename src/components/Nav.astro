@@ -2,6 +2,7 @@
 import { profile } from "../data/profile";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
 
 const links = [
   { id: "work", label: "Work" },
@@ -11,12 +12,12 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center text-base text-muted hover:text-ivory aria-[current]:text-lavender motion-safe:transition-colors motion-safe:duration-200";
+  "inline-flex min-w-11 items-center hover:text-ivory aria-[current]:text-lavender motion-safe:transition-colors motion-safe:duration-200";
 ---
 
 <header
   data-nav
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent data-[solid]:border-line data-[solid]:bg-midnight/85 data-[solid]:backdrop-blur-sm motion-safe:transition-colors motion-safe:duration-200"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent data-[solid]:border-line data-[solid]:bg-midnight/85 data-[solid]:backdrop-blur-sm has-aria-expanded:bg-midnight! motion-safe:transition-colors motion-safe:duration-200"
 >
   <div class="container-page flex h-18 items-center gap-2 md:gap-8">
     <a
@@ -29,15 +30,15 @@ const linkClass =
 
     <nav aria-label="Main" class="ml-auto hidden md:block">
       <ul class="flex gap-6 lg:gap-8">
-        {links.map(({ id, label }) => <li><a href={`#${id}`} class={`${linkClass} justify-center`} data-nav-link>{label}</a></li>)}
+        {links.map(({ id, label }) => <li><a href={`#${id}`} class={`${linkClass} min-h-11 justify-center text-base text-muted`} data-nav-link>{label}</a></li>)}
       </ul>
     </nav>
 
-    <Button href={profile.resumeUrl} variant="ghost" external class="ml-auto md:ml-0">Résumé</Button>
+    <Button href={profile.resumeUrl} variant="ghost" external class="max-md:hidden">Résumé</Button>
 
     <button
       type="button"
-      class="-mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-pill md:hidden"
+      class="-mr-2 ml-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-pill md:hidden"
       aria-label="Menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -48,19 +49,31 @@ const linkClass =
     </button>
   </div>
 
-  <nav id="mobile-menu" aria-label="Main" class="border-t border-line bg-midnight md:hidden" data-menu hidden>
-    <ul class="container-page py-4">
-      {
-        links.map(({ id, label }) => (
-          <li>
-            <a href={`#${id}`} class={`${linkClass} w-full`} data-nav-link>
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+  {/* Fills the screen below the header. `absolute`, because the header's blur would contain a `fixed` child. */}
+  <div
+    id="mobile-menu"
+    class="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-midnight md:hidden"
+    data-menu
+    hidden
+  >
+    <div class="container-page flex min-h-full flex-col pt-6 pb-8">
+      <nav aria-label="Main">
+        <ul>
+          {
+            links.map(({ id, label }) => (
+              <li>
+                <a href={`#${id}`} class={`${linkClass} min-h-14 w-full font-heading text-menu font-semibold tracking-[-0.02em]`} data-nav-link>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="mt-6"><Button href={profile.resumeUrl} variant="ghost" external>Résumé</Button></div>
+      <div class="mt-auto pt-8"><SocialLinks /></div>
+    </div>
+  </div>
 </header>
 
 <script>
@@ -74,27 +87,26 @@ const linkClass =
   // Solid background after 80px, or while the menu is open.
   const updateBackground = () => nav.toggleAttribute("data-solid", scrollY > 80 || isOpen());
 
-  function setMenu(open: boolean, returnFocus = false) {
+  const page = document.querySelectorAll<HTMLElement>("main, footer");
+
+  function setMenu(open: boolean) {
+    if (open === isOpen()) return;
     menu.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     updateBackground();
+    // Lock the page behind the menu: no scrolling, and no focus.
+    document.documentElement.classList.toggle("overflow-hidden", open);
+    for (const element of page) element.inert = open;
     if (open) menu.querySelector("a")?.focus();
-    else if (returnFocus) button.focus();
+    else button.focus({ preventScroll: true });
   }
 
   button.addEventListener("click", () => setMenu(!isOpen()));
-  menu.addEventListener("click", (event) => {
+  nav.addEventListener("click", (event) => {
     if ((event.target as Element).closest("a")) setMenu(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen()) setMenu(false, true);
-  });
-  // Close when focus or a click moves outside the nav.
-  nav.addEventListener("focusout", (event) => {
-    if (isOpen() && event.relatedTarget && !nav.contains(event.relatedTarget as Node)) setMenu(false);
-  });
-  document.addEventListener("click", (event) => {
-    if (isOpen() && !nav.contains(event.target as Node)) setMenu(false);
+    if (event.key === "Escape") setMenu(false);
   });
   matchMedia("(width >= 48rem)").addEventListener("change", () => setMenu(false));
 

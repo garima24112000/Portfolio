@@ -4,9 +4,10 @@ import { experience } from "../data/experience";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 import Button from "./Button.astro";
+import SocialLinks from "./SocialLinks.astro";
 import StatusBadge from "./StatusBadge.astro";
 
-const { hero, contact, portrait } = profile;
+const { hero, portrait } = profile;
 const spotline = experience.find((item) => item.company === "Spotline, Inc.");
 const role = spotline?.roles.find((item) => item.end === "Present");
 const building = projects.find((item) => item.id === "travelobligator");
@@ -41,12 +42,7 @@ const step = (n: number) => `--step: ${n}`;
         <Button href="#work" iconEnd="arrow-down-right">See my work</Button>
         <Button href={profile.resumeUrl} variant="ghost" external>Résumé</Button>
       </div>
-      <ul class="entrance mt-8 flex gap-4" style={step(6)}>
-        <li><Button href={contact.github} variant="ghost" icon="github" ariaLabel="GitHub" external /></li>
-        <li><Button href={contact.linkedin} variant="ghost" icon="linkedin" ariaLabel="LinkedIn" external /></li>
-        <li><Button href={contact.medium} variant="ghost" icon="medium" ariaLabel="Medium" external /></li>
-        <li><Button href={`mailto:${contact.email}`} variant="ghost" icon="mail" ariaLabel="Email" /></li>
-      </ul>
+      <div class="entrance mt-8" style={step(6)}><SocialLinks /></div>
     </div>
 
     <div class="entrance w-full max-w-80 pr-3 pb-3 lg:max-w-none" style={step(7)}>
@@ -63,6 +59,13 @@ const step = (n: number) => `--step: ${n}`;
           fetchpriority="high"
           class="relative aspect-4/5 w-full rounded-card object-cover"
         />
+        {/* Dims the backdrop, with holes around the face and neck so skin tones stay as they are. */}
+        <div class="portrait-backdrop absolute inset-0 rounded-card bg-midnight/25" aria-hidden="true"></div>
+        <div
+          class="absolute inset-x-0 bottom-0 h-1/4 rounded-b-card bg-linear-to-t from-midnight to-midnight/0"
+          aria-hidden="true"
+        >
+        </div>
       </div>
     </div>
   </div>

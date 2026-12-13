@@ -32,18 +32,18 @@ const company = (name: string) => experience.find((item) => item.company === nam
 export const impact: ImpactItem[] = [
   {
     metric: combine(
+      pick("ASA", company("Auxiliary Services Association (ASA)"), ["95%", "2,000+"]),
+      "less manual reporting effort across 2,000+ SKUs",
+    ),
+    sourceName: "Stony Brook ASA",
+  },
+  {
+    metric: combine(
       pick("LedgerLine", project("ledgerline"), ["600 payments and 0 duplicates"]),
       "duplicate payments · 600 keys × 10 concurrent requests each",
       "0",
     ),
     sourceName: "LedgerLine",
-  },
-  {
-    metric: combine(
-      pick("ASA", company("Auxiliary Services Association (ASA)"), ["95%", "2,000+"]),
-      "less manual reporting effort across 2,000+ SKUs",
-    ),
-    sourceName: "Stony Brook ASA",
   },
   {
     metric: combine(

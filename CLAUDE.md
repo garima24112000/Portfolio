@@ -8,7 +8,7 @@ Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work 
 - `content-inventory.md` is the source for `src/data`. When content changes, update both.
 - Project hooks and experience impact lines are worded by Garima. Do not rewrite them.
 - Leave `verified: false` on a metric until Garima confirms the number.
-- Projects with `image: null` get a clean placeholder. Do not bring back images marked "Dropped" in `content-inventory.md`.
+- Featured project cards show a `PipelineDiagram`, not an image. `pipeline` in `projects.ts` may only name stages stated in `src/data`. Do not bring back images marked "Dropped" in `content-inventory.md`.
 - `profile.resumeIsCurrent` is `false` until Garima uploads a new resume. The "Résumé" buttons may link to the old one until then, but it must be updated before launch.
 
 ## Stack
@@ -51,7 +51,7 @@ Tokens are defined in `src/styles/global.css` (`@theme`), each as a CSS variable
 | `muted` | ivory at 62% | Secondary text |
 | `line` | white at 8% | Card and tag borders |
 | `lavender` | #B5A4FA | Primary accent: links, buttons, focus rings, highlights |
-| `mint` | #6DE2C2 | ONLY metrics, results, and live/active states |
+| `mint` | #6DE2C2 | ONLY metrics, results (including the last pipeline stage), and live/active states |
 | `white` | #FFFFFF | ONLY the background of company logo tiles |
 
 WCAG contrast (AA needs 4.5:1 for normal text):
@@ -65,7 +65,7 @@ WCAG contrast (AA needs 4.5:1 for normal text):
 
 Midnight text on a lavender button is 8.74 (7.25 on hover). Recalculate if a color changes.
 
-- One gradient only: `hero-gradient` (radial, lavender at 6%), behind the hero and nowhere else.
+- One background gradient only: `hero-gradient` (radial, lavender at 6%), behind the hero and nowhere else. The portrait also fades to midnight over its bottom quarter.
 - No glassmorphism, no glows, no other gradients. One exception: the nav has a light backdrop blur after scrolling.
 
 ### Typography
@@ -78,6 +78,7 @@ Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
 | `text-section` | Space Grotesk | clamp(2rem, 4vw, 3rem) | Section h2 |
 | `text-card` | Space Grotesk | 1.375rem | Card h3, long metric values |
 | `text-metric` | Space Grotesk | clamp(2rem, 4vw, 2.5rem) | Metric values |
+| `text-menu` | Space Grotesk | 1.75rem | Mobile menu links |
 | body default | Inter | 17px, 18px from 768px, line-height 1.65 | Body text |
 | `text-label` | JetBrains Mono | 13px | Section labels and numbers, dates, metric labels, status |
 | `text-label-sm` | JetBrains Mono | 12px | Tags |
@@ -108,15 +109,17 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` goes before the text, `iconEnd` after it. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
 - `Tag`: mono chip, not interactive.
 - `StatusBadge`: `tone` `live` (mint dot, optional `pulse`) or `past` (neutral dot, for finished work).
-- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds a "Source: …" line.
+- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds the source name under the label.
 - `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`.
+- `PipelineDiagram`: `stages` as chips that snake across rows, last one in mint. Fixed height, 140px, 180px from 768px. The whole diagram is one labeled image for screen readers. Cards in `Work` use `items-start`, so opening one never resizes another.
 - `Experience`: the timeline. Mint dot for current roles, gray for past. Numbers in `impact` turn mint automatically. Logos are symbol-only crops in 48px white tiles.
 - `Capabilities`: four cards that merge the groups in `skills.ts`. "Proven in" shows two projects, then two employers, ranked from `usedIn` (`provenInEmployers` overrides the employers), and links to `#project-<id>` and `#role-<id>`. Never show `limitedUse` or `beingEvaluatedAtSpotline`.
 - `About`: content from `aboutSection` in `profile.ts`.
 - `Writing`: each article card is a single link. `Contact`: the email button copies the address and falls back to `mailto:`. Its text depends on `openToWork`. `Footer`: text from `footer` in `profile.ts`.
 - `Disclosure`: styled native `<details>`, closed by default. `context` completes the label for screen readers.
 - `Card`: `as="a"` with `href` makes the whole card a link. `flush` removes the padding for edge-to-edge images. It lifts 4px with a lavender 40% border on hover, 200ms ease.
-- `ImagePlaceholder`: for `image: null`. It is decorative, so show the project name next to it.
-- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, everything else (`mail`, `menu`, `close`, `arrow-up-right`, and so on) from Lucide. Decorative, so label the parent.
-- `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`.
+- `ImagePlaceholder`: fallback for a flagship project with `image: null`. It is decorative, so show the project name next to it.
+- `SocialLinks`: the four social icons, all solid, each sized to look equally large. Used in `Hero` and the mobile menu.
+- `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, `mail` from Heroicons, everything else (`menu`, `close`, `arrow-up-right`, and so on) from Lucide. Decorative, so label the parent.
+- `Nav`: fixed, 72px high. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`. Below 768px the links, the Résumé button, and `SocialLinks` are in a full-screen menu that locks the page and returns focus to the menu button on close.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.
