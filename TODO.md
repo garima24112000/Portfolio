@@ -1,7 +1,7 @@
 # TODO
 
 - [ ] LedgerLine: real screenshot of the 231 req/s run (Garima will provide). Set it as `grafanaScreenshot` in `src/data/projects.ts` and the case study shows it
-- [ ] LedgerLine: verify the architecture facts taken from its README (in `content-inventory.md`)
+- [ ] LedgerLine: verify the architecture and load-test facts taken from its repo (in `content-inventory.md`)
 - [ ] TravelObligator: real screenshot, to replace the illustration on its card
 - [ ] New resume: update `resumeUrl` and set `resumeIsCurrent: true` in `src/data/profile.ts`
 - [ ] Favicon: the site has none yet

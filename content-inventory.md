@@ -251,7 +251,7 @@ Designed an event-driven architecture using a **transactional outbox and Kafka**
 
 Deployed to **AWS EKS and RDS** using Docker, Kubernetes, Helm, Terraform, Lambda, S3, ECR, and GitHub Actions with **OIDC-based AWS authentication**. The deployment was verified and then torn down with a scripted teardown; it is not kept running. Added Prometheus and Grafana observability, JUnit and Testcontainers integration tests, and k6 load tests that end with a ledger audit.
 
-A duplicate-request test of 600 keys with 10 concurrent requests each produced **600 payments and 0 duplicates**. Local load testing sustained **231 requests/second at 176 ms p99** with 0% errors before reaching a shared-ledger-row contention boundary. Diagnosed the bottleneck through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with **global net = 0**.
+A duplicate-request test of 600 keys with 10 concurrent requests each produced **600 payments and 0 duplicates**. Local load testing sustained **231 requests/second at 176 ms p99** with 0% errors before hitting a shared-ledger-row contention boundary. A separate diagnostic run on AWS at 50 requests/second missed its latency and error targets: **7,656 ms p99** against a target of under 300 ms, and **2.61% errors** against a target of under 1%. Diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with **global net = 0**.
 
 **Tech Stack:** Java 21 | Spring Boot | PostgreSQL | Kafka | Redis | Docker | Kubernetes | Helm | AWS EKS | RDS | Lambda | S3 | ECR | Terraform | GitHub Actions | Prometheus | Grafana | JUnit 5 | Testcontainers | k6
 
@@ -273,6 +273,14 @@ A duplicate-request test of 600 keys with 10 concurrent requests each produced *
   - webhook-dispatcher reads the events from Kafka and delivers HMAC-signed webhooks.
   - Failed deliveries go through retry topics, then to a dead-letter topic that can be replayed.
   - demo-merchant receives the webhooks and verifies their signatures.
+- Load-test facts and next steps, from the ledgerline README and `infra/k6/results/aws-diagnostic-steady-50.md`:
+  - The local benchmark ran the whole stack and k6 on one machine.
+  - A load test at 50 req/s on AWS EKS and RDS is a diagnostic, not a benchmark.
+  - The AWS run had 7,656 ms p99 latency against a target of under 300 ms, and a 2.61% error rate against a target of under 1%.
+  - On AWS, payments queued for locks on the same shared platform account rows.
+  - Not built yet: split the shared platform accounts into sub-accounts, or keep their balances off the hot path.
+  - Not built yet: shorten the lock window by updating the shared balances at the end of the transaction.
+  - Not built yet: fail fast under overload, with a global concurrency limit and a short connection timeout.
 
 ### Aalekh - Agentic AI Decision System
 

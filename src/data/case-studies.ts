@@ -55,7 +55,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "600 keys × 10 concurrent requests each",
         "0 duplicates",
       ),
-      combine(pick("LedgerLine", ledgerline, ["231 requests/second"]), "throughput, local load test", "231 req/s"),
+      combine(pick("LedgerLine", ledgerline, ["231 requests/second"]), "local load test", "231 req/s"),
       combine(
         pick("LedgerLine", ledgerline, ["176 ms", "231 requests/second"]),
         "p99 latency at 231 req/s, local load test",

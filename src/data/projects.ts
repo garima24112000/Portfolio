@@ -62,6 +62,8 @@ export interface Project {
   caseStudy?: string;
   /** How the system fits together, in order. Shown as the text version of the architecture diagram. */
   architecture?: SourcedFact[];
+  /** Sources for other case study statements that are not in content-inventory.md's original text. */
+  caseStudyFacts?: SourcedFact[];
   /** Shown in the case study when set. */
   grafanaScreenshot?: Picture;
 }
@@ -277,7 +279,7 @@ export const projects: Project[] = [
       "Built a production-style payment gateway of four Java 21 and Spring Boot services, focused on financial correctness, concurrency safety, and reliable event delivery. Implemented a PostgreSQL-backed double-entry ledger with database-enforced balance invariants, append-only journal entries, idempotent payments, refunds through reversing entries, and reconciliation for uncertain payment states.",
       "Designed an event-driven architecture using a transactional outbox and Kafka so ledger updates and payment events commit atomically. Added HMAC-signed webhooks with retry topics, dead-letter recovery, merchant isolation, and Redis token-bucket rate limiting shared across service replicas.",
       "Deployed to AWS EKS and RDS using Docker, Kubernetes, Helm, Terraform, Lambda, S3, ECR, and GitHub Actions with OIDC-based AWS authentication. The deployment was verified and then torn down with a scripted teardown; it is not kept running. Added Prometheus and Grafana observability, JUnit and Testcontainers integration tests, and k6 load tests that end with a ledger audit.",
-      "A duplicate-request test of 600 keys with 10 concurrent requests each produced 600 payments and 0 duplicates. Local load testing sustained 231 requests/second at 176 ms p99 with 0% errors before reaching a shared-ledger-row contention boundary. Diagnosed the bottleneck through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with global net = 0.",
+      "A duplicate-request test of 600 keys with 10 concurrent requests each produced 600 payments and 0 duplicates. Local load testing sustained 231 requests/second at 176 ms p99 with 0% errors before hitting a shared-ledger-row contention boundary. A separate diagnostic run on AWS at 50 requests/second missed its latency and error targets: 7,656 ms p99 against a target of under 300 ms, and 2.61% errors against a target of under 1%. Diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with global net = 0.",
     ],
     myContributions: [],
     metrics: [
@@ -303,7 +305,7 @@ export const projects: Project[] = [
       {
         value: "global net = 0",
         label: "ledger remained balanced",
-        source: "content-inventory.md, Projects, LedgerLine: local load testing",
+        source: "content-inventory.md, Projects, LedgerLine: AWS diagnostic run",
         verified: false,
       },
     ],
@@ -369,6 +371,36 @@ export const projects: Project[] = [
       },
       {
         text: "demo-merchant receives the webhooks and verifies their signatures.",
+        source: "ledgerline README",
+      },
+    ],
+    caseStudyFacts: [
+      {
+        text: "The local benchmark ran the whole stack and k6 on one machine.",
+        source: "ledgerline README",
+      },
+      {
+        text: "A load test at 50 req/s on AWS EKS and RDS is a diagnostic, not a benchmark.",
+        source: "ledgerline README and infra/k6/results/aws-diagnostic-steady-50.md",
+      },
+      {
+        text: "The AWS run had 7,656 ms p99 latency against a target of under 300 ms, and a 2.61% error rate against a target of under 1%.",
+        source: "ledgerline README and infra/k6/results/aws-diagnostic-steady-50.md",
+      },
+      {
+        text: "On AWS, payments queued for locks on the same shared platform account rows.",
+        source: "ledgerline README and infra/k6/results/aws-diagnostic-steady-50.md",
+      },
+      {
+        text: "Not built yet: split the shared platform accounts into sub-accounts, or keep their balances off the hot path.",
+        source: "ledgerline README",
+      },
+      {
+        text: "Not built yet: shorten the lock window by updating the shared balances at the end of the transaction.",
+        source: "ledgerline README",
+      },
+      {
+        text: "Not built yet: fail fast under overload, with a global concurrency limit and a short connection timeout.",
         source: "ledgerline README",
       },
     ],

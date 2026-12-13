@@ -44,9 +44,23 @@ LedgerLine is four Java 21 and Spring Boot services. The gateway writes the ledg
 - **Load tests** run on k6, and each one ends with a ledger audit.
 - **The duplicate-request test** sent 600 keys with 10 concurrent requests each. It produced 600 payments and 0 duplicates.
 
-Local load testing sustained 231 req/s at 176 ms p99 with 0% errors before reaching a shared-ledger-row contention boundary.
+### Local run: 231 req/s
 
-I diagnosed the bottleneck through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry. The ledger remained balanced, with global net = 0.
+On one machine, LedgerLine sustained 231 req/s at 176 ms p99 with 0% errors, before hitting a shared-ledger-row contention boundary.
+
+### AWS run: 50 req/s
+
+I also ran a load test at 50 req/s on AWS EKS and RDS, as a diagnostic and not a benchmark. It missed both targets: p99 latency was 7,656 ms against a target of under 300 ms, and the error rate was 2.61% against a target of under 1%.
+
+I diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry. Payments were queuing for the same shared ledger rows. The ledger stayed balanced, with global net = 0.
+
+### What I'd do next
+
+None of these is built yet.
+
+- Split the shared platform accounts into sub-accounts, or keep their balances off the hot path.
+- Hold the row locks for less time, by updating the shared balances at the end of the transaction.
+- Fail fast under overload, with a global concurrency limit and a short connection timeout.
 
 ## Deployment
 
