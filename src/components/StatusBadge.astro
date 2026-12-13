@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  /** "live" has a mint dot. "past" has a neutral dot, because mint is only for live states and results. */
+  tone?: "live" | "past";
+  /** Pulses the dot, unless the visitor prefers reduced motion. */
+  pulse?: boolean;
+}
+
+const { label, tone = "live", pulse = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2 font-mono text-label text-ivory">
+  <span
+    class:list={[
+      "size-2 shrink-0 rounded-pill",
+      tone === "live" ? "bg-mint" : "bg-muted",
+      pulse && "motion-safe:animate-live",
+    ]}
+    aria-hidden="true"></span>
+  {label}
+</span>

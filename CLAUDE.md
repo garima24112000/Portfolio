@@ -34,3 +34,77 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
 ## Paths
 
 The site lives under `/Portfolio`. Wrap every internal link and `public/` path in `withBase()`. End page links with `/`. Images imported from `src/assets/` get the base automatically.
+
+## Design system
+
+Tokens are defined in `src/styles/global.css` (`@theme`), each as a CSS variable and a Tailwind utility. Tailwind's default colors are removed, so only the colors below work. See every component at `/styleguide/` in `npm run dev`. That page is `noindex` and left out of the sitemap.
+
+### Colors
+
+| Token | Value | Use |
+|---|---|---|
+| `midnight` | #0E1017 | Page background |
+| `surface` | #191D29 | Cards, with a 1px `line` border |
+| `ivory` | #F2F0EB | Primary text |
+| `muted` | ivory at 62% | Secondary text |
+| `line` | white at 8% | Card and tag borders |
+| `lavender` | #B5A4FA | Primary accent: links, buttons, focus rings, highlights |
+| `mint` | #6DE2C2 | ONLY metrics, results, and live/active states |
+
+WCAG contrast (AA needs 4.5:1 for normal text):
+
+| Text | On midnight | On surface |
+|---|---|---|
+| ivory | 16.68 | 14.76 |
+| muted | 6.83 | 6.42 |
+| lavender | 8.74 | 7.73 |
+| mint | 12.04 | 10.65 |
+
+Midnight text on a lavender button is 8.74 (7.25 on hover). Recalculate if a color changes.
+
+- One gradient only: `hero-gradient` (radial, lavender at 6%), behind the hero and nowhere else.
+- No glassmorphism, no glows, no other gradients.
+
+### Typography
+
+Fonts are self-hosted with `@fontsource-variable`. Never request Google Fonts.
+
+| Utility | Font | Size | Use |
+|---|---|---|---|
+| `text-hero` | Space Grotesk | clamp(2.75rem, 6vw, 5rem) | Hero |
+| `text-section` | Space Grotesk | clamp(2rem, 4vw, 3rem) | Section h2 |
+| `text-card` | Space Grotesk | 1.375rem | Card h3, long metric values |
+| `text-metric` | Space Grotesk | clamp(2rem, 4vw, 2.5rem) | Metric values |
+| body default | Inter | 17px, 18px from 768px, line-height 1.65 | Body text |
+| `text-label` | JetBrains Mono | 13px | Section labels and numbers, dates, metric labels, status |
+| `text-label-sm` | JetBrains Mono | 12px | Tags |
+
+- h1 to h3 get Space Grotesk, weight 600, and -0.02em tracking automatically.
+- Use sentence case. Uppercase with letter-spacing is allowed only for mono labels, never for paragraphs or headings.
+- Keep natural casing where capitals would change a name or unit: tags (pgvector), metric labels (nDCG, p95), and statuses.
+
+### Layout
+
+- `container-page`: max-width 1200px, side padding 24px, 40px from 768px.
+- `section-spacing`: 6rem between sections, 9rem from 768px. Half is above and half below each section.
+- Spacing sits on an 8px grid. Use even Tailwind steps (`2` = 8px, `4` = 16px). 4px steps only inside small parts such as tags.
+- `rounded-card` (16px) for cards and images, `rounded-pill` (999px) for buttons and tags.
+
+### Accessibility
+
+- Every interactive element shows the global lavender `:focus-visible` ring. Never remove an outline.
+- Put all motion behind `motion-safe:`, or `prefers-reduced-motion` in CSS.
+- Tap targets are at least 44px (`min-h-11 min-w-11`).
+
+### Components
+
+In `src/components/`. Use Astro, and React only when interactivity needs it.
+
+- `Section`: `id`, `number`, `label`, `heading`, optional `subheading`.
+- `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
+- `Tag`: mono chip, not interactive.
+- `StatusBadge`: `tone` `live` (mint dot, optional `pulse`) or `past` (neutral dot, for finished work).
+- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production.
+- `Card`: lifts 4px with a lavender 40% border on hover, 200ms ease.
+- `ImagePlaceholder`: for `image: null`. It is decorative, so show the project name next to it.
+- `Icon`: `github`, `linkedin`, `medium`, `mail`, `arrow-up-right`, `arrow-down-right`. Decorative, so label the parent.

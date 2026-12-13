@@ -1,0 +1,31 @@
+---
+import type { Metric } from "../data/types";
+
+interface Props {
+  metric: Metric;
+}
+
+const { value, label, verified } = Astro.props.metric;
+const showMarker = import.meta.env.DEV && !verified;
+// Phrases such as "600 payments and 0 duplicates" need a smaller size than "0.791".
+const long = value.length > 12;
+---
+
+<div>
+  <p
+    class:list={[
+      "font-heading font-semibold tracking-[-0.02em] text-balance text-mint",
+      long ? "text-card" : "text-metric",
+    ]}
+  >
+    {value}
+  </p>
+  <p class="mt-2 font-mono text-label text-muted">{label}</p>
+  {
+    showMarker && (
+      <p class="mt-2 inline-block rounded-pill border border-dashed border-lavender px-2 font-mono text-label-sm text-lavender">
+        unverified
+      </p>
+    )
+  }
+</div>

@@ -1,0 +1,35 @@
+---
+// Stands in for projects with image: null. Decorative, so the project name must appear next to it.
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const words = name.split(/\s+/);
+// "Ops Copilot" -> OC, "LedgerLine" -> LL, "Aalekh" -> A
+const initials = (
+  words.length > 1 ? words.map((word) => word[0]).join("") : (name.match(/[A-Z]/g) ?? [name[0]]).join("")
+)
+  .slice(0, 3)
+  .toUpperCase();
+const patternId = `grid-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+---
+
+<div
+  class:list={[
+    "relative flex aspect-video items-center justify-center overflow-hidden rounded-card border border-line bg-surface",
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <svg class="absolute inset-0 size-full text-line" width="100%" height="100%">
+    <defs>
+      <pattern id={patternId} width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="currentColor"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill={`url(#${patternId})`}></rect>
+  </svg>
+  <span class="relative font-mono text-hero font-medium text-lavender">{initials}</span>
+</div>

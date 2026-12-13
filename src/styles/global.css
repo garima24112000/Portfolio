@@ -1,2 +1,108 @@
 /* Only scan src/ for class names, so legacy/ never affects the output. */
 @import "tailwindcss" source("../");
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Design tokens. Each one is a CSS variable and a Tailwind utility. Documented in CLAUDE.md. */
+@theme static {
+  /* Remove Tailwind's default palette so only these colors can be used. */
+  --color-*: initial;
+  --color-midnight: #0e1017;
+  --color-surface: #191d29;
+  --color-ivory: #f2f0eb;
+  --color-muted: rgb(242 240 235 / 0.62);
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-lavender: #b5a4fa;
+  --color-mint: #6de2c2;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --text-hero: clamp(2.75rem, 6vw, 5rem);
+  --text-hero--line-height: 1.05;
+  --text-section: clamp(2rem, 4vw, 3rem);
+  --text-section--line-height: 1.15;
+  --text-card: 1.375rem;
+  --text-card--line-height: 1.3;
+  --text-metric: clamp(2rem, 4vw, 2.5rem);
+  --text-metric--line-height: 1.1;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.5;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1.5;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --ease-standard: ease;
+  --animate-live: live-pulse 2s ease-in-out infinite;
+
+  @keyframes live-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-midnight);
+  }
+
+  body {
+    color: var(--color-ivory);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.65;
+
+    @media (width >= 48rem) {
+      font-size: 1.125rem; /* 18px */
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lavender);
+    outline-offset: 3px;
+  }
+}
+
+/* Page width and side padding. */
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Half the gap goes above and half below, so two sections sit 6rem apart, or 9rem on desktop. */
+@utility section-spacing {
+  padding-block: 3rem;
+
+  @media (width >= 48rem) {
+    padding-block: 4.5rem;
+  }
+}
+
+/* The only gradient on the site. Use it behind the hero and nowhere else. */
+@utility hero-gradient {
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    rgb(181 164 250 / 0.06),
+    rgb(181 164 250 / 0) 70%
+  );
+}

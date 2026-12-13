@@ -9,6 +9,10 @@ export default defineConfig({
   base: "/Portfolio",
   // GitHub Pages serves each page as a folder, so internal page links end in "/".
   trailingSlash: "always",
-  integrations: [mdx(), react(), sitemap()],
+  integrations: [
+    mdx(),
+    react(),
+    sitemap({ filter: (page) => !page.includes("/styleguide/") }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });

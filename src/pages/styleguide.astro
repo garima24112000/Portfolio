@@ -1,0 +1,201 @@
+---
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import Icon, { type IconName } from "../components/Icon.astro";
+import ImagePlaceholder from "../components/ImagePlaceholder.astro";
+import Metric from "../components/Metric.astro";
+import Section from "../components/Section.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import Tag from "../components/Tag.astro";
+import { profile } from "../data/profile";
+import { projects } from "../data/projects";
+import Base from "../layouts/Base.astro";
+
+const colors = [
+  { name: "midnight", hex: "#0E1017", use: "Page background", swatch: "bg-midnight" },
+  { name: "surface", hex: "#191D29", use: "Cards", swatch: "bg-surface" },
+  { name: "ivory", hex: "#F2F0EB", use: "Primary text", swatch: "bg-ivory" },
+  { name: "muted", hex: "#F2F0EB at 62%", use: "Secondary text", swatch: "bg-muted" },
+  { name: "line", hex: "#FFFFFF at 8%", use: "Card borders", swatch: "bg-line" },
+  { name: "lavender", hex: "#B5A4FA", use: "Links, buttons, focus, highlights", swatch: "bg-lavender" },
+  { name: "mint", hex: "#6DE2C2", use: "Metrics, results, live states only", swatch: "bg-mint" },
+];
+
+const icons: IconName[] = ["github", "linkedin", "medium", "mail", "arrow-up-right", "arrow-down-right"];
+
+const project = (id: string) => {
+  const match = projects.find((p) => p.id === id);
+  if (!match) throw new Error(`Styleguide: no project "${id}"`);
+  return match;
+};
+const highlight = (id: string) => {
+  const match = project(id).metrics.find((m) => m.highlight);
+  if (!match) throw new Error(`Styleguide: no highlighted metric for "${id}"`);
+  return match;
+};
+const travel = project("travelobligator");
+const ledgerline = project("ledgerline");
+const placeholders = projects.filter((p) => p.image === null);
+
+// Every metric in src/data is still unverified. Two are overridden here, for display only, to show both states.
+const metrics = [
+  highlight("ops-copilot"),
+  { ...highlight("netflix-recommender"), verified: true },
+  { ...highlight("diagnostic-copilot"), verified: true },
+];
+---
+
+<Base title={`Style guide | ${profile.name}`} noindex>
+  <main>
+    <header class="hero-gradient py-24 md:py-36">
+      <div class="container-page">
+        <h1 class="text-hero">Style guide</h1>
+        <p class="mt-6 max-w-2xl text-muted">
+          Colors, type, and components for this site. This header shows the hero gradient.
+        </p>
+      </div>
+    </header>
+
+    <Section id="colors" number="01" label="Colors" heading="Color palette">
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          colors.map((color) => (
+            <li>
+              <div class:list={["h-24 rounded-card border border-line", color.swatch]} />
+              <h3 class="mt-4 text-card">{color.name}</h3>
+              <p class="font-mono text-label text-ivory">{color.hex}</p>
+              <p class="mt-2 text-base text-muted">{color.use}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          ["bg-midnight", "bg-surface"].map((background) => (
+            <div class:list={["rounded-card border border-line p-6", background]}>
+              <p class="font-mono text-label text-muted">Text on {background.slice(3)}</p>
+              <p class="mt-4">Ivory primary text</p>
+              <p class="text-muted">Muted secondary text</p>
+              <p class="text-lavender">Lavender accent text</p>
+              <p class="text-mint">Mint result text</p>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section id="type" number="02" label="Typography" heading="Type scale">
+      <dl class="space-y-12">
+        <div>
+          <dt class="font-mono text-label text-muted">Hero · Space Grotesk · clamp(2.75rem, 6vw, 5rem)</dt>
+          <dd class="mt-2 font-heading text-hero font-semibold tracking-[-0.02em]">{profile.name}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-label text-muted">Section h2 · Space Grotesk · clamp(2rem, 4vw, 3rem)</dt>
+          <dd class="mt-2 font-heading text-section font-semibold tracking-[-0.02em]">{profile.headline}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-label text-muted">Card h3 · Space Grotesk · 1.375rem</dt>
+          <dd class="mt-2 font-heading text-card font-semibold tracking-[-0.02em]">{travel.subtitle}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-label text-muted">Body · Inter · 17px mobile, 18px desktop · 1.65</dt>
+          <dd class="mt-2 max-w-2xl">{profile.tagline}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-label text-muted">Label · JetBrains Mono · 13px and 12px</dt>
+          <dd class="mt-2 font-mono text-label tracking-widest uppercase">Selected work</dd>
+          <dd class="font-mono text-label-sm tracking-widest uppercase">Selected work</dd>
+        </div>
+      </dl>
+    </Section>
+
+    <Section
+      id="section"
+      number="03"
+      label="Section"
+      heading="Section header"
+      subheading="This is the optional subheading. The sections above leave it out."
+    />
+
+    <Section id="buttons" number="04" label="Buttons and icons" heading="Buttons and icons">
+      <div class="flex flex-wrap gap-4">
+        <Button href="#buttons">Primary link</Button>
+        <Button href={profile.contact.github} external>Primary external</Button>
+        <Button>Primary button</Button>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <Button variant="ghost" href="#buttons">Ghost link</Button>
+        <Button variant="ghost" href={profile.contact.github} icon="github" external>Ghost external</Button>
+        <Button variant="ghost">Ghost button</Button>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <Button variant="ghost" href={profile.contact.github} icon="github" ariaLabel="GitHub" external />
+        <Button variant="ghost" href={profile.contact.linkedin} icon="linkedin" ariaLabel="LinkedIn" external />
+        <Button variant="ghost" href={profile.contact.medium} icon="medium" ariaLabel="Medium" external />
+        <Button variant="ghost" href={`mailto:${profile.contact.email}`} icon="mail" ariaLabel="Email" />
+      </div>
+      <ul class="mt-12 flex flex-wrap gap-8">
+        {
+          icons.map((name) => (
+            <li class="flex items-center gap-2 font-mono text-label text-muted">
+              <Icon name={name} size={24} class="text-ivory" />
+              {name}
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section id="labels" number="05" label="Tags and status" heading="Tags and status badges">
+      <ul class="flex flex-wrap gap-2">
+        {travel.stack.map((item) => <li class="flex"><Tag>{item}</Tag></li>)}
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+        <StatusBadge label={travel.status} pulse />
+        <StatusBadge label={travel.status} />
+        <StatusBadge label={ledgerline.status} tone="past" />
+      </div>
+    </Section>
+
+    <Section id="metrics" number="06" label="Metrics" heading="Metrics">
+      <div class="grid gap-8 md:grid-cols-3">
+        {metrics.map((metric) => <Metric metric={metric} />)}
+      </div>
+      {
+        import.meta.env.DEV && (
+          <p class="mt-8 max-w-2xl text-base text-muted">
+            Dev only: the last two are shown as verified to preview that state. In src/data, all three are
+            still unverified.
+          </p>
+        )
+      }
+    </Section>
+
+    <Section id="cards" number="07" label="Cards" heading="Cards">
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          [travel, ledgerline].map((p) => (
+            <Card as="article">
+              <h3 class="text-card">{p.name}</h3>
+              <p class="mt-4 text-muted">{p.hook}</p>
+            </Card>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section id="placeholders" number="08" label="Placeholders" heading="Image placeholders">
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          placeholders.map((p) => (
+            <li>
+              <ImagePlaceholder name={p.name} />
+              <p class="mt-4 text-base text-muted">{p.name}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+  </main>
+</Base>
