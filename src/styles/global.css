@@ -1,0 +1,2 @@
+/* Only scan src/ for class names, so legacy/ never affects the output. */
+@import "tailwindcss" source("../");

@@ -1,0 +1,31 @@
+# TODO
+
+- [ ] LedgerLine: real screenshot of the 231 req/s run (Garima will provide)
+
+## At launch
+
+Until these steps are done, the live site is built from the root of `main` ("Deploy from a branch"). Merging `redesign` before step 2 would break it, because `index.html` is no longer at the root. Pushing `redesign` itself is safe: it deploys nothing.
+
+Do the steps in this order:
+
+1. On `redesign`, run `npm run build`, then `npm run preview`, and check the site at the `/Portfolio` path.
+2. On GitHub, go to Settings > Pages > Build and deployment > Source, and change "Deploy from a branch" to "GitHub Actions". The old site should stay up, because the last deployment is kept until a new one replaces it. Open the live URL to confirm, and go straight on to step 3.
+3. Merge into `main` with a merge commit, so it can be undone in one step:
+
+       git checkout main
+       git pull
+       git merge --no-ff redesign
+       git push origin main
+
+4. In the Actions tab, wait for "Deploy to GitHub Pages" to finish. If it fails, the old site stays up. Fix the problem and push again, or re-run it with "Run workflow".
+5. Open https://garima24112000.github.io/Portfolio/ in a private window. Check pages, images, links, and the resume.
+
+To roll back:
+
+1. Run `git revert -m 1 <merge commit>` on `main` and push. This puts `index.html` back at the root and removes the workflow.
+2. In Settings > Pages, set Source back to "Deploy from a branch", with branch `main` and folder `/ (root)`.
+
+After the new site has been live for a while:
+
+- [ ] Delete `legacy/` and the original `images/`
+- [ ] Update `README.txt`, which still says the site has no build step

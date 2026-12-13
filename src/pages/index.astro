@@ -1,0 +1,29 @@
+---
+// Placeholder: proves the data files load. Replaced by the real homepage later.
+import Base from "../layouts/Base.astro";
+import { experience } from "../data/experience";
+import { profile } from "../data/profile";
+import { projects } from "../data/projects";
+import { skillGroups } from "../data/skills";
+import { writing } from "../data/writing";
+import { withBase } from "../lib/url";
+
+const counts = [
+  ["Education entries (profile.ts)", profile.education.length],
+  ["Experience entries (experience.ts)", experience.length],
+  ["Projects (projects.ts)", projects.length],
+  ["Skill groups (skills.ts)", skillGroups.length],
+  ["Articles (writing.ts)", writing.length],
+] as const;
+---
+
+<Base>
+  <main class="mx-auto max-w-xl p-8">
+    <h1 class="text-3xl font-bold">
+      <a href={withBase("/")}>{profile.name}</a>
+    </h1>
+    <ul class="mt-6 space-y-1">
+      {counts.map(([label, count]) => <li>{label}: {count}</li>)}
+    </ul>
+  </main>
+</Base>
