@@ -29,7 +29,6 @@ const rail = "absolute left-[11.5px] w-px bg-ivory/20";
       experience.map((entry, i) => {
         const current = entry.roles.some((role) => role.end === "Present");
         const facts = [
-          entry.employmentType,
           entry.client && `Client: ${entry.client}`,
           entry.project && `Project: ${entry.project}`,
           entry.supervisor && `Research Supervisor: ${entry.supervisor}`,
@@ -55,6 +54,7 @@ const rail = "absolute left-[11.5px] w-px bg-ivory/20";
                 {entry.roles.map((role) => (
                   <p class="mt-1 text-base">
                     {role.title}
+                    {entry.employmentType && <span class="text-muted"> · {entry.employmentType}</span>}
                     {entry.roles.length > 1 && (
                       <span class="block font-mono text-label-sm text-muted sm:ml-2 sm:inline">{range(role)}</span>
                     )}

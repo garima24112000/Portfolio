@@ -9,7 +9,9 @@ export interface Role {
   title: string;
   start: string;
   end: string;
-  /** True once Garima has confirmed the dates. */
+  /** Who confirmed the title and dates. */
+  source: string;
+  /** True once Garima has confirmed the title and dates. */
   verified: boolean;
 }
 
@@ -21,6 +23,7 @@ export interface Experience {
   /** Lab, department, or parent organization. */
   unit?: string;
   location: string;
+  /** Shown next to the title. */
   employmentType?: string;
   client?: string;
   project?: string;
@@ -56,6 +59,7 @@ export const experience: Experience[] = [
         title: "AI Infrastructure & Platform Engineer Intern",
         start: "October 2026",
         end: "Present",
+        source: "Garima, first-hand",
         verified: true,
       },
     ],
@@ -100,8 +104,9 @@ export const experience: Experience[] = [
     company: "Stony Brook University School of Medicine",
     unit: "CUBIT Lab",
     location: "Remote, USA",
+    employmentType: "Full-time",
     supervisor: "Professor Christine DeLorenzo",
-    roles: [{ title: "Data Analyst Research Assistant", start: "October 2026", end: "Present", verified: true }],
+    roles: [{ title: "Data Analyst - Research Assistant", start: "October 2026", end: "Present", source: "Garima, first-hand", verified: true }],
     impact: "Helping build automated quality-control workflows for an NIMH-funded study of sleep and activity.",
     summary:
       "Supporting a study of sleep and activity patterns funded by the National Institute of Mental Health, turning high-resolution, longitudinal actigraphy data into validated, research-ready datasets for analysis of participants’ circadian rhythms.",
@@ -132,8 +137,8 @@ export const experience: Experience[] = [
     unit: "Stony Brook University",
     location: "Stony Brook, NY",
     roles: [
-      { title: "Data Analyst", start: "November 2025", end: "May 2026", verified: true },
-      { title: "Lead Sales Representative", start: "February 2025", end: "May 2026", verified: true },
+      { title: "Data Analyst", start: "November 2025", end: "May 2026", source: "Garima, first-hand", verified: true },
+      { title: "Lead Sales Representative", start: "February 2025", end: "May 2026", source: "Garima, first-hand", verified: true },
     ],
     impact: "Cut manual reporting effort by 95% across 2,000+ SKUs with SQL and Excel VBA automation.",
     summary:
@@ -186,7 +191,7 @@ export const experience: Experience[] = [
     shortName: "Grant Thornton",
     company: "Grant Thornton Bharat LLP",
     location: "Noida, India",
-    roles: [{ title: "AI Engineer Intern", start: "June 2025", end: "August 2025", verified: true }],
+    roles: [{ title: "AI Engineer Intern", start: "June 2025", end: "August 2025", source: "Garima, first-hand", verified: true }],
     impact: "Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI proof of concept.",
     summary:
       "Built a Generative AI proof of concept for a maritime client to automate laytime and demurrage/despatch calculations from contractual documents and vessel-event records.",
@@ -240,7 +245,8 @@ export const experience: Experience[] = [
     shortName: "Razorpay",
     company: "Razorpay Software Pvt. Ltd.",
     location: "Bengaluru, India",
-    roles: [{ title: "Software Development Intern", start: "May 2022", end: "July 2023", verified: true }],
+    employmentType: "Internship",
+    roles: [{ title: "Software Engineer", start: "May 2022", end: "July 2023", source: "Garima, first-hand", verified: true }],
     impact: "Resolved 50+ production issues and took plugin test coverage from 0% to 80%. Received a Spot Award.",
     summary:
       "Contributed to backend systems and payment checkout plugins supporting merchant transaction workflows across Razorpay’s ecosystem.",

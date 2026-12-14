@@ -118,7 +118,7 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`.
 - `PipelineDiagram`: `stages` as chips that snake across rows, last one in mint. Fixed height, 140px, 180px from 768px. The whole diagram is one labeled image for screen readers.
 - Cards in `Work` and `Capabilities` stretch to equal height in each row. The last row of each card (GitHub link, or Tools) is pinned to the bottom with `mt-auto`, also when a card in the row is open.
-- `Experience`: the timeline. Mint dot for current roles, gray for past. Numbers in `impact` turn mint automatically. Logos are symbol-only crops in 48px white tiles.
+- `Experience`: the timeline. `employmentType` shows next to the title. Mint dot for current roles, gray for past. Numbers in `impact` turn mint automatically. Logos are symbol-only crops in 48px white tiles.
 - `Capabilities`: four cards that merge the groups in `skills.ts`. "Proven in" shows two projects, then two employers, ranked from `usedIn` (`provenInEmployers` overrides the employers), and links to `#project-<id>` and `#role-<id>`. Never show `limitedUse` or `beingEvaluatedAtSpotline`.
 - `About`: content from `aboutSection` in `profile.ts`.
 - `Writing`: each article card is a single link. `Contact`: the email button copies the address and falls back to `mailto:`. Its text depends on `openToWork`. `Footer`: text from `footer` in `profile.ts`.
