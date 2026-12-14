@@ -109,7 +109,7 @@ Fonts are self-hosted with `@fontsource-variable`, Latin subset only, declared i
 
 In `src/components/`. Use Astro, and React only when interactivity needs it.
 
-- `Base` (layout): `title`, `description`, and optional `socialDescription`, `type`, `image`, `imageAlt`, `jsonLd`, `noindex`. It adds the canonical URL and the Open Graph and Twitter tags. Site-wide defaults are in `seo` in `profile.ts`.
+- `Base` (layout): `title`, `description`, and optional `socialDescription`, `type`, `publishedTime`, `image`, `imageAlt`, `jsonLd`, `noindex`. It adds the canonical URL and the Open Graph and Twitter tags. Site-wide defaults are in `seo` in `profile.ts`.
 - `Section`: `id`, `number`, `label`, `heading`, optional `subheading` and `centered`.
 - `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` goes before the text, `iconEnd` after it. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
 - `Tag`: mono chip, not interactive.
@@ -127,7 +127,7 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `ImagePlaceholder`: fallback for a flagship project with `image: null`. It is decorative, so show the project name next to it.
 - `SocialLinks`: the four social icons, all solid, each sized to look equally large. Used in `Hero` and the mobile menu.
 - `Icon`: brand logos (`github`, `linkedin`, `medium`) from Simple Icons, `mail` from Heroicons, everything else (`menu`, `close`, `arrow-up-right`, and so on) from Lucide. Decorative, so label the parent.
-- `CaseStudy` (layout): the page at `/projects/<id>/`. To add one, set `caseStudy` in `projects.ts`, add an entry in `case-studies.ts`, and add the MDX file. The text may only state facts from `src/data`; facts from a README go into `architecture` or `caseStudyFacts` in `projects.ts` first, with their `source`. Order in `projects.ts` gives the number and the next link. `ArchitectureDiagram` draws the SVG and its text version, and `Decision` is one decision block.
+- `CaseStudy` (layout): the page at `/projects/<id>/`. To add one, set `caseStudy` in `projects.ts`, add an entry in `case-studies.ts` (with `published`, the date it first goes live), and add the MDX file. The text may only state facts from `src/data`; facts from a README go into `architecture` or `caseStudyFacts` in `projects.ts` first, with their `source`. Order in `projects.ts` gives the number and the next link. `ArchitectureDiagram` draws the SVG and its text version, and `Decision` is one decision block.
 - `IdempotencyDemo`: React island, used in `TryIt` on the homepage and in the LedgerLine case study. Illustrative only: no network, no randomness. Its On mode follows LedgerLine: requests that arrive while the first is processing show "409 · key in use", and "Retry after completion" replays the original response. Duplicates, and the charge when a customer pays more than once, have an icon as well as coral. All its text is in `try-it.ts`. It uses container queries because the two places have different widths.
 - `Nav`: fixed, 72px high. Pass `home={false}` on other pages. Links go to the section ids `work`, `experience`, `about`, `writing`, `contact`. Highlights the current section with `aria-current`. Below 768px the links, the Résumé button, and `SocialLinks` are in a full-screen menu that locks the page and returns focus to the menu button on close.
 - `Hero` and `ImpactStrip`: homepage only, all content from `src/data`.

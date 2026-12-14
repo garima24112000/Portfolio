@@ -12,6 +12,8 @@ interface Props {
   /** For social posts. Defaults to the description, or to the social description on the homepage. */
   socialDescription?: string;
   type?: "website" | "article";
+  /** ISO date an article first went live. Only for `type="article"`. */
+  publishedTime?: string;
   /** Path of the share image, such as "/og/home.png". */
   image?: string;
   imageAlt?: string;
@@ -26,6 +28,7 @@ const {
   description = profile.seo.description,
   socialDescription = description,
   type = "website",
+  publishedTime,
   image = "/og/home.png",
   imageAlt = `${profile.name}. ${profile.hero.heading.join(" ")} ${profile.seo.jobTitle}.`,
   jsonLd,
@@ -42,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <link rel="preload" href={spaceGroteskFont} as="font" type="font/woff2" crossorigin />
@@ -54,6 +58,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="theme-color" content="#0E1017" />
 
     <meta property="og:type" content={type} />
+    {/* Open Graph expects a profile URL here, not a name. The name is in the author tag above. */}
+    {type === "article" && <meta property="article:author" content={absolute("/")} />}
+    {type === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />

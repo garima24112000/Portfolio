@@ -30,6 +30,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
   title={`${project.name} — Case Study · ${profile.name}`}
   description={project.hook}
   type="article"
+  publishedTime={study.published}
   image={`/og/${project.id}.png`}
   imageAlt={`${project.name}, an engineering case study by ${profile.name}. ${study.question}`}
 >

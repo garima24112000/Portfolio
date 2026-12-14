@@ -26,6 +26,8 @@ export interface DiagramLayout {
 export interface CaseStudy {
   /** The hook as a question. Wording supplied by Garima. */
   question: string;
+  /** ISO date the case study first went live. */
+  published: string;
   results: Metric[];
   resultsNote: string;
   /** Labels may only state facts from the project's `architecture`. */
@@ -49,6 +51,7 @@ const text = {
 export const caseStudies: Record<string, CaseStudy> = {
   ledgerline: {
     question: "What happens when the same payment request arrives ten times at once?",
+    published: "2026-12-14",
     results: [
       combine(
         pick("LedgerLine", ledgerline, ["600 payments and 0 duplicates"]),
