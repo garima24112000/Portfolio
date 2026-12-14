@@ -3,31 +3,34 @@
 - [ ] LedgerLine: verify the architecture and load-test facts taken from its repo (in `notes/content-inventory.md`)
 - [ ] Spartans (AI Dungeon Master): verify 100% Recall@3 and 13.87 average perplexity. Until then, both stay off the site
 
-## At launch
+## Updating the site
 
-Until step 3, the live site is built from the root of `main` ("Deploy from a branch"). Merging `redesign` before step 2 would break it, because `index.html` is no longer at the root.
+The live site is the `gh-pages` branch. Pushing to `main` does not change it.
 
-1. Tag the old site as `v1-legacy` and push the tag. Push `redesign` and open a pull request into `main`.
-2. On GitHub, go to Settings > Pages > Build and deployment > Source, and change "Deploy from a branch" to "GitHub Actions". The old site stays up until the first deployment replaces it.
-3. Merge the pull request with a merge commit (not squash), so it can be undone in one step.
-4. In the Actions tab, wait for "Deploy to GitHub Pages" to finish. If it fails, the old site stays up.
-5. Open https://garima24112000.github.io/Portfolio/ in a private window. Check pages, images, links, and the resume.
+1. Edit on `main`, and commit and push.
+2. Run `npm run build`, then `npm run preview`, and check the site.
+3. Run `npm run deploy`. The live site updates within a few minutes.
 
 ## Rollback
 
-`v1-legacy` is the last commit of the old site. Use either option.
+`v1-legacy` is the last commit of the old site. Use either option. Both leave `main` as it is.
 
-**Option A: revert the merge**
+**Option A: publish the old site's files to `gh-pages`**
 
-1. On `main`, run `git pull`, then `git revert -m 1 <merge commit>`, and push. This brings back the old `index.html` and removes the deploy workflow.
-2. In Settings > Pages, set Source to "Deploy from a branch", with branch `main` and folder `/ (root)`.
+    rm -rf dist && mkdir dist
+    git archive v1-legacy | tar -x -C dist
+    npx gh-pages -d dist --dotfiles -m "Roll back to v1-legacy"
 
-To launch the redesign again later, revert the revert. Merging `redesign` again would not bring the changes back.
+To return to the new site, run `npm run deploy`.
 
-**Option B: redeploy `v1-legacy`, and leave `main` as it is**
+**Option B: point Pages at the old site**
 
-1. Pages can only deploy a branch, so make one from the tag: `git push origin 'v1-legacy^{commit}:refs/heads/v1-legacy-site'`.
-2. In Settings > Pages, set Source to "Deploy from a branch", with branch `v1-legacy-site` and folder `/ (root)`.
+Pages can only serve a branch, and `main` now holds the source files, so do not select `main`. Make a branch from the tag instead:
+
+1. `git push origin 'v1-legacy^{commit}:refs/heads/v1-legacy-site'`
+2. In Settings > Pages, set the branch to `v1-legacy-site` and the folder to `/ (root)`.
+
+To return to the new site, set the branch back to `gh-pages`.
 
 ## After launch
 

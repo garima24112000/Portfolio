@@ -1,6 +1,6 @@
 # Garima Prachi's portfolio
 
-Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work happens on the `redesign` branch. Do not touch `main` until Garima says so: it is the live site.
+Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work happens on `main`. The live site is the `gh-pages` branch, published with `npm run deploy`. Updating and rollback steps are in `TODO.md`.
 
 ## Rules
 
