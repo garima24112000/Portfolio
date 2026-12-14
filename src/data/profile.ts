@@ -9,6 +9,8 @@ export interface Education {
   end: string;
   location: string;
   gpa: string;
+  /** True once Garima has confirmed the dates and the GPA. */
+  verified: boolean;
 }
 
 export interface Profile {
@@ -68,6 +70,7 @@ export const profile: Profile = {
       end: "2026",
       location: "Stony Brook, NY",
       gpa: "3.70/4.0",
+      verified: true,
     },
     {
       degree: "B.Tech.",
@@ -77,6 +80,7 @@ export const profile: Profile = {
       end: "2023",
       location: "Bhubaneswar, Odisha, India",
       gpa: "9.35/10",
+      verified: true,
     },
   ],
   contact: {

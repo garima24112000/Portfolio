@@ -1,3 +1,4 @@
+import { experience } from "./experience";
 import { projects } from "./projects";
 import type { Metric } from "./types";
 
@@ -21,3 +22,4 @@ export function combine(metrics: Metric[], label: string, value = metrics[0].val
 }
 
 export const projectMetrics = (id: string) => projects.find((item) => item.id === id)?.metrics;
+export const companyMetrics = (name: string) => experience.find((item) => item.company === name)?.metrics;

@@ -7,6 +7,8 @@ export interface Metric {
   source: string;
   /** Set to true only after Garima has checked the number against its source. */
   verified: boolean;
+  /** A second, smaller line under the label. */
+  note?: string;
   /** The one metric to feature when there is only room for one. */
   highlight?: boolean;
 }

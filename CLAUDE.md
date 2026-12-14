@@ -115,7 +115,7 @@ In `src/components/`. Use Astro, and React only when interactivity needs it.
 - `Button`: `variant` `primary` or `ghost`. `external` opens a new tab and adds ↗. `icon` goes before the text, `iconEnd` after it. `icon` alone makes an icon button and needs `ariaLabel`. It calls `withBase()` itself, so pass the plain path.
 - `Tag`: mono chip, not interactive.
 - `StatusBadge`: `tone` `live` (mint dot, optional `pulse`) or `past` (neutral dot, for finished work).
-- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds the source name under the label.
+- `Metric`: takes a metric from `src/data`. Shows an "unverified" marker in dev only, never in production. `sourceName` adds the source name under the label, and `note` on a metric adds a small second line.
 - `FlagshipCard`, `ProjectCard`, `Work`: the projects section. Each card shows `hook`, `cardTags`, and at most one metric (the one with `highlight: true`). A "Case study" link appears only when a project has `caseStudy`.
 - `PipelineDiagram`: `stages` as chips that snake across rows, last one in mint. Fixed height, 140px, 180px from 768px. The whole diagram is one labeled image for screen readers.
 - Cards in `Work` and `Capabilities` stretch to equal height in each row. The last row of each card (GitHub link, or Tools) is pinned to the bottom with `mt-auto`, also when a card in the row is open.
