@@ -1,0 +1,12 @@
+---
+// Not interactive. Keeps the original casing so names like FastAPI and pgvector stay correct.
+interface Props {
+  class?: string;
+}
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-pill border border-line px-3 py-1 font-mono text-label-sm text-muted",
+    Astro.props.class,
+  ]}><slot /></span>

@@ -1,0 +1,78 @@
+---
+import "../styles/global.css";
+import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import spaceGroteskFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import { profile } from "../data/profile";
+import { OG_HEIGHT, OG_WIDTH } from "../lib/og-size";
+import { withBase } from "../lib/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** For social posts. Defaults to the description, or to the social description on the homepage. */
+  socialDescription?: string;
+  type?: "website" | "article";
+  /** Path of the share image, such as "/og/home.png". */
+  image?: string;
+  imageAlt?: string;
+  /** Structured data, as a schema.org object. */
+  jsonLd?: object;
+  /** Keeps the page out of search results, and leaves out the canonical URL. */
+  noindex?: boolean;
+}
+
+const {
+  title = `${profile.name} — ${profile.seo.jobTitle}`,
+  description = profile.seo.description,
+  socialDescription = Astro.props.description ?? profile.seo.socialDescription,
+  type = "website",
+  image = "/og/home.png",
+  imageAlt = `${profile.name}. ${profile.hero.heading.join(" ")} ${profile.seo.jobTitle}.`,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+const absolute = (path: string) => new URL(withBase(path), Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <link rel="preload" href={spaceGroteskFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <link rel="manifest" href={withBase("/site.webmanifest")} />
+    <meta name="theme-color" content="#0E1017" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={socialDescription} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={socialDescription} />
+    <meta name="twitter:image" content={absolute(image)} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

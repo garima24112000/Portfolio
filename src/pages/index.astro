@@ -1,0 +1,44 @@
+---
+import About from "../components/About.astro";
+import Capabilities from "../components/Capabilities.astro";
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import ImpactStrip from "../components/ImpactStrip.astro";
+import Nav from "../components/Nav.astro";
+import TryIt from "../components/TryIt.astro";
+import Work from "../components/Work.astro";
+import Writing from "../components/Writing.astro";
+import { profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+
+const { name, contact, education, seo } = profile;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  jobTitle: seo.jobTitle,
+  description: seo.description,
+  alumniOf: education.map(({ school }) => ({ "@type": "CollegeOrUniversity", name: school })),
+  sameAs: [contact.github, contact.linkedin, contact.medium],
+  knowsAbout: seo.knowsAbout,
+};
+---
+
+<Base jsonLd={person}>
+  <Nav />
+  <main>
+    <Hero />
+    <ImpactStrip />
+    <Work />
+    <TryIt />
+    <Experience />
+    <Capabilities />
+    <About />
+    <Writing />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

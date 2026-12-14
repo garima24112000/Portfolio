@@ -1,0 +1,113 @@
+---
+import { experience } from "../data/experience";
+import { projects } from "../data/projects";
+import { capabilities, capabilitiesSection, skillGroups } from "../data/skills";
+import Card from "./Card.astro";
+import Disclosure from "./Disclosure.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import Tag from "./Tag.astro";
+
+interface Place {
+  name: string;
+  href: string;
+  kind: "project" | "employer";
+  archived: boolean;
+}
+
+const places: Place[] = [
+  ...projects.map((project) => ({
+    name: project.name,
+    href: `#project-${project.id}`,
+    kind: "project" as const,
+    archived: project.tier === "archive",
+  })),
+  ...experience.map((entry) => ({
+    name: entry.shortName,
+    href: `#role-${entry.id}`,
+    kind: "employer" as const,
+    archived: false,
+  })),
+];
+
+/** Finds the place for a `usedIn` name. Also matches shortened names, such as "Income Prediction". */
+const findPlace = (name: string) => {
+  const match = places.find((place) => place.name === name) ?? places.find((place) => place.name.startsWith(name));
+  if (!match) throw new Error(`Capabilities: nothing on the page matches "${name}"`);
+  return match;
+};
+
+/**
+ * Two projects, then two employers. Places listed by both merged groups come first, then the order in
+ * `usedIn`. Archive projects only fill gaps. `employers` replaces the ranked employers.
+ */
+function provenIn(names: string[], employers?: string[]) {
+  const counts = new Map<Place, number>();
+  for (const place of names.map(findPlace)) counts.set(place, (counts.get(place) ?? 0) + 1);
+  // Sorting is stable, so ties keep the `usedIn` order.
+  const ranked = [...counts]
+    .sort(([a, aCount], [b, bCount]) => Number(a.archived) - Number(b.archived) || bCount - aCount)
+    .map(([place]) => place);
+  const pick = (kind: Place["kind"]) => ranked.filter((place) => place.kind === kind).slice(0, 2);
+  const chosen = employers?.map((name) => {
+    const place = ranked.find((item) => item.kind === "employer" && item.name === name);
+    if (!place) throw new Error(`Capabilities: "${name}" is not an employer in usedIn`);
+    return place;
+  });
+  return [...pick("project"), ...(chosen ?? pick("employer"))];
+}
+
+const cards = capabilities.map((capability) => {
+  const groups = capability.groups.map((name) => {
+    const group = skillGroups.find((item) => item.name === name);
+    if (!group) throw new Error(`Capabilities: no skill group "${name}"`);
+    return group;
+  });
+  return {
+    ...capability,
+    tools: [...new Set(groups.flatMap((group) => group.items))],
+    provenIn: provenIn(groups.flatMap((group) => group.usedIn), capability.provenInEmployers),
+  };
+});
+---
+
+<Section id="capabilities" number="04" {...capabilitiesSection}>
+  {/* Each card spans two shared rows, title and body, so descriptions line up even when one title wraps. */}
+  <ul class="grid gap-6 md:grid-cols-2 md:gap-8">
+    {
+      cards.map((card) => (
+        <li class="row-span-2 grid grid-rows-subgrid gap-y-0">
+          <Card class="row-span-2 grid grid-rows-subgrid">
+            <div>
+              <Icon name={card.icon} size={28} class="text-lavender" />
+              <h3 class="mt-6 text-card">{card.title}</h3>
+            </div>
+            <div class="flex flex-col">
+              <p class="mt-2 text-base text-muted">{card.description}</p>
+              <div class="mt-4 mb-4 flex flex-wrap items-center gap-x-4">
+                <p class="font-mono text-label text-muted">Proven in:</p>
+                <ul class="contents">
+                  {card.provenIn.map((place) => (
+                    <li>
+                      <a
+                        href={place.href}
+                        class="inline-flex min-h-11 min-w-11 items-center text-base text-lavender underline decoration-lavender/40 underline-offset-4 hover:decoration-lavender"
+                      >
+                        {place.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Disclosure label="Tools" context={`for ${card.title}`} class="mt-auto">
+                <ul class="flex flex-wrap gap-2">
+                  {card.tools.map((tool) => <li class="flex"><Tag>{tool}</Tag></li>)}
+                </ul>
+              </Disclosure>
+            </div>
+          </Card>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

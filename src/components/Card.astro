@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Pick<HTMLAttributes<"a">, "href" | "target" | "rel"> {
+  /** Use "a" with `href` when the whole card is one link. */
+  as?: "div" | "article" | "li" | "a";
+  /** No padding, for cards with an edge-to-edge image. */
+  flush?: boolean;
+  /** Anchor for links from elsewhere on the page. */
+  id?: string;
+  class?: string;
+}
+
+const { as: Element = "div", flush = false, id, class: className, ...link } = Astro.props;
+---
+
+<Element
+  id={id}
+  {...link}
+  class:list={[
+    "scroll-mt-6 rounded-card border border-line bg-surface hover:border-lavender/40",
+    !flush && "p-6 md:p-8",
+    "motion-safe:transition-[translate,border-color] motion-safe:duration-200 motion-safe:ease-standard motion-safe:hover:-translate-y-1",
+    className,
+  ]}
+>
+  <slot />
+</Element>

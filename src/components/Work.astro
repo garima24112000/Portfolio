@@ -1,0 +1,53 @@
+---
+import { projects, workSection } from "../data/projects";
+import Button from "./Button.astro";
+import FlagshipCard from "./FlagshipCard.astro";
+import ProjectCard from "./ProjectCard.astro";
+import Section from "./Section.astro";
+import Tag from "./Tag.astro";
+
+const flagship = projects.filter((project) => project.tier === "flagship");
+const featured = projects.filter((project) => project.tier === "featured");
+const archive = projects.filter((project) => project.tier === "archive");
+const typeLabels = { personal: "Personal", hackathon: "Hackathon", academic: "Academic" };
+---
+
+<Section id="work" number="01" {...workSection}>
+  {flagship.map((project) => <FlagshipCard project={project} metricValues={["0", "6,000+"]} noteValue="183" />)}
+
+  {/* Cards in a row always match heights, with the GitHub link at the bottom. */}
+  <ul class="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+    {
+      featured.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="mt-24 text-card">More projects</h3>
+  <ul class="mt-6 border-t border-line">
+    {
+      archive.map((project) => (
+        <li id={`project-${project.id}`} class="grid gap-4 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center lg:gap-8">
+          <div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h4 class="text-lg leading-7">{project.name}</h4>
+              <p class="font-mono text-label-sm text-muted">{typeLabels[project.type]}</p>
+            </div>
+            <p class="mt-2 text-base text-muted">{project.hook}</p>
+          </div>
+          <ul class="flex flex-wrap gap-2" aria-label="Built with">
+            {project.cardTags.slice(0, 3).map((tag) => <li class="flex"><Tag>{tag}</Tag></li>)}
+          </ul>
+          <div>
+            <Button href={project.github} variant="ghost" external ariaLabel={`GitHub: ${project.name}`}>
+              GitHub
+            </Button>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

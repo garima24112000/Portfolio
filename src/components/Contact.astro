@@ -1,0 +1,79 @@
+---
+import { contactSection, profile } from "../data/profile";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+
+const { label, heading, openLine, closedLine } = contactSection;
+const { email, linkedin, github } = profile.contact;
+---
+
+<Section
+  id="contact"
+  number="07"
+  label={label}
+  heading={heading}
+  subheading={profile.openToWork ? openLine : closedLine}
+  centered
+>
+  <div class="flex flex-col items-center">
+    <copy-email data-email={email}>
+      <button
+        type="button"
+        class="inline-grid min-h-11 cursor-pointer place-items-center rounded-pill bg-lavender px-6 py-3 text-base leading-6 font-medium text-midnight hover:bg-lavender/90 max-[359px]:px-2 motion-safe:transition-colors motion-safe:duration-200"
+        aria-label={`Copy email address ${email}`}
+      >
+        {/* Both labels share one grid cell, so the button keeps its width. */}
+        <span class="col-start-1 row-start-1 flex items-center gap-2" data-address>
+          {email}
+          <Icon name="copy" size={16} />
+        </span>
+        <span class="invisible col-start-1 row-start-1" data-copied>Copied ✓</span>
+      </button>
+      <span class="sr-only" aria-live="polite" data-live></span>
+    </copy-email>
+    <a
+      href={`mailto:${email}`}
+      class="mt-2 inline-flex min-h-11 items-center gap-1 text-base text-muted underline decoration-ivory/30 underline-offset-4 hover:text-lavender"
+    >
+      or email me
+      <Icon name="arrow-up-right" size={16} />
+    </a>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <Button href={profile.resumeUrl} variant="ghost" external>Résumé</Button>
+      <Button href={linkedin} variant="ghost" external>LinkedIn</Button>
+      <Button href={github} variant="ghost" external>GitHub</Button>
+    </div>
+  </div>
+</Section>
+
+<script>
+  class CopyEmail extends HTMLElement {
+    timer = 0;
+
+    connectedCallback() {
+      this.querySelector("button")!.addEventListener("click", () => this.copy());
+    }
+
+    async copy() {
+      const email = this.dataset.email!;
+      try {
+        // Throws when the clipboard API is missing or blocked.
+        await navigator.clipboard.writeText(email);
+      } catch {
+        location.href = `mailto:${email}`;
+        return;
+      }
+      this.show(true);
+      clearTimeout(this.timer);
+      this.timer = window.setTimeout(() => this.show(false), 2000);
+    }
+
+    show(copied: boolean) {
+      this.querySelector("[data-address]")!.classList.toggle("invisible", copied);
+      this.querySelector("[data-copied]")!.classList.toggle("invisible", !copied);
+      this.querySelector("[data-live]")!.textContent = copied ? "Copied" : "";
+    }
+  }
+  customElements.define("copy-email", CopyEmail);
+</script>

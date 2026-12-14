@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://garima24112000.github.io/Portfolio/sitemap-index.xml

@@ -1,0 +1,11 @@
+---
+// One block in the "Key engineering decisions" list of a case study.
+interface Props {
+  title: string;
+}
+---
+
+<div class="rounded-card border border-line bg-surface p-6">
+  <h3 class="text-card">{Astro.props.title}</h3>
+  <div class="mt-4 text-base text-muted"><slot /></div>
+</div>

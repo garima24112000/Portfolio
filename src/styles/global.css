@@ -1,0 +1,229 @@
+/* Only scan src/ for class names, so other files never affect the output. */
+@import "tailwindcss" source("../");
+@import "./fonts.css";
+
+/* Design tokens. Each one is a CSS variable and a Tailwind utility. Documented in CLAUDE.md. */
+@theme static {
+  /* Remove Tailwind's default palette so only these colors can be used. */
+  --color-*: initial;
+  --color-midnight: #0e1017;
+  --color-surface: #191d29;
+  --color-ivory: #f2f0eb;
+  --color-muted: rgb(242 240 235 / 0.62);
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-lavender: #b5a4fa;
+  --color-mint: #6de2c2;
+  --color-coral: #e08e84; /* Duplicates in IdempotencyDemo only. */
+  --color-white: #ffffff; /* Company logo tiles only. */
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-heading: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --text-hero: clamp(2.75rem, 6vw, 4rem);
+  --text-hero--line-height: 1.05;
+  --text-section: clamp(2rem, 4vw, 3rem);
+  --text-section--line-height: 1.15;
+  --text-card: 1.375rem;
+  --text-card--line-height: 1.3;
+  --text-menu: 1.75rem;
+  --text-menu--line-height: 1.2;
+  --text-metric: clamp(2rem, 4vw, 2.5rem);
+  --text-metric--line-height: 1.1;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.5;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1.5;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --ease-standard: ease;
+  --animate-live: live-pulse 2s ease-in-out infinite;
+
+  --animate-fade-up: fade-up 600ms ease both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  @keyframes live-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-midnight);
+    scroll-padding-top: 4.5rem; /* Height of the fixed nav. */
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    color: var(--color-ivory);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.65;
+
+    @media (width >= 48rem) {
+      font-size: 1.125rem; /* 18px */
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lavender);
+    outline-offset: 3px;
+  }
+}
+
+/* Hero entrance. Set --step to 0, 1, 2… to stagger by 80ms. */
+@utility entrance {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: var(--animate-fade-up);
+    animation-delay: calc(var(--step, 0) * 80ms);
+  }
+}
+
+/* A request travelling between the two boxes in IdempotencyDemo: down when stacked, right when side by side. */
+@utility demo-dot {
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: demo-down linear;
+
+  @container (width >= 28rem) {
+    top: 50%;
+    left: 0;
+    animation-name: demo-right;
+  }
+}
+
+@keyframes demo-down {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes demo-right {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+/* Text of a case study. Only styles what Markdown creates, not the components inside it. */
+@utility case-prose {
+  & > h2 {
+    font-size: var(--text-section);
+    line-height: var(--text-section--line-height);
+    margin-bottom: 1.5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  & > * + h2 {
+    margin-top: 5rem;
+  }
+
+  & > h3 {
+    font-size: var(--text-card);
+    line-height: var(--text-card--line-height);
+    margin-block: 3rem 1rem;
+  }
+
+  & > p,
+  & > ul {
+    max-width: 42rem;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  & > p + p,
+  & > p + ul,
+  & > ul + p {
+    margin-top: 1.5rem;
+  }
+
+  & > p + figure {
+    margin-top: 2rem;
+  }
+
+  & > ul {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+
+  & > ul > li + li {
+    margin-top: 0.75rem;
+  }
+
+  & > * strong {
+    color: var(--color-ivory);
+    font-weight: 600;
+  }
+}
+
+/* Page width and side padding. */
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Half the gap goes above and half below, so two sections sit 6rem apart, or 9rem on desktop. */
+@utility section-spacing {
+  padding-block: 3rem;
+
+  @media (width >= 48rem) {
+    padding-block: 4.5rem;
+  }
+}
+
+/* Hides an overlay over the face and neck in the portrait. Positions match its 4:5 crop. */
+@utility portrait-backdrop {
+  mask-image:
+    radial-gradient(ellipse 26% 26% at 50% 36%, transparent 86%, black),
+    radial-gradient(ellipse 18% 24% at 51% 66%, transparent 80%, black);
+  mask-composite: intersect;
+}
+
+/* The only background gradient on the site. Use it behind the hero and nowhere else. */
+@utility hero-gradient {
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    rgb(181 164 250 / 0.06),
+    rgb(181 164 250 / 0) 70%
+  );
+}

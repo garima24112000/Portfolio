@@ -1,0 +1,57 @@
+---
+import { buttonBase, buttonVariants } from "../lib/button";
+import { withBase } from "../lib/url";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  /** Internal path, #anchor, or full URL. Internal paths get the base here. Leave out to render a <button>. */
+  href?: string;
+  variant?: "primary" | "ghost";
+  /** Opens in a new tab and shows ↗. */
+  external?: boolean;
+  /** Shown before the text. */
+  icon?: IconName;
+  iconSize?: number;
+  /** Shown after the text. */
+  iconEnd?: IconName;
+  /** Required for icon-only buttons. Otherwise it must contain the visible text. */
+  ariaLabel?: string;
+  type?: "button" | "submit";
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  external = false,
+  icon,
+  iconSize,
+  iconEnd,
+  ariaLabel,
+  type = "button",
+  class: className,
+} = Astro.props;
+
+const iconOnly = !Astro.slots.has("default");
+if (iconOnly && !ariaLabel) throw new Error("Button: icon-only buttons need an ariaLabel.");
+
+const classes = [
+  buttonBase,
+  iconOnly ? "p-2" : "px-6 py-2",
+  buttonVariants[variant],
+  className,
+];
+const label = ariaLabel && external ? `${ariaLabel} (opens in a new tab)` : ariaLabel;
+const Element = href ? "a" : "button";
+const attributes = href
+  ? { href: withBase(href), ...(external && { target: "_blank", rel: "noopener noreferrer" }) }
+  : { type };
+---
+
+<Element class:list={classes} aria-label={label} {...attributes}>
+  {icon && <Icon name={icon} size={iconSize} />}
+  <slot />
+  {iconEnd && <Icon name={iconEnd} size={16} />}
+  {external && !iconOnly && <Icon name="arrow-up-right" size={16} />}
+  {external && !label && <span class="sr-only">(opens in a new tab)</span>}
+</Element>

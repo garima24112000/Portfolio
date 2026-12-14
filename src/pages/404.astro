@@ -1,0 +1,28 @@
+---
+import Button from "../components/Button.astro";
+import Footer from "../components/Footer.astro";
+import Nav from "../components/Nav.astro";
+import { caseStudyProjects } from "../data/case-studies";
+import { profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={`Page not found · ${profile.name}`} noindex>
+  <Nav home={false} />
+  <main id="top" class="container-page flex min-h-[80dvh] flex-col justify-center pt-28 pb-16">
+    <p class="font-mono text-label tracking-widest text-lavender">404</p>
+    <h1 class="mt-4 max-w-3xl text-section">This page doesn't exist — but these do:</h1>
+    <ul class="mt-10 flex flex-wrap gap-4">
+      <li><Button href="/#work">Work</Button></li>
+      {
+        caseStudyProjects.map((project) => (
+          <li>
+            <Button href={project.caseStudy} variant="ghost">{project.name} case study</Button>
+          </li>
+        ))
+      }
+      <li><Button href="/#contact" variant="ghost">Contact</Button></li>
+    </ul>
+  </main>
+  <Footer />
+</Base>

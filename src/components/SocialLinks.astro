@@ -1,0 +1,23 @@
+---
+import { profile } from "../data/profile";
+import Button from "./Button.astro";
+
+const { github, linkedin, medium, email } = profile.contact;
+// The marks have different shapes, so each has its own size to look equally large.
+const links = [
+  { href: github, icon: "github", size: 21, label: "GitHub", external: true },
+  { href: linkedin, icon: "linkedin", size: 18, label: "LinkedIn", external: true },
+  { href: medium, icon: "medium", size: 25, label: "Medium", external: true },
+  { href: `mailto:${email}`, icon: "mail", size: 22, label: "Email", external: false },
+] as const;
+---
+
+<ul class="flex gap-4">
+  {
+    links.map(({ href, icon, size, label, external }) => (
+      <li>
+        <Button href={href} variant="ghost" icon={icon} iconSize={size} ariaLabel={label} external={external} />
+      </li>
+    ))
+  }
+</ul>

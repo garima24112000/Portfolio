@@ -1,0 +1,108 @@
+---
+// Draws a project's pipeline as connected chips. Rows snake: left to right, then right to left.
+interface Props {
+  /** Project name. Keeps the grid pattern id unique. */
+  name: string;
+  /** 3 to 6 short stage names, from `pipeline` in projects.ts. */
+  stages: string[];
+  class?: string;
+}
+
+const { name, stages, class: className } = Astro.props;
+if (stages.length < 3 || stages.length > 6) throw new Error(`PipelineDiagram: ${name} needs 3 to 6 stages`);
+
+const patternId = `pipeline-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+interface Stage {
+  label: string;
+  last: boolean;
+  /** Where the connector points. */
+  next: "right" | "left" | "down" | null;
+  style: string;
+}
+
+/** Places each stage in a snaking grid. The last stage also fills any empty columns in its row. */
+function layout(columns: number): Stage[] {
+  return stages.map((label, i) => {
+    const row = Math.floor(i / columns);
+    const leftToRight = row % 2 === 0;
+    const position = i % columns;
+    const last = i === stages.length - 1;
+    const span = last ? columns - position : 1;
+    const column = leftToRight ? position : columns - position - span;
+    const turn = leftToRight ? "right" : "left";
+    const next = last ? null : position === columns - 1 ? "down" : turn;
+    return { label, last, next, style: `grid-area: ${row + 1} / ${column + 1} / auto / span ${span}` };
+  });
+}
+
+const wideColumns = stages.length === 4 ? 2 : 3;
+const layouts = [
+  { columns: 2, stages: layout(2), class: "@md:hidden" },
+  { columns: wideColumns, stages: layout(wideColumns), class: "hidden @md:grid" },
+];
+
+const connectors = {
+  right: "top-1/2 left-full h-2 w-(--gap-x) -translate-y-1/2",
+  left: "top-1/2 right-full h-2 w-(--gap-x) -translate-y-1/2 rotate-180",
+  down: "top-full left-1/2 h-(--gap-y) w-2 -translate-x-1/2",
+};
+---
+
+<div
+  class:list={["@container relative flex h-35 flex-col justify-center overflow-hidden bg-surface px-4 md:h-45", className]}
+  role="img"
+  aria-label={`Pipeline: ${stages.join(" → ")}`}
+>
+  <svg class="absolute inset-0 size-full text-line" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <pattern id={patternId} width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="currentColor"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill={`url(#${patternId})`}></rect>
+  </svg>
+  {
+    layouts.map((item) => (
+      <div
+        class:list={[
+          "relative grid gap-x-(--gap-x) gap-y-(--gap-y) [--gap-x:1rem] [--gap-y:0.75rem] @md:[--gap-x:1.5rem] @md:[--gap-y:1.5rem]",
+          item.class,
+        ]}
+        style={`grid-template-columns: repeat(${item.columns}, minmax(0, 1fr))`}
+        aria-hidden="true"
+      >
+        {item.stages.map((stage) => (
+          <div
+            class:list={[
+              "relative flex items-center justify-center rounded-lg border bg-midnight px-1.5 py-0.5 text-center font-mono text-label-sm leading-[1.2] text-balance @md:min-h-10 @md:py-1",
+              stage.last ? "border-mint/40 text-mint" : "border-line text-ivory",
+            ]}
+            style={stage.style}
+          >
+            {stage.label}
+            {stage.next && (
+              <span class:list={["absolute flex items-center justify-center text-lavender/70", connectors[stage.next]]}>
+                {stage.next === "down" ? (
+                  <>
+                    <span class="absolute inset-y-0 w-px bg-current" />
+                    <svg class="absolute bottom-0" width="7" height="5" viewBox="0 0 7 5" fill="none" stroke="currentColor">
+                      <path d="m.5.5 3 4 3-4" />
+                    </svg>
+                  </>
+                ) : (
+                  <>
+                    <span class="absolute inset-x-0 h-px bg-current" />
+                    <svg class="absolute right-0" width="5" height="7" viewBox="0 0 5 7" fill="none" stroke="currentColor">
+                      <path d="m.5.5 4 3-4 3" />
+                    </svg>
+                  </>
+                )}
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
