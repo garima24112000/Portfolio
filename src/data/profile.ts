@@ -33,10 +33,6 @@ export interface Profile {
   seo: { jobTitle: string; description: string; knowsAbout: string[] };
 }
 
-/** The hero paragraph, also used as the site's meta and social description. Wording supplied by Garima. */
-const intro =
-  "I'm an AI and software engineer building agentic and retrieval systems, scalable backends, and reliable data infrastructure. From concept to production, I turn complex problems into practical, measurable solutions.";
-
 export const profile: Profile = {
   name: "Garima Prachi",
   headline: "AI Engineer & Software Engineer",
@@ -56,7 +52,8 @@ export const profile: Profile = {
     openToWorkLabel: "Open to full-time AI & software engineering roles",
     greeting: "Hey, I'm Garima Prachi.",
     heading: ["Beyond the prototype.", "Engineering AI that works."],
-    intro,
+    intro:
+      "I'm an AI and software engineer building agentic and retrieval systems, scalable backends, and reliable data infrastructure. From concept to production, I turn complex problems into practical, measurable solutions.",
   },
   about: [
     "I am Garima Prachi, an AI and software engineer with an M.S. in Data Science from Stony Brook University (GPA: 3.70/4.0) and a B.Tech. in Computer Science and Systems Engineering. I build AI-powered applications and intelligent systems, along with the backend and data infrastructure they depend on.",
@@ -96,7 +93,9 @@ export const profile: Profile = {
   resumeIsCurrent: true,
   seo: {
     jobTitle: "AI & Software Engineer",
-    description: intro,
+    /** Also the Open Graph and Twitter description. */
+    description:
+      "AI and software engineer building agentic and retrieval systems, scalable backends, and reliable data infrastructure.",
     knowsAbout: [
       "AI Engineering",
       "Software Engineering",
