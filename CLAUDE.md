@@ -9,7 +9,7 @@ Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work 
 - Project hooks and experience impact lines are worded by Garima. Do not rewrite them.
 - Leave `verified: false` on a metric until Garima confirms the number. Unverified numbers stay in `metrics` (and under "Not shown until verified" in `notes/content-inventory.md`) and never appear on the site.
 - Featured project cards show a `PipelineDiagram`, not an image. `pipeline` in `projects.ts` may only name stages stated in `src/data`. Do not bring back images marked "Dropped" in `notes/content-inventory.md`.
-- `profile.resumeIsCurrent` is `false` until Garima uploads a new resume. The "Résumé" buttons may link to the old one until then, but it must be updated before launch.
+- The "Résumé" buttons link to `profile.resumeUrl`, a public Google Drive file. Set `profile.resumeIsCurrent` to `false` if it goes out of date.
 
 ## Stack
 

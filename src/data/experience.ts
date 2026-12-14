@@ -63,7 +63,7 @@ export const experience: Experience[] = [
     summary:
       "Building the evaluation infrastructure for an applied AI study that will identify which retrieval strategy best answers everyday IT and HR questions from an enterprise knowledge base, comparing methods on retrieval quality, answer accuracy, latency, and cost.",
     bullets: [
-      "Built a reproducible knowledge-base pipeline that collects, cleans, deduplicates, and chunks public and synthetic documents: 729 documents across 196 topics, loaded into PostgreSQL as 6,863 heading-aware chunks.",
+      "Built a reproducible knowledge-base pipeline that collects, cleans, deduplicates, and chunks public and synthetic documents: 729 documents across 196 topics, loaded into PostgreSQL as 6,863 heading-aware chunks in three sizes.",
       "Created a retrieval evaluation dataset of 329 labeled human-written and synthetic queries with ground-truth relevance judgments, topic-disjoint splits, and a hash-guarded frozen test set.",
       "Engineered a config-driven experiment harness with a pluggable retriever interface, Hit@K, Recall@K, MRR, and nDCG metrics, per-stage latency and cost logging, fingerprinted runs, and reports with confidence intervals and paired significance tests.",
       "Evaluating retrieval strategies including BM25, semantic search with open-source embedding models and pgvector, query expansion, doc2query, summary-based retrieval, HyDE, hybrid search with Reciprocal Rank Fusion, and reranking.",
@@ -79,7 +79,7 @@ export const experience: Experience[] = [
       },
       {
         value: "6,863",
-        label: "heading-aware chunks",
+        label: "heading-aware chunks in three sizes",
         source: "Garima, first-hand",
         verified: true,
       },

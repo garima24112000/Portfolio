@@ -28,7 +28,7 @@ export interface Profile {
   education: Education[];
   contact: { email: string; linkedin: string; github: string; medium: string };
   resumeUrl: string;
-  /** False until Garima uploads the new resume and resumeUrl points to it. */
+  /** Set to false if the resume at resumeUrl is out of date. */
   resumeIsCurrent: boolean;
   seo: { jobTitle: string; description: string; socialDescription: string; knowsAbout: string[] };
 }
@@ -89,8 +89,8 @@ export const profile: Profile = {
     github: "https://github.com/garima24112000",
     medium: "https://medium.com/@garimaprachi2411",
   },
-  resumeUrl: "https://drive.google.com/file/d/1ZTghieYNwI33HZI2N71A6Na6RRbrrMy7",
-  resumeIsCurrent: false,
+  resumeUrl: "https://drive.google.com/file/d/10XmTNr5PIDK7Bqb1vYpBSVJ_a5tUlyR3",
+  resumeIsCurrent: true,
   seo: {
     jobTitle: "AI & Software Engineer",
     description:

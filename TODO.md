@@ -2,9 +2,6 @@
 
 - [ ] LedgerLine: verify the architecture and load-test facts taken from its repo (in `notes/content-inventory.md`)
 - [ ] Spartans (AI Dungeon Master): verify 100% Recall@3 and 13.87 average perplexity. Until then, both stay off the site
-- [ ] Spotline: confirm that the chunks come in three sizes, then put it back in the first bullet
-- [ ] Article dates: check them against the Medium profile, then set `dateVerified: true` in `src/data/writing.ts`
-- [ ] New resume: update `resumeUrl` and set `resumeIsCurrent: true` in `src/data/profile.ts`
 
 ## At launch
 
