@@ -1,4 +1,4 @@
-import { combine, companyMetrics, pick, projectMetrics } from "./metrics";
+import { combine, pick, projectMetrics } from "./metrics";
 import type { Metric } from "./types";
 
 export interface ImpactItem {
@@ -6,14 +6,8 @@ export interface ImpactItem {
   sourceName: string;
 }
 
+/** Verified metrics only. */
 export const impact: ImpactItem[] = [
-  {
-    metric: combine(
-      pick("ASA", companyMetrics("Auxiliary Services Association (ASA)"), ["95%", "2,000+"]),
-      "less manual reporting effort across 2,000+ SKUs",
-    ),
-    sourceName: "Stony Brook ASA",
-  },
   {
     metric: combine(
       pick("LedgerLine", projectMetrics("ledgerline"), ["600 payments and 0 duplicates"]),

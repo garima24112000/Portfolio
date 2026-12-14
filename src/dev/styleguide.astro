@@ -64,11 +64,11 @@ const travel = project("travelobligator");
 const ledgerline = project("ledgerline");
 const placeholders = projects.filter((p) => p.image === null);
 
-// Every metric in src/data is still unverified. Two are overridden here, for display only, to show both states.
+// All three are verified in src/data. The first is overridden here, for display only, to show both states.
 const metrics = [
-  highlight("ops-copilot"),
-  { ...highlight("netflix-recommender"), verified: true },
-  { ...highlight("diagnostic-copilot"), verified: true },
+  { ...highlight("ops-copilot"), verified: false },
+  highlight("netflix-recommender"),
+  highlight("diagnostic-copilot"),
 ];
 ---
 
@@ -188,8 +188,8 @@ const metrics = [
       {
         import.meta.env.DEV && (
           <p class="mt-8 max-w-2xl text-base text-muted">
-            Dev only: the last two are shown as verified to preview that state. In src/data, all three are
-            still unverified.
+            Dev only: the first is shown as unverified to preview that state. In src/data, all three are
+            verified.
           </p>
         )
       }

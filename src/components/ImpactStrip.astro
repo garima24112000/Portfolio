@@ -4,7 +4,7 @@ import Metric from "./Metric.astro";
 ---
 
 <section aria-label="Selected results" class="border-y border-line py-12 md:py-10">
-  <ul class="container-page grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-8">
+  <ul class="container-page grid gap-10 md:grid-cols-3 md:gap-8">
     {
       impact.map(({ metric, sourceName }) => (
         <li>

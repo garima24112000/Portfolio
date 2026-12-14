@@ -295,7 +295,7 @@ export const projects: Project[] = [
         value: "231 requests/second",
         label: "sustained with 0% errors, single local run",
         source: "content-inventory.md, Projects, LedgerLine: local load testing",
-        verified: false,
+        verified: true,
       },
       {
         value: "176 ms",
@@ -439,15 +439,15 @@ export const projects: Project[] = [
       "Implemented clinical phenotype extraction, HPO normalization, negation detection, and uncertainty handling.",
       "Implemented information-content-weighted semantic similarity ranking across 12,900+ disease profiles, followed by context-aware LLM reranking.",
       "Developed MongoDB and Redis-backed data and session management pipelines with Pydantic-validated data contracts.",
-      "Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, with expert-coded phenotypes as input rather than raw narratives, ranking the correct diagnosis among the top five predictions in 11 of 15 cases (73.3% Top-5 accuracy).",
+      "Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, with expert-coded symptoms as input rather than raw narratives, ranking the correct diagnosis in the top 5 in 11 of 15 cases (73.3%).",
     ],
     metrics: [
       {
         value: "11 / 15",
-        label: "top-5 correct diagnoses on clinical test cases (73.3%)",
+        label: "Correct diagnosis ranked in top 5 · 15 clinical test cases, expert-coded symptoms",
         source:
           "content-inventory.md, Projects, Diagnostic Copilot: evaluation on 15 clinical test cases",
-        verified: false,
+        verified: true,
         highlight: true,
       },
       {
@@ -590,7 +590,7 @@ export const projects: Project[] = [
     ],
     myContributions: [
       "Developed distributed data preprocessing pipelines using PySpark and Spark SQL for large-scale movie-rating data.",
-      "Implemented collaborative filtering using Spark MLlib ALS and neural collaborative filtering using PyTorch NeuMF.",
+      "Co-implemented collaborative filtering using Spark MLlib ALS and neural collaborative filtering using PyTorch NeuMF.",
       "Optimized reusable data pipelines through Parquet-based intermediate storage.",
       "Executed model training and evaluation in an HPC environment.",
       "Evaluated recommendation performance using approximately 1.4 million held-out predictions, with a reported project RMSE of 0.9327.",
@@ -601,7 +601,7 @@ export const projects: Project[] = [
         label: "team result: RMSE with NeuMF on 1,408,395 held-out predictions",
         source:
           "content-inventory.md, Projects, Netflix Recommender System: NeuMF in PyTorch, 1,408,395 held-out predictions",
-        verified: false,
+        verified: true,
         highlight: true,
       },
       {
@@ -737,7 +737,7 @@ export const projects: Project[] = [
         value: "48,842",
         label: "raw census records (~41,500 after cleaning) from the 1994 U.S. Census Adult dataset",
         source: "content-inventory.md, Projects, Income Prediction Using Machine Learning",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [

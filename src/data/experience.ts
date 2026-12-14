@@ -29,6 +29,7 @@ export interface Experience {
   impact: string;
   summary: string;
   bullets: string[];
+  /** A metric with `verified: false` is kept here only. Do not state it in `impact`, `summary`, or `bullets`. */
   metrics: Metric[];
   toolsLabel: "Tools" | "Tools in use" | "Focus areas";
   tools: string[];
@@ -55,12 +56,12 @@ export const experience: Experience[] = [
         end: "Present",
       },
     ],
-    impact: "Built the evaluation harness for a retrieval-strategy study for Guidewire: 729 documents, 6,863 chunks, 329 labeled queries.",
+    impact: "Built the evaluation harness for a retrieval-strategy study for Guidewire.",
     summary:
       "Building the evaluation infrastructure for an applied AI study that will identify which retrieval strategy best answers everyday IT and HR questions from an enterprise knowledge base, comparing methods on retrieval quality, answer accuracy, latency, and cost.",
     bullets: [
-      "Built a reproducible knowledge-base pipeline that collects, cleans, deduplicates, and chunks public and synthetic documents: 729 documents across 196 topics, loaded into PostgreSQL as 6,863 heading-aware chunks in three sizes.",
-      "Created a retrieval evaluation dataset of 329 labeled human-written and synthetic queries with ground-truth relevance judgments, topic-disjoint splits, and a hash-guarded frozen test set.",
+      "Built a reproducible knowledge-base pipeline that collects, cleans, deduplicates, and chunks public and synthetic documents, loaded into PostgreSQL as heading-aware chunks.",
+      "Created a retrieval evaluation dataset of labeled human-written and synthetic queries with ground-truth relevance judgments, topic-disjoint splits, and a hash-guarded frozen test set.",
       "Engineered a config-driven experiment harness with a pluggable retriever interface, Hit@K, Recall@K, MRR, and nDCG metrics, per-stage latency and cost logging, fingerprinted runs, and reports with confidence intervals and paired significance tests.",
       "Evaluating retrieval strategies including BM25, semantic search with open-source embedding models and pgvector, query expansion, doc2query, summary-based retrieval, HyDE, hybrid search with Reciprocal Rank Fusion, and reranking.",
       "Scoring LLM-generated answers that cite retrieved excerpts with an LLM answer judge calibrated against blind human labels.",
@@ -131,13 +132,13 @@ export const experience: Experience[] = [
       { title: "Data Analyst", start: "November 2025", end: "May 2026" },
       { title: "Lead Sales Representative", start: "February 2025", end: "May 2026" },
     ],
-    impact: "Cut manual reporting effort by 95% across 2,000+ SKUs with SQL and Excel VBA automation.",
+    impact: "Cut manual reporting effort with SQL and Excel VBA automation.",
     summary:
       "Turned campus-store sales and finance data into forecasts, dashboards, and automated reporting for purchasing and inventory planning.",
     bullets: [
-      "Built inventory and budget forecasting pipelines from Square POS data spanning 75 vendors and 7 service lines to estimate semester purchasing needs, category demand, and reorder patterns.",
-      "Delivered 4 Power BI dashboards with dynamic KPI views of daily, weekly, and monthly revenue and inventory, identifying sales spikes, peak-demand periods, and slow-moving stock.",
-      "Automated inventory categorization, reconciliation, and reporting across 2,000+ SKUs using SQL and Excel VBA, cutting manual reporting effort by 95% while working with finance, operations, and IT teams.",
+      "Built inventory and budget forecasting pipelines from Square POS data to estimate semester purchasing needs, category demand, and reorder patterns.",
+      "Delivered Power BI dashboards with dynamic KPI views of daily, weekly, and monthly revenue and inventory, identifying sales spikes, peak-demand periods, and slow-moving stock.",
+      "Automated inventory categorization, reconciliation, and reporting using SQL and Excel VBA, cutting manual reporting effort while working with finance, operations, and IT teams.",
       "Conducted Oracle ERP Cash Management reconciliation audits, tracing unreconciled checks, variance patterns, and rule-matching gaps.",
       "Supported daily campus-store operations and customers as a Lead Sales Representative, building communication, leadership, and practical retail knowledge.",
     ],
@@ -183,14 +184,14 @@ export const experience: Experience[] = [
     company: "Grant Thornton Bharat LLP",
     location: "Noida, India",
     roles: [{ title: "AI Engineer Intern", start: "June 2025", end: "August 2025" }],
-    impact: "Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI proof of concept.",
+    impact: "Reduced estimated manual processing effort with a multi-agent GenAI proof of concept.",
     summary:
       "Built a Generative AI proof of concept for a maritime client to automate laytime and demurrage/despatch calculations from contractual documents and vessel-event records.",
     bullets: [
-      "Automated document interpretation and laytime calculation, reducing estimated manual processing effort by 85%, to under 5 minutes per case.",
+      "Automated document interpretation and laytime calculation, reducing estimated manual processing effort.",
       "Orchestrated specialized Google ADK agents through LangGraph, using stateful nodes and conditional routing for extraction, clause interpretation, calculation, validation, OCR retries, and human review.",
       "Exposed extraction, interpretation, calculation, and validation capabilities as MCP-based tools with Pydantic-validated schemas, so each agent could invoke the capability it needed.",
-      "Combined Vertex AI Gemini 1.5 Flash with PyMuPDF, pdfplumber, and Tesseract OCR fallbacks to extract structured data from complex maritime documents with approximately 90% accuracy.",
+      "Combined Vertex AI Gemini 1.5 Flash with PyMuPDF, pdfplumber, and Tesseract OCR fallbacks to extract structured data from complex maritime documents.",
       "Built clause-to-remark retrieval using Vertex AI embeddings and LanceDB hybrid search, grounding interpretations and calculation rules in document evidence.",
       "Developed a human-in-the-loop Streamlit workflow for reviewing extracted fields, resolving validation issues, approving results, and generating audit-traceable Excel reports backed by AWS S3.",
     ],
@@ -237,14 +238,14 @@ export const experience: Experience[] = [
     company: "Razorpay Software Pvt. Ltd.",
     location: "Bengaluru, India",
     roles: [{ title: "Software Development Intern", start: "May 2022", end: "July 2023" }],
-    impact: "Resolved 50+ production issues and took plugin test coverage from 0% to 80%. Received a Spot Award.",
+    impact: "Resolved production issues and increased plugin test coverage. Received a Spot Award.",
     summary:
       "Contributed to backend systems and payment checkout plugins supporting merchant transaction workflows across Razorpay’s ecosystem.",
     bullets: [
-      "Resolved 50+ production issues and optimized SQL queries for high-volume payment workflows, improving query performance by 35% across affected merchant integrations.",
-      "Established automated unit testing with PHPUnit for the WooCommerce plugin, increasing test coverage from 0% to 80% and reducing regression issues by 30%; helped set up SonarQube code analysis.",
-      "Implemented transaction-monitoring instrumentation, improving monitoring coverage by 40% across more than 1,000 daily transactions.",
-      "Developed and maintained PHP backend services and REST API integrations across 3+ payment plugins, supporting reliable transaction processing and platform compatibility.",
+      "Resolved production issues and optimized SQL queries for high-volume payment workflows, improving query performance across affected merchant integrations.",
+      "Established automated unit testing with PHPUnit for the WooCommerce plugin, increasing test coverage and reducing regression issues; helped set up SonarQube code analysis.",
+      "Implemented transaction-monitoring instrumentation, improving monitoring coverage.",
+      "Developed and maintained PHP backend services and REST API integrations across payment plugins, supporting reliable transaction processing and platform compatibility.",
       "Streamlined API testing with Postman and supported containerized development and deployment workflows using Docker.",
       "Received a Spot Award for contributions to backend optimization, production troubleshooting, and merchant support.",
     ],
@@ -276,6 +277,12 @@ export const experience: Experience[] = [
       {
         value: "40%",
         label: "improvement in monitoring coverage across more than 1,000 daily transactions",
+        source: "content-inventory.md, Experience, Razorpay Software Pvt. Ltd.",
+        verified: false,
+      },
+      {
+        value: "3+",
+        label: "payment plugins",
         source: "content-inventory.md, Experience, Razorpay Software Pvt. Ltd.",
         verified: false,
       },

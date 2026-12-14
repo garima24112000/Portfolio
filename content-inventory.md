@@ -72,7 +72,7 @@ Image: `images/spotline.png` (alt: "Spotline, Inc.")
 
 ### Spotline, Inc.
 
-Impact line (redesign): Built the evaluation harness for a retrieval-strategy study for Guidewire: 729 documents, 6,863 chunks, 329 labeled queries.
+Impact line (redesign): Built the evaluation harness for a retrieval-strategy study for Guidewire.
 
 AI Infrastructure & Platform Engineer Intern | October 2026 - Present  
 Full-time internship | Remote  
@@ -80,12 +80,14 @@ Client: Guidewire | Project: Retrieval Strategy Evaluation
 
 Building the **evaluation infrastructure for an applied AI study** that will identify which retrieval strategy best answers everyday IT and HR questions from an enterprise knowledge base, comparing methods on retrieval quality, answer accuracy, latency, and cost.
 
-- Built a reproducible **knowledge-base pipeline** that collects, cleans, deduplicates, and chunks public and synthetic documents: 729 documents across 196 topics, loaded into PostgreSQL as 6,863 heading-aware chunks in three sizes.
-- Created a **retrieval evaluation dataset** of 329 labeled human-written and synthetic queries with ground-truth relevance judgments, topic-disjoint splits, and a hash-guarded frozen test set.
+- Built a reproducible **knowledge-base pipeline** that collects, cleans, deduplicates, and chunks public and synthetic documents, loaded into PostgreSQL as heading-aware chunks.
+- Created a **retrieval evaluation dataset** of labeled human-written and synthetic queries with ground-truth relevance judgments, topic-disjoint splits, and a hash-guarded frozen test set.
 - Engineered a **config-driven experiment harness** with a pluggable retriever interface, Hit@K, Recall@K, MRR, and nDCG metrics, per-stage latency and cost logging, fingerprinted runs, and reports with confidence intervals and paired significance tests.
 - Evaluating **retrieval strategies** including BM25, semantic search with open-source embedding models and pgvector, query expansion, doc2query, summary-based retrieval, HyDE, hybrid search with Reciprocal Rank Fusion, and reranking.
 - Scoring LLM-generated answers that cite retrieved excerpts with an **LLM answer judge** calibrated against blind human labels.
 - Set up the **engineering foundation**: Dockerized PostgreSQL with pgvector, a Claude API client with a spending guard, GitHub Actions CI, secret scanning, and unit and integration tests.
+
+Not shown until verified: 729 documents across 196 topics; 6,863 heading-aware chunks in three sizes; 329 labeled queries
 
 **Tools in use:** Python | PostgreSQL | pgvector | Docker | Claude API | pytest | GitHub Actions
 
@@ -114,7 +116,7 @@ Image: `images/ASA.png` (alt: "Auxiliary Services Association at Stony Brook Uni
 
 ### Auxiliary Services Association (ASA)
 
-Impact line (redesign): Cut manual reporting effort by 95% across 2,000+ SKUs with SQL and Excel VBA automation.
+Impact line (redesign): Cut manual reporting effort with SQL and Excel VBA automation.
 
 **Stony Brook University**  
 Data Analyst | November 2025 - May 2026  
@@ -123,11 +125,13 @@ Stony Brook, NY
 
 Turned campus-store sales and finance data into forecasts, dashboards, and automated reporting for purchasing and inventory planning.
 
-- Built **inventory and budget forecasting pipelines** from Square POS data spanning 75 vendors and 7 service lines to estimate semester purchasing needs, category demand, and reorder patterns.
-- Delivered **4 Power BI dashboards** with dynamic KPI views of daily, weekly, and monthly revenue and inventory, identifying sales spikes, peak-demand periods, and slow-moving stock.
-- Automated **inventory categorization, reconciliation, and reporting** across 2,000+ SKUs using SQL and Excel VBA, cutting manual reporting effort by **95%** while working with finance, operations, and IT teams.
+- Built **inventory and budget forecasting pipelines** from Square POS data to estimate semester purchasing needs, category demand, and reorder patterns.
+- Delivered **Power BI dashboards** with dynamic KPI views of daily, weekly, and monthly revenue and inventory, identifying sales spikes, peak-demand periods, and slow-moving stock.
+- Automated **inventory categorization, reconciliation, and reporting** using SQL and Excel VBA, cutting manual reporting effort while working with finance, operations, and IT teams.
 - Conducted **Oracle ERP Cash Management reconciliation audits**, tracing unreconciled checks, variance patterns, and rule-matching gaps.
 - Supported daily campus-store operations and customers as a **Lead Sales Representative**, building communication, leadership, and practical retail knowledge.
+
+Not shown until verified: manual reporting effort cut by 95% across 2,000+ SKUs; 75 vendors and 7 service lines in the Square POS data; 4 Power BI dashboards
 
 **Tools:** Power BI (DAX, Power Query) | Excel (VBA, PivotTables) | Oracle ERP Cash Management | Square POS | SQL
 
@@ -135,19 +139,21 @@ Image: `images/GT.png` (alt: "Grant Thornton Bharat")
 
 ### Grant Thornton Bharat LLP
 
-Impact line (redesign): Reduced estimated manual processing effort by 85%, to under 5 minutes per case, with a multi-agent GenAI proof of concept.
+Impact line (redesign): Reduced estimated manual processing effort with a multi-agent GenAI proof of concept.
 
 AI Engineer Intern | June 2025 - August 2025  
 Noida, India
 
 Built a Generative AI proof of concept for a maritime client to automate **laytime and demurrage/despatch calculations** from contractual documents and vessel-event records.
 
-- Automated document interpretation and laytime calculation, reducing estimated manual processing effort by **85%**, to under 5 minutes per case.
+- Automated document interpretation and laytime calculation, reducing estimated manual processing effort.
 - Orchestrated specialized **Google ADK agents** through **LangGraph**, using stateful nodes and conditional routing for extraction, clause interpretation, calculation, validation, OCR retries, and human review.
 - Exposed extraction, interpretation, calculation, and validation capabilities as **MCP-based tools** with Pydantic-validated schemas, so each agent could invoke the capability it needed.
-- Combined **Vertex AI Gemini 1.5 Flash** with PyMuPDF, pdfplumber, and Tesseract OCR fallbacks to extract structured data from complex maritime documents with approximately **90% accuracy**.
+- Combined **Vertex AI Gemini 1.5 Flash** with PyMuPDF, pdfplumber, and Tesseract OCR fallbacks to extract structured data from complex maritime documents.
 - Built clause-to-remark retrieval using **Vertex AI embeddings and LanceDB hybrid search**, grounding interpretations and calculation rules in document evidence.
 - Developed a **human-in-the-loop Streamlit workflow** for reviewing extracted fields, resolving validation issues, approving results, and generating audit-traceable Excel reports backed by AWS S3.
+
+Not shown until verified: estimated manual processing effort reduced by 85%, to under 5 minutes per case; approximately 90% extraction accuracy
 
 **Tools:** Python | LangGraph | Google ADK | MCP | Vertex AI (Gemini, Embeddings) | LanceDB | Pydantic | OCR | Streamlit | AWS S3 | Pandas | openpyxl
 
@@ -155,19 +161,21 @@ Image: `images/Razorpay.png` (alt: "Razorpay")
 
 ### Razorpay Software Pvt. Ltd.
 
-Impact line (redesign): Resolved 50+ production issues and took plugin test coverage from 0% to 80%. Received a Spot Award.
+Impact line (redesign): Resolved production issues and increased plugin test coverage. Received a Spot Award.
 
 Software Development Intern | May 2022 - July 2023  
 Bengaluru, India
 
 Contributed to **backend systems and payment checkout plugins** supporting merchant transaction workflows across Razorpay’s ecosystem.
 
-- Resolved **50+ production issues** and optimized SQL queries for high-volume payment workflows, improving query performance by **35%** across affected merchant integrations.
-- Established automated unit testing with PHPUnit for the **WooCommerce plugin**, increasing test coverage from **0% to 80%** and reducing regression issues by **30%**; helped set up SonarQube code analysis.
-- Implemented transaction-monitoring instrumentation, improving monitoring coverage by **40%** across more than **1,000 daily transactions**.
-- Developed and maintained **PHP backend services and REST API integrations** across 3+ payment plugins, supporting reliable transaction processing and platform compatibility.
+- Resolved **production issues** and optimized SQL queries for high-volume payment workflows, improving query performance across affected merchant integrations.
+- Established automated unit testing with PHPUnit for the **WooCommerce plugin**, increasing test coverage and reducing regression issues; helped set up SonarQube code analysis.
+- Implemented transaction-monitoring instrumentation, improving monitoring coverage.
+- Developed and maintained **PHP backend services and REST API integrations** across payment plugins, supporting reliable transaction processing and platform compatibility.
 - Streamlined API testing with **Postman** and supported containerized development and deployment workflows using **Docker**.
 - Received a **Spot Award** for contributions to backend optimization, production troubleshooting, and merchant support.
+
+Not shown until verified: 50+ production issues; query performance improved by 35%; WooCommerce plugin test coverage from 0% to 80%; regression issues reduced by 30%; monitoring coverage improved by 40% across more than 1,000 daily transactions; 3+ payment plugins
 
 **Tools:** PHP | PHPUnit | MySQL | REST APIs | WooCommerce | Postman | Docker | SonarQube | Spinnaker | Git | JIRA | HTML | CSS | JavaScript
 
@@ -323,7 +331,7 @@ Developed a **FastAPI + Next.js/CopilotKit application** supporting interactive 
 - Hook (redesign): Turns unstructured patient narratives into structured phenotypes and ranked, evidence-backed rare-disease hypotheses.
 - Pipeline (redesign): Patient narrative → Phenotype extraction → HPO matching → Context reranking → Ranked hypotheses
 - Status: Hackathon prototype
-- Highlighted metric: 11 / 15 top-5 correct diagnoses on clinical test cases (73.3%)
+- Highlighted metric: 11 / 15, Correct diagnosis ranked in top 5 · 15 clinical test cases, expert-coded symptoms
 - Card badges: Hackathon | Healthcare AI
 - Card stack line: LLM Extraction · HPO Matching · MongoDB · Redis
 
@@ -341,7 +349,7 @@ Developed a **Chainlit clinical dashboard** presenting phenotype matches, rankin
 - Implemented clinical phenotype extraction, HPO normalization, negation detection, and uncertainty handling.
 - Implemented information-content-weighted semantic similarity ranking across 12,900+ disease profiles, followed by context-aware LLM reranking.
 - Developed MongoDB and Redis-backed data and session management pipelines with Pydantic-validated data contracts.
-- Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, with expert-coded phenotypes as input rather than raw narratives, ranking the correct diagnosis among the top five predictions in 11 of 15 cases (73.3% Top-5 accuracy).
+- Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, with expert-coded symptoms as input rather than raw narratives, ranking the correct diagnosis in the top 5 in 11 of 15 cases (73.3%).
 
 **Tech Stack:** Python | Azure OpenAI | HPO/HPOA | Orphanet | MongoDB | Redis | Pydantic | Chainlit | RapidFuzz | Pytest
 
@@ -401,7 +409,7 @@ Developed **NeuMF in PyTorch** by combining GMF and MLP components with mixed-pr
 #### My contributions
 
 - Developed distributed data preprocessing pipelines using PySpark and Spark SQL for large-scale movie-rating data.
-- Implemented collaborative filtering using Spark MLlib ALS and neural collaborative filtering using PyTorch NeuMF.
+- Co-implemented collaborative filtering using Spark MLlib ALS and neural collaborative filtering using PyTorch NeuMF.
 - Optimized reusable data pipelines through Parquet-based intermediate storage.
 - Executed model training and evaluation in an HPC environment.
 - Evaluated recommendation performance using approximately 1.4 million held-out predictions, with a reported project RMSE of 0.9327.
