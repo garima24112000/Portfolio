@@ -135,38 +135,38 @@ export const projects: Project[] = [
         value: "0",
         label: "fabricated places in the factual-safety benchmark",
         source: "content-inventory.md, Projects, TravelObligator: V1 factual-safety benchmark",
-        verified: false,
+        verified: true,
         highlight: true,
       },
       {
         value: "15 of 18",
         label: "tuning cities passed",
         source: "content-inventory.md, Projects, TravelObligator: V1 factual-safety benchmark",
-        verified: false,
+        verified: true,
       },
       {
         value: "9 of 10",
         label: "unseen holdout cities passed",
         source: "content-inventory.md, Projects, TravelObligator: V1 factual-safety benchmark",
-        verified: false,
+        verified: true,
       },
       {
         value: "8 of 8",
         label: "stress scenarios passed",
         source: "content-inventory.md, Projects, TravelObligator: V1 factual-safety benchmark",
-        verified: false,
+        verified: true,
       },
       {
         value: "6,000+",
         label: "backend tests",
         source: "content-inventory.md, Projects, TravelObligator: CI on the main branch",
-        verified: false,
+        verified: true,
       },
       {
         value: "183",
         label: "browser E2E tests",
         source: "content-inventory.md, Projects, TravelObligator: CI on the main branch",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     description: [
       "Built an autonomous IT incident-triage agent that investigates service alerts by retrieving relevant runbooks, finding similar past incidents, querying live telemetry, proposing remediation, and recording postmortems while requiring human approval before side-effecting actions.",
       "Orchestrated a six-stage LangGraph workflow across triage, grounding, diagnosis, approval, action, and recording, backed by a standalone FastMCP server exposing five operational tools. Developed a rate-limit-aware multi-provider LLM router across Gemini, Groq, and local Ollama with disk caching, automatic failover, and record/replay support for zero-live-call CI.",
-      "Benchmarked four retrieval strategies over 147 alert-runbook pairs. Hybrid BM25 + ELSER retrieval with reciprocal rank fusion reached the best ranking at 0.791 nDCG@10 and 19.7 ms p95 latency, about 34x faster than ELSER alone (663 ms). End-to-end agent evals, reported separately for generated and human-curated alerts, are documented in the GitHub repository.",
+      "Benchmarked four retrieval strategies over 147 synthetic alert-runbook pairs with LLM-generated queries. Hybrid BM25 + ELSER retrieval with reciprocal rank fusion reached the best ranking at 0.791 nDCG@10. End-to-end agent evals, reported separately for generated and human-curated alerts, are documented in the GitHub repository.",
       "Instrumented LLM and tool execution with OpenTelemetry and Elastic APM, added Kibana observability dashboards, and enforced per-user retrieval access through Elasticsearch document-level security.",
     ],
     myContributions: [],
@@ -217,9 +217,10 @@ export const projects: Project[] = [
         label: "nDCG@10 with hybrid BM25 + ELSER retrieval and reciprocal rank fusion",
         source:
           "content-inventory.md, Projects, Ops Copilot: retrieval benchmark over 147 alert-runbook pairs",
-        verified: false,
+        verified: true,
         highlight: true,
       },
+      // Not shown on the site until Garima reruns the benchmark on a cold cache. See TODO.md.
       {
         value: "19.7 ms",
         label: "p95 latency with hybrid retrieval",
@@ -279,7 +280,7 @@ export const projects: Project[] = [
       "Built a production-style payment gateway of four Java 21 and Spring Boot services, focused on financial correctness, concurrency safety, and reliable event delivery. Implemented a PostgreSQL-backed double-entry ledger with database-enforced balance invariants, append-only journal entries, idempotent payments, refunds through reversing entries, and reconciliation for uncertain payment states.",
       "Designed an event-driven architecture using a transactional outbox and Kafka so ledger updates and payment events commit atomically. Added HMAC-signed webhooks with retry topics, dead-letter recovery, merchant isolation, and Redis token-bucket rate limiting shared across service replicas.",
       "Deployed to AWS EKS and RDS using Docker, Kubernetes, Helm, Terraform, Lambda, S3, ECR, and GitHub Actions with OIDC-based AWS authentication. The deployment was verified and then torn down with a scripted teardown; it is not kept running. Added Prometheus and Grafana observability, JUnit and Testcontainers integration tests, and k6 load tests that end with a ledger audit.",
-      "A duplicate-request test of 600 keys with 10 concurrent requests each produced 600 payments and 0 duplicates. Local load testing sustained 231 requests/second at 176 ms p99 with 0% errors before hitting a shared-ledger-row contention boundary. A separate diagnostic run on AWS at 50 requests/second missed its latency and error targets: 7,656 ms p99 against a target of under 300 ms, and 2.61% errors against a target of under 1%. Diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with global net = 0.",
+      "A duplicate-request test of 600 keys with 10 concurrent requests each produced 600 payments and 0 duplicates. A single local run sustained 231 requests/second at 176 ms p99 with 0% errors before hitting a shared-ledger-row contention boundary. A separate diagnostic run on AWS at 50 requests/second missed its latency and error targets: 7,656 ms p99 against a target of under 300 ms, and 2.61% errors against a target of under 1%. Diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with global net = 0.",
     ],
     myContributions: [],
     metrics: [
@@ -287,12 +288,12 @@ export const projects: Project[] = [
         value: "600 payments and 0 duplicates",
         label: "from 600 keys with 10 concurrent requests each",
         source: "content-inventory.md, Projects, LedgerLine: duplicate-request test",
-        verified: false,
+        verified: true,
         highlight: true,
       },
       {
         value: "231 requests/second",
-        label: "sustained with 0% errors",
+        label: "sustained with 0% errors, single local run",
         source: "content-inventory.md, Projects, LedgerLine: local load testing",
         verified: false,
       },
@@ -300,13 +301,13 @@ export const projects: Project[] = [
         value: "176 ms",
         label: "p99 latency at 231 requests/second",
         source: "content-inventory.md, Projects, LedgerLine: local load testing",
-        verified: false,
+        verified: true,
       },
       {
         value: "global net = 0",
         label: "ledger remained balanced",
         source: "content-inventory.md, Projects, LedgerLine: AWS diagnostic run",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [
@@ -376,6 +377,10 @@ export const projects: Project[] = [
     ],
     caseStudyFacts: [
       {
+        text: "In the local duplicate-request test, 5,380 of the 5,400 duplicate requests got 409 IDEMPOTENCY_KEY_IN_USE and 20 got the replayed response, with 0 duplicate payments.",
+        source: "ledgerline infra/k6/results/duplicate_storm.md",
+      },
+      {
         text: "The local benchmark ran the whole stack and k6 on one machine.",
         source: "ledgerline README",
       },
@@ -434,7 +439,7 @@ export const projects: Project[] = [
       "Implemented clinical phenotype extraction, HPO normalization, negation detection, and uncertainty handling.",
       "Implemented information-content-weighted semantic similarity ranking across 12,900+ disease profiles, followed by context-aware LLM reranking.",
       "Developed MongoDB and Redis-backed data and session management pipelines with Pydantic-validated data contracts.",
-      "Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, ranking the correct diagnosis among the top five predictions in 11 of 15 cases (73.3% Top-5 accuracy).",
+      "Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, with expert-coded phenotypes as input rather than raw narratives, ranking the correct diagnosis among the top five predictions in 11 of 15 cases (73.3% Top-5 accuracy).",
     ],
     metrics: [
       {
@@ -449,7 +454,7 @@ export const projects: Project[] = [
         value: "12,900+",
         label: "disease profiles",
         source: "content-inventory.md, Projects, Diagnostic Copilot",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [
@@ -546,7 +551,7 @@ export const projects: Project[] = [
         value: "10K, 30K, and 50K",
         label: "embedded chunks benchmarked",
         source: "content-inventory.md, Projects, Scaling Retrieval Systems: benchmark scale",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [
@@ -575,7 +580,7 @@ export const projects: Project[] = [
     type: "academic",
     team: true,
     context: "AMS 598",
-    hook: "Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.",
+    hook: "Team project: recommenders for 100M+ Netflix Prize ratings with Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.",
     cardTags: ["PySpark", "PyTorch", "ALS", "NeuMF", "HPC"],
     pipeline: ["100M+ ratings", "PySpark preprocessing", "ALS / FunkSVD / NeuMF", "Evaluation"],
     description: [
@@ -593,7 +598,7 @@ export const projects: Project[] = [
     metrics: [
       {
         value: "0.9327",
-        label: "RMSE with NeuMF on 1,408,395 held-out predictions",
+        label: "team result: RMSE with NeuMF on 1,408,395 held-out predictions",
         source:
           "content-inventory.md, Projects, Netflix Recommender System: NeuMF in PyTorch, 1,408,395 held-out predictions",
         verified: false,
@@ -604,19 +609,19 @@ export const projects: Project[] = [
         label: "MAE with NeuMF",
         source:
           "content-inventory.md, Projects, Netflix Recommender System: NeuMF in PyTorch, 1,408,395 held-out predictions",
-        verified: false,
+        verified: true,
       },
       {
         value: "1,408,395",
         label: "held-out predictions",
         source: "content-inventory.md, Projects, Netflix Recommender System",
-        verified: false,
+        verified: true,
       },
       {
         value: "more than 100 million",
         label: "ratings in the Netflix Prize dataset",
         source: "content-inventory.md, Projects, Netflix Recommender System",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [
@@ -701,10 +706,10 @@ export const projects: Project[] = [
     status: "Completed",
     type: "academic",
     team: false,
-    hook: "Six models, from logistic regression to XGBoost, compared on predicting income from 48,842 census records.",
+    hook: "Six models, from logistic regression to XGBoost, compared on predicting income from 48,842 raw census records (~41,500 after cleaning).",
     cardTags: ["scikit-learn", "XGBoost", "PyTorch"],
     description: [
-      "Built an end-to-end supervised learning pipeline to predict whether an individual earns more than $50K annually using 48,842 records from the 1994 U.S. Census Adult dataset.",
+      "Built an end-to-end supervised learning pipeline to predict whether an individual earns more than $50K annually using 48,842 raw census records (~41,500 after cleaning) from the 1994 U.S. Census Adult dataset.",
       "Cleaned missing and duplicate records, grouped rare categories, engineered a capital-gain-versus-loss feature, encoded categorical variables, scaled numerical features, and applied SMOTE for class balancing. Compared Logistic Regression, SVM, Decision Tree, Random Forest, a PyTorch neural network, and XGBoost using cross-validation and hyperparameter tuning.",
       "Evaluated models using accuracy, precision, recall, specificity, F1-score, confusion matrices, and ROC-AUC. XGBoost achieved the strongest overall result with 87.2% accuracy, 91.3% specificity, and 74.1% sensitivity, with feature importance highlighting education, capital gain, working hours, and age.",
     ],
@@ -714,23 +719,23 @@ export const projects: Project[] = [
         value: "87.2%",
         label: "accuracy with XGBoost",
         source: "content-inventory.md, Projects, Income Prediction Using Machine Learning",
-        verified: false,
+        verified: true,
       },
       {
         value: "91.3%",
         label: "specificity with XGBoost",
         source: "content-inventory.md, Projects, Income Prediction Using Machine Learning",
-        verified: false,
+        verified: true,
       },
       {
         value: "74.1%",
         label: "sensitivity with XGBoost",
         source: "content-inventory.md, Projects, Income Prediction Using Machine Learning",
-        verified: false,
+        verified: true,
       },
       {
         value: "48,842",
-        label: "records from the 1994 U.S. Census Adult dataset",
+        label: "raw census records (~41,500 after cleaning) from the 1994 U.S. Census Adult dataset",
         source: "content-inventory.md, Projects, Income Prediction Using Machine Learning",
         verified: false,
       },
@@ -774,25 +779,25 @@ export const projects: Project[] = [
         value: "69.2%",
         label: "of log-GDP variation explained",
         source: "content-inventory.md, Projects, Decoding CO₂: country-level regression",
-        verified: false,
+        verified: true,
       },
       {
         value: "0.528",
         label: "silhouette score",
         source: "content-inventory.md, Projects, Decoding CO₂: three-cluster solution",
-        verified: false,
+        verified: true,
       },
       {
         value: "0.9956",
         label: "R²",
         source: "content-inventory.md, Projects, Decoding CO₂: aggregated model",
-        verified: false,
+        verified: true,
       },
       {
         value: "0.24%",
         label: "test MAPE",
         source: "content-inventory.md, Projects, Decoding CO₂: ARIMAX",
-        verified: false,
+        verified: true,
       },
     ],
     stack: [

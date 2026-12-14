@@ -55,15 +55,15 @@ export const caseStudies: Record<string, CaseStudy> = {
         "600 keys × 10 concurrent requests each",
         "0 duplicates",
       ),
-      combine(pick("LedgerLine", ledgerline, ["231 requests/second"]), "local load test", "231 req/s"),
+      combine(pick("LedgerLine", ledgerline, ["231 requests/second"]), "single local run", "231 req/s"),
       combine(
         pick("LedgerLine", ledgerline, ["176 ms", "231 requests/second"]),
-        "p99 latency at 231 req/s, local load test",
+        "p99 latency at 231 req/s, single local run",
       ),
-      combine(pick("LedgerLine", ledgerline, ["231 requests/second"]), "error rate at 231 req/s, local load test", "0%"),
+      combine(pick("LedgerLine", ledgerline, ["231 requests/second"]), "error rate at 231 req/s, single local run", "0%"),
     ],
     resultsNote:
-      "Throughput, latency, and error rate come from a local load test, not from the AWS deployment.",
+      "Throughput, latency, and error rate come from a single local run, not from the AWS deployment.",
     diagram: {
       wide: {
         width: 840,

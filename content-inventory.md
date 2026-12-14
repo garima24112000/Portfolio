@@ -227,13 +227,16 @@ Built an **autonomous IT incident-triage agent** that investigates service alert
 
 Orchestrated a six-stage **LangGraph workflow** across triage, grounding, diagnosis, approval, action, and recording, backed by a standalone **FastMCP server** exposing five operational tools. Developed a **rate-limit-aware multi-provider LLM router** across Gemini, Groq, and local Ollama with disk caching, automatic failover, and record/replay support for zero-live-call CI.
 
-Benchmarked four retrieval strategies over 147 alert-runbook pairs. **Hybrid BM25 + ELSER retrieval with reciprocal rank fusion** reached the best ranking at **0.791 nDCG@10** and **19.7 ms p95 latency**, about 34x faster than ELSER alone (663 ms). End-to-end agent evals, reported separately for generated and human-curated alerts, are documented in the GitHub repository.
+Benchmarked four retrieval strategies over 147 synthetic alert-runbook pairs with LLM-generated queries. **Hybrid BM25 + ELSER retrieval with reciprocal rank fusion** reached the best ranking at **0.791 nDCG@10**. End-to-end agent evals, reported separately for generated and human-curated alerts, are documented in the GitHub repository.
 
 Instrumented LLM and tool execution with **OpenTelemetry and Elastic APM**, added Kibana observability dashboards, and enforced per-user retrieval access through Elasticsearch document-level security.
 
 **Tech Stack:** Python | LangGraph | FastMCP | Elasticsearch | ELSER | ES|QL | OpenTelemetry | Elastic APM | Kibana | Gemini | Groq | Ollama | Docker | GitHub Actions
 
 **Project Type:** Personal AI Engineering Project
+
+- Impact strip label (redesign): nDCG@10 · hybrid BM25 + ELSER on 147 synthetic alert–runbook pairs
+- Not shown until Garima reruns the benchmark on a cold cache: 19.7 ms p95 latency with hybrid retrieval, about 34x faster than ELSER alone (663 ms)
 
 [View on GitHub](https://github.com/garima24112000/ops-copilot)
 
@@ -252,7 +255,7 @@ Designed an event-driven architecture using a **transactional outbox and Kafka**
 
 Deployed to **AWS EKS and RDS** using Docker, Kubernetes, Helm, Terraform, Lambda, S3, ECR, and GitHub Actions with **OIDC-based AWS authentication**. The deployment was verified and then torn down with a scripted teardown; it is not kept running. Added Prometheus and Grafana observability, JUnit and Testcontainers integration tests, and k6 load tests that end with a ledger audit.
 
-A duplicate-request test of 600 keys with 10 concurrent requests each produced **600 payments and 0 duplicates**. Local load testing sustained **231 requests/second at 176 ms p99** with 0% errors before hitting a shared-ledger-row contention boundary. A separate diagnostic run on AWS at 50 requests/second missed its latency and error targets: **7,656 ms p99** against a target of under 300 ms, and **2.61% errors** against a target of under 1%. Diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with **global net = 0**.
+A duplicate-request test of 600 keys with 10 concurrent requests each produced **600 payments and 0 duplicates**. A single local run sustained **231 requests/second at 176 ms p99** with 0% errors before hitting a shared-ledger-row contention boundary. A separate diagnostic run on AWS at 50 requests/second missed its latency and error targets: **7,656 ms p99** against a target of under 300 ms, and **2.61% errors** against a target of under 1%. Diagnosed the bottleneck on AWS through PostgreSQL lock inspection, Grafana latency metrics, and connection-pool telemetry while the ledger remained balanced with **global net = 0**.
 
 **Tech Stack:** Java 21 | Spring Boot | PostgreSQL | Kafka | Redis | Docker | Kubernetes | Helm | AWS EKS | RDS | Lambda | S3 | ECR | Terraform | GitHub Actions | Prometheus | Grafana | JUnit 5 | Testcontainers | k6
 
@@ -274,6 +277,7 @@ A duplicate-request test of 600 keys with 10 concurrent requests each produced *
   - webhook-dispatcher reads the events from Kafka and delivers HMAC-signed webhooks.
   - Failed deliveries go through retry topics, then to a dead-letter topic that can be replayed.
   - demo-merchant receives the webhooks and verifies their signatures.
+- Duplicate-request fact, from `infra/k6/results/duplicate_storm.md` in the ledgerline repo: in the local duplicate-request test, 5,380 of the 5,400 duplicate requests got 409 IDEMPOTENCY_KEY_IN_USE and 20 got the replayed response, with 0 duplicate payments.
 - Load-test facts and next steps, from the ledgerline README and `infra/k6/results/aws-diagnostic-steady-50.md`:
   - The local benchmark ran the whole stack and k6 on one machine.
   - A load test at 50 req/s on AWS EKS and RDS is a diagnostic, not a benchmark.
@@ -337,7 +341,7 @@ Developed a **Chainlit clinical dashboard** presenting phenotype matches, rankin
 - Implemented clinical phenotype extraction, HPO normalization, negation detection, and uncertainty handling.
 - Implemented information-content-weighted semantic similarity ranking across 12,900+ disease profiles, followed by context-aware LLM reranking.
 - Developed MongoDB and Redis-backed data and session management pipelines with Pydantic-validated data contracts.
-- Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, ranking the correct diagnosis among the top five predictions in 11 of 15 cases (73.3% Top-5 accuracy).
+- Evaluated the diagnostic reasoning pipeline on 15 clinical test cases, with expert-coded phenotypes as input rather than raw narratives, ranking the correct diagnosis among the top five predictions in 11 of 15 cases (73.3% Top-5 accuracy).
 
 **Tech Stack:** Python | Azure OpenAI | HPO/HPOA | Orphanet | MongoDB | Redis | Pydantic | Chainlit | RapidFuzz | Pytest
 
@@ -379,7 +383,8 @@ Created a **configuration-driven benchmarking harness** to measure p50 and p95 l
 ### Netflix Recommender System
 
 - Card title: Netflix Recommender System
-- Hook (redesign): Recommenders for 100M+ Netflix Prize ratings: Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.
+- Hook (redesign): Team project: recommenders for 100M+ Netflix Prize ratings with Spark ALS, FunkSVD from scratch, and PyTorch NeuMF, with large-scale runs on an HPC cluster.
+- Highlighted metric: 0.9327, team result: RMSE with NeuMF on 1,408,395 held-out predictions
 - Pipeline (redesign): 100M+ ratings → PySpark preprocessing → ALS / FunkSVD / NeuMF → Evaluation
 - Status: Completed
 - Card badges: Academic | Recommender Systems
@@ -443,12 +448,12 @@ Integrated a **FastAPI backend** with a **Next.js and Supabase application** sup
 ### Income Prediction Using Machine Learning
 
 - Card title: Income Prediction using Machine Learning
-- Hook (redesign): Six models, from logistic regression to XGBoost, compared on predicting income from 48,842 census records.
+- Hook (redesign): Six models, from logistic regression to XGBoost, compared on predicting income from 48,842 raw census records (~41,500 after cleaning).
 - Status: Completed
 - Card badges: Academic | Predictive ML
 - Card stack line: (none on card)
 
-Built an end-to-end supervised learning pipeline to predict whether an individual earns more than **$50K annually** using **48,842 records** from the 1994 U.S. Census Adult dataset.
+Built an end-to-end supervised learning pipeline to predict whether an individual earns more than **$50K annually** using **48,842 raw census records (~41,500 after cleaning)** from the 1994 U.S. Census Adult dataset.
 
 Cleaned missing and duplicate records, grouped rare categories, engineered a capital-gain-versus-loss feature, encoded categorical variables, scaled numerical features, and applied **SMOTE** for class balancing. Compared Logistic Regression, SVM, Decision Tree, Random Forest, a **PyTorch neural network**, and XGBoost using cross-validation and hyperparameter tuning.
 

@@ -24,8 +24,8 @@ export const impact: ImpactItem[] = [
   },
   {
     metric: combine(
-      pick("Ops Copilot", projectMetrics("ops-copilot"), ["0.791", "19.7 ms"]),
-      "nDCG@10 hybrid retrieval at 19.7\u00a0ms\u00a0p95",
+      pick("Ops Copilot", projectMetrics("ops-copilot"), ["0.791"]),
+      "nDCG@10 · hybrid BM25 + ELSER on 147 synthetic alert–runbook pairs",
     ),
     sourceName: "Ops Copilot",
   },

@@ -7,16 +7,19 @@ type Mode = "without" | "with";
 const PRICE = "$25.00";
 const STAGGER_MS = 60;
 const TRAVEL_MS = 480;
-/** How many cached responses the narrow layout lists before "…and N more". */
+/** How many rejected requests the narrow layout lists before "…and N more". */
 const SHORT_LIST = 4;
 const modes: { value: Mode; label: string }[] = [
   { value: "without", label: "Off" },
   { value: "with", label: "On" },
 ];
 
-/** What has happened once `arrived` identical requests have reached the service. */
-function outcome(mode: Mode, arrived: number) {
-  const payments = mode === "with" ? Math.min(arrived, 1) : arrived;
+/**
+ * What has happened once `arrived` of `count` identical requests have reached the service.
+ * With idempotency, the first one is still processing until all the others have arrived.
+ */
+function outcome(mode: Mode, arrived: number, count: number) {
+  const payments = mode === "with" ? Number(arrived === count) : arrived;
   return { payments, duplicates: Math.max(payments - 1, 0) };
 }
 
@@ -29,6 +32,9 @@ export default function IdempotencyDemo() {
   /** False until "Send requests" is pressed, and again after a reset. */
   const [sent, setSent] = useState(false);
   const [arrived, setArrived] = useState(0);
+  /** Requests sent again after the first one finished, and how many of them have arrived. */
+  const [retries, setRetries] = useState(0);
+  const [replayed, setReplayed] = useState(0);
   /** The modes that have been run. The hint goes away after both. */
   const [tried, setTried] = useState<Mode[]>([]);
   /** Changes on every animated run, so the dots start again. 0 means no dots. */
@@ -47,17 +53,20 @@ export default function IdempotencyDemo() {
     stop();
     setSent(false);
     setArrived(0);
+    setRetries(0);
+    setReplayed(0);
     setRun(0);
     setAnnouncement("");
   }
 
   function finish() {
-    const { payments, duplicates } = outcome(mode, count);
+    const { payments, duplicates } = outcome(mode, count, count);
     setArrived(count);
     setRun(0);
     setAnnouncement(
       `${plural(count, "request")} sent. ${plural(payments, "payment")} created. ` +
-        `${plural(duplicates, "duplicate")}. Customer charged ${PRICE}, ${plural(payments, "time")}.`,
+        (mode === "with" ? `${plural(count - 1, "duplicate")} rejected with 409, key in use. ` : "") +
+        `${plural(duplicates, "duplicate payment")}. Customer charged ${PRICE}, ${plural(payments, "time")}.`,
     );
   }
 
@@ -78,10 +87,30 @@ export default function IdempotencyDemo() {
     }
   }
 
-  const { payments, duplicates } = outcome(mode, arrived);
+  /** Sends the same key once more, after the first request has finished. */
+  function retry() {
+    if (retries > replayed) return;
+    const next = retries + 1;
+    const arrive = () => {
+      setReplayed(next);
+      setRun(0);
+      setAnnouncement(`Retry ${next} sent after completion. Original response replayed. No new payment.`);
+    };
+    setRetries(next);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timers.current.push(window.setTimeout(arrive, 50));
+      return;
+    }
+    runs.current += 1;
+    setRun(runs.current);
+    timers.current.push(window.setTimeout(arrive, TRAVEL_MS));
+  }
+
+  const { payments, duplicates } = outcome(mode, arrived, count);
+  const done = sent && arrived === count;
   const requests = Array.from({ length: count }, (_, i) => i);
   const rows = mode === "with" ? requests.slice(0, 1) : requests;
-  const replays = mode === "with" ? requests.slice(1) : [];
+  const rejected = mode === "with" ? requests.slice(1) : [];
 
   return (
     <div className="@container rounded-card border border-line bg-surface p-4 sm:p-6 md:p-8">
@@ -155,11 +184,11 @@ export default function IdempotencyDemo() {
 
       <div className="mt-8 grid gap-4 @3xl:grid-cols-2 @3xl:gap-8">
         <div className="flex flex-col @md:flex-row @md:items-center">
-          <Box title="Client" note={plural(count, "request")} />
+          <Box title="Client" note={plural(count + retries, "request")} />
           <div className="relative h-16 @md:h-px @md:flex-1" aria-hidden="true">
             <div className="absolute inset-y-0 left-1/2 w-px bg-lavender/40 @md:inset-x-0 @md:top-0 @md:h-px @md:w-full" />
             {run > 0 &&
-              requests.map((i) => (
+              (retries > 0 ? [0] : requests).map((i) => (
                 <span
                   key={`${run}-${i}`}
                   className="demo-dot absolute size-2 rounded-pill bg-lavender"
@@ -167,7 +196,7 @@ export default function IdempotencyDemo() {
                 />
               ))}
           </div>
-          <Box title="Payment service" note={`${arrived} received`} />
+          <Box title="Payment service" note={`${arrived + replayed} received`} />
         </div>
 
         {/* Every row keeps its space from the start, so the page does not move while requests arrive. */}
@@ -188,7 +217,7 @@ export default function IdempotencyDemo() {
                   } ${i < arrived ? "" : "invisible"}`}
                 >
                   <span>
-                    <span className="sr-only">Payment </span>#{i + 1} · {PRICE}
+                    <span className="sr-only">Payment </span>#{i + 1} · {mode === "with" && !done ? "pending" : PRICE}
                   </span>
                   {i > 0 && (
                     <>
@@ -200,13 +229,13 @@ export default function IdempotencyDemo() {
               ))}
             </ul>
             {mode === "with" && (
-              <p className={`mt-4 font-mono text-label-sm text-ivory ${sent && arrived === count ? "" : "invisible"}`}>
-                {replays.length > 0 ? demoText.retries(replays.length) : demoText.noRetries}
+              <p className={`mt-4 font-mono text-label-sm text-ivory ${done ? "" : "invisible"}`}>
+                {demoText.summary(rejected.length)}
               </p>
             )}
-            {replays.length > 0 && (
-              <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(14.5rem,1fr))] gap-x-2">
-                {replays.map((i) => (
+            {rejected.length > 0 && (
+              <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-x-2">
+                {rejected.map((i) => (
                   <li
                     key={i}
                     className={`py-1 font-mono text-label-sm text-muted ${i < arrived ? "" : "invisible"} ${
@@ -214,10 +243,10 @@ export default function IdempotencyDemo() {
                     }`}
                   >
                     <span className="sr-only">Request {i + 1}: </span>
-                    {demoText.cached}
+                    {demoText.rejected}
                   </li>
                 ))}
-                {replays.length > SHORT_LIST && (
+                {rejected.length > SHORT_LIST && (
                   <li
                     className={`py-1 font-mono text-label-sm text-muted @md:hidden ${
                       arrived - 1 > SHORT_LIST ? "" : "invisible"
@@ -229,13 +258,30 @@ export default function IdempotencyDemo() {
               </ul>
             )}
           </div>
+          {mode === "with" && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4">
+              <button
+                type="button"
+                onClick={retry}
+                disabled={!done}
+                className={`${buttonBase} ${buttonVariants.ghost} px-4 py-2 disabled:pointer-events-none disabled:opacity-50`}
+              >
+                {demoText.retry}
+              </button>
+              <p className={`font-mono text-label-sm text-muted ${replayed > 0 ? "" : "invisible"}`}>
+                {demoText.replayed}
+                {/* Keeps its space, so a second retry does not move the page. */}
+                <span className={replayed > 1 ? "" : "invisible"}> × {Math.max(replayed, 2)}</span>
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 @3xl:grid-cols-4">
-        <Counter label="Requests sent">{sent ? arrived : <NotYet />}</Counter>
+        <Counter label="Requests sent">{sent ? arrived + replayed : <NotYet />}</Counter>
         <Counter label="Payments created">{sent ? payments : <NotYet />}</Counter>
-        <Counter label="Duplicates" duplicated={duplicates > 0} tone={sent ? "text-mint" : undefined}>
+        <Counter label="Duplicate payments" duplicated={duplicates > 0} tone={sent ? "text-mint" : undefined}>
           {sent ? duplicates : <NotYet />}
         </Counter>
         <Counter label="Customer charged" duplicated={payments > 1} reserveLine={!sent}>

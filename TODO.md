@@ -2,6 +2,8 @@
 
 - [ ] LedgerLine: real screenshot of the 231 req/s run (Garima will provide). Set it as `grafanaScreenshot` in `src/data/projects.ts` and the case study shows it
 - [ ] LedgerLine: verify the architecture and load-test facts taken from its repo (in `content-inventory.md`)
+- [ ] Update TravelObligator README test count (5,938 → current)
+- [ ] Ops Copilot: rerun the hybrid retrieval benchmark on a cold cache. Until then, 19.7 ms p95 and "about 34x" stay off the site
 - [ ] TravelObligator: real screenshot, to replace the illustration on its card
 - [ ] New resume: update `resumeUrl` and set `resumeIsCurrent: true` in `src/data/profile.ts`
 

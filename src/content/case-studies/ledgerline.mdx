@@ -42,7 +42,7 @@ LedgerLine is four Java 21 and Spring Boot services. The gateway writes the ledg
 
 - **Integration tests** run on JUnit and Testcontainers.
 - **Load tests** run on k6, and each one ends with a ledger audit.
-- **The duplicate-request test** sent 600 keys with 10 concurrent requests each. It produced 600 payments and 0 duplicates.
+- **The duplicate-request test** sent 600 keys with 10 concurrent requests each. It produced 600 payments. Of the 5,400 duplicate requests, 5,380 got a 409 “key in use” and 20 got the replayed response, with 0 duplicate payments.
 
 ### Local run: 231 req/s
 
