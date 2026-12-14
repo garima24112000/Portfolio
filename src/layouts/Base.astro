@@ -24,7 +24,7 @@ interface Props {
 const {
   title = `${profile.name} — ${profile.seo.jobTitle}`,
   description = profile.seo.description,
-  socialDescription = Astro.props.description ?? profile.seo.socialDescription,
+  socialDescription = description,
   type = "website",
   image = "/og/home.png",
   imageAlt = `${profile.name}. ${profile.hero.heading.join(" ")} ${profile.seo.jobTitle}.`,
