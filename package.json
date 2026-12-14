@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "astro build && gh-pages -d dist --dotfiles -m \"Deploy site\""
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -32,6 +33,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "gh-pages": "^6.3.0",
     "typescript": "^6.0.3"
   }
 }

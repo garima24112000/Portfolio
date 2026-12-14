@@ -21,6 +21,7 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
     npm run dev       # http://localhost:4321/Portfolio/
     npm run build     # type check, then build to dist/
     npm run preview   # serve dist/
+    npm run deploy    # build and publish to gh-pages
 
 ## Structure
 
@@ -32,7 +33,7 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
 - `src/lib/url.ts`: `withBase()`
 - `src/lib/og.ts`, `src/pages/og/`: share images (1200x630 PNG), drawn at build time with satori and sharp. Every case study gets one automatically
 - `public/`: favicon, app icons, web manifest, `robots.txt`
-- `.github/workflows/deploy.yml`: deploys on push to `main`. Read "At launch" in `TODO.md` first.
+- Deploying: `npm run deploy` builds and publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves. Run it only when Garima asks. There is no workflow in `.github/`, because GitHub Actions is not available on this account. `public/.nojekyll` must stay, or GitHub Pages drops the `_astro/` folder
 
 ## Paths
 
