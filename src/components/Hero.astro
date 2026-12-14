@@ -33,7 +33,7 @@ const step = (n: number) => `--step: ${n}`;
         <span class="block xl:whitespace-nowrap">{hero.heading[0]}</span>
         <span class="block text-lavender xl:whitespace-nowrap">{hero.heading[1]}</span>
       </h1>
-      <p class="entrance mt-6 max-w-xl text-pretty text-muted" style={step(3)}>{hero.intro}</p>
+      <p class="entrance mt-6 max-w-2xl text-pretty text-muted" style={step(3)}>{hero.intro}</p>
       <p class="entrance mt-6 font-mono text-label text-muted" style={step(4)}>
         <span class="text-ivory">Now:</span>{" "}
         {now.map((item, i) => <span class="inline-block">{item}{i < now.length - 1 && " ·"}&nbsp;</span>)}
