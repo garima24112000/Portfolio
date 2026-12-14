@@ -4,11 +4,11 @@ Personal portfolio, served at https://garima24112000.github.io/Portfolio/. Work 
 
 ## Rules
 
-- Never invent or round metrics or claims; all content comes from `src/data`; never read from or publish `notes/`.
-- `content-inventory.md` is the source for `src/data`. When content changes, update both.
+- Never invent or round metrics or claims; all content comes from `src/data`; never publish `notes/`, and never read from it, except `notes/content-inventory.md`.
+- `notes/content-inventory.md` is the source for `src/data`. It is git-ignored, so it exists only on Garima's computer. When content changes, update both. A `source` in `src/data` that names `content-inventory.md` means this file.
 - Project hooks and experience impact lines are worded by Garima. Do not rewrite them.
-- Leave `verified: false` on a metric until Garima confirms the number. Unverified numbers stay in `metrics` (and under "Not shown until verified" in `content-inventory.md`) and never appear on the site.
-- Featured project cards show a `PipelineDiagram`, not an image. `pipeline` in `projects.ts` may only name stages stated in `src/data`. Do not bring back images marked "Dropped" in `content-inventory.md`.
+- Leave `verified: false` on a metric until Garima confirms the number. Unverified numbers stay in `metrics` (and under "Not shown until verified" in `notes/content-inventory.md`) and never appear on the site.
+- Featured project cards show a `PipelineDiagram`, not an image. `pipeline` in `projects.ts` may only name stages stated in `src/data`. Do not bring back images marked "Dropped" in `notes/content-inventory.md`.
 - `profile.resumeIsCurrent` is `false` until Garima uploads a new resume. The "Résumé" buttons may link to the old one until then, but it must be updated before launch.
 
 ## Stack
@@ -33,8 +33,6 @@ Astro, TypeScript (strict), Tailwind CSS 4 (Vite plugin), MDX, sitemap. React is
 - `src/lib/og.ts`, `src/pages/og/`: share images (1200x630 PNG), drawn at build time with satori and sharp. Every case study gets one automatically
 - `public/`: favicon, app icons, web manifest, `robots.txt`
 - `.github/workflows/deploy.yml`: deploys on push to `main`. Read "At launch" in `TODO.md` first.
-- `legacy/`: the old HTML5 UP site, not part of the build. Its image paths point to `images/`, so it does not display fully from there.
-- `images/`: original images, kept until after launch
 
 ## Paths
 

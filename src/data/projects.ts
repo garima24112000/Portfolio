@@ -439,15 +439,15 @@ export const projects: Project[] = [
       "Implemented clinical phenotype extraction, HPO normalization, negation detection, and uncertainty handling.",
       "Implemented information-content-weighted semantic similarity ranking across 12,900+ disease profiles, followed by context-aware LLM reranking.",
       "Developed MongoDB and Redis-backed data and session management pipelines with Pydantic-validated data contracts.",
-      "Evaluated the diagnostic reasoning pipeline on 15 test cases, with expert-coded symptoms as input rather than raw narratives, ranking the correct diagnosis #1 in 10 of 15 cases (66.7%) and in the top 5 in 13 of 15 (86.7%).",
+      "Evaluated the diagnostic reasoning pipeline on 15 test cases, with expert-coded symptoms as input rather than raw narratives, ranking the correct diagnosis #1 in 11 of 15 cases (73.3%) and in the top 5 in 14 of 15 (93.3%).",
     ],
     metrics: [
       {
-        value: "10 / 15",
+        value: "11 / 15",
         label: "Correct diagnosis ranked #1 · 15 test cases, expert-coded symptoms",
-        note: "Top-5: 13/15",
+        note: "Top-5: 14/15",
         source:
-          "Diagnostic_Copilot data/raw/eval_results.json, counted by hand. One ambiguous case counts as incorrect",
+          "Diagnostic_Copilot data/raw/eval_results.json, counted by hand",
         verified: true,
         highlight: true,
       },

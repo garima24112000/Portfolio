@@ -35,7 +35,7 @@ export interface Experience {
   metrics: Metric[];
   toolsLabel: "Tools" | "Tools in use" | "Focus areas";
   tools: string[];
-  /** The symbol only, cropped from the full logo in images/. */
+  /** The symbol only, cropped from the full logo. */
   logo: Picture;
 }
 

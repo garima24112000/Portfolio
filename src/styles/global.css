@@ -1,4 +1,4 @@
-/* Only scan src/ for class names, so legacy/ never affects the output. */
+/* Only scan src/ for class names, so other files never affect the output. */
 @import "tailwindcss" source("../");
 @import "./fonts.css";
 
