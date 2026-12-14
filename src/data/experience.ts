@@ -101,7 +101,7 @@ export const experience: Experience[] = [
     unit: "CUBIT Lab",
     location: "Remote, USA",
     supervisor: "Professor Christine DeLorenzo",
-    roles: [{ title: "Volunteer Research Assistant", start: "October 2026", end: "Present", verified: true }],
+    roles: [{ title: "Data Analyst Research Assistant", start: "October 2026", end: "Present", verified: true }],
     impact: "Helping build automated quality-control workflows for an NIMH-funded study of sleep and activity.",
     summary:
       "Supporting a study of sleep and activity patterns funded by the National Institute of Mental Health, turning high-resolution, longitudinal actigraphy data into validated, research-ready datasets for analysis of participants’ circadian rhythms.",
